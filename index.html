@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<!--
+  မြန်မာအလုပ်သမား အကူ — Web (v8) တစ်ဖိုင်တည်း စာမျက်နှာ
+  ==========================================================
+  ဒီဖိုင်တစ်ခုတည်းနဲ့ အလုပ်လုပ်တယ်၊ build လုပ်စရာမလိုဘူး။
+  ဖုန်း/ကွန်ပျူတာ browser မှာ ဒီအတိုင်း ဖွင့်ကြည့်လို့ရတယ်။
+  အများသုံးဖို့ အင်တာနက်ပေါ် အခမဲ့ တင်နည်း (၂) မျိုး —
+
+  [နည်း ၁] Netlify Drop (အလွယ်ဆုံး၊ account မလိုဘဲ စမ်းလို့ရ)
+    1. ကွန်ပျူတာ browser မှာ app.netlify.com/drop ကို ဖွင့်ပါ။
+    2. ဒီဖိုင်ကို index.html လို့ နာမည်ပြောင်းပြီး
+       စာမျက်နှာပေါ်ကို ဆွဲချလိုက်ပါ (drag & drop)။
+    3. စက္ကန့်ပိုင်းအတွင်း https://xxxx.netlify.app ဆိုတဲ့
+       link ရလာမယ်။ အဲဒီ link ကို မျှဝေလို့ရပြီ။
+    4. အမြဲတမ်း သုံးချင်ရင် Netlify account အခမဲ့ ဖွင့်ပြီး
+       site ကို claim လုပ်ထားပါ (မလုပ်ရင် site ပျက်သွားနိုင်တယ်)။
+    5. နောက်ပိုင်း ပြင်ချင်ရင် ဖိုင်အသစ်ကို site ရဲ့
+       Deploys နေရာမှာ ထပ်ဆွဲချရုံပဲ။
+
+  [နည်း ၂] GitHub Pages (အခမဲ့၊ အမြဲတမ်း)
+    1. github.com မှာ account ဝင်ပြီး repository အသစ်ဆောက်ပါ
+       (ဥပမာ worker-helper-web) — Public ရွေးပါ။
+    2. ဒီဖိုင်ကို index.html နာမည်နဲ့ repository ထဲ upload လုပ်ပါ
+       (Add file → Upload files)။
+    3. Repository ရဲ့ Settings → Pages ကိုသွားပါ။
+    4. Source မှာ "Deploy from a branch"၊ Branch မှာ "main"
+       နဲ့ "/ (root)" ရွေးပြီး Save နှိပ်ပါ။
+    5. ၁–၂ မိနစ်နေရင် https://<username>.github.io/worker-helper-web/
+       ဆိုတဲ့ link ရလာမယ်။
+
+  Play Store အတွက် URL တွေ (hosting တင်ပြီးရင်) —
+    Privacy Policy URL     : <hosting link>#privacy
+    Account Deletion URL   : <hosting link>#delete-account
+    (ဥပမာ https://xxxx.netlify.app/#privacy)
+
+  မှတ်ချက် —
+    * ဒီဖိုင်ထဲက Supabase publishable key (sb_publishable_...) က
+      လူတိုင်းမြင်ရတဲ့ key ပါ။ Row Level Security (RLS) က
+      ကာကွယ်ပေးထားလို့ ထည့်ထားတာ လုံခြုံပါတယ်။
+    * Secret key ကိုတော့ ဒီဖိုင်ထဲ လုံးဝ မထည့်ရ။
+    * Owner login က app ထဲက admin email နဲ့ပဲ ဝင်လို့ရပြီး
+      Admin အပိုင်းကို owner email ဖြစ်မှ ပြပါတယ်။
+      တကယ့် အခွင့်အာဏာကိုတော့ server ဘက် RLS policy တွေက
+      ဆုံးဖြတ်တာမို့ စာမျက်နှာကို ပြင်ပြီး ကျော်ဝင်လို့ မရပါဘူး။
+-->
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>မြန်မာအလုပ်သမား အကူ — အလုပ်အကိုင်၊ အခန်းငှား၊ အကူအညီ</title>
+<meta name="description" content="ထိုင်းရောက် မြန်မာအလုပ်သမားများအတွက် အလုပ်အကိုင်၊ အခန်းငှား၊ အကူအညီနှင့် community feed။">
+<style>
+  :root{
+    --bg:#06231f; --bg2:#0a332c; --card:#0d3d34; --card2:#0f473c;
+    --line:#1c5a4d; --text:#f3efe4; --muted:#b9cfc4; --gold:#e8b64c;
+    --gold2:#f6d488; --teal:#2dd4bf; --danger:#f87171; --ok:#4ade80;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--text);
+    font-family:"Myanmar Text","Noto Sans Myanmar",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(900px 480px at 85% -10%, rgba(232,182,76,.16), transparent 60%),
+      radial-gradient(800px 500px at -10% 10%, rgba(45,212,191,.14), transparent 55%),
+      linear-gradient(180deg,var(--bg2),var(--bg) 320px);
+    min-height:100vh; line-height:1.65;
+  }
+  a{color:var(--gold2)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px 64px}
+  header.top{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    padding:26px 0 10px;
+  }
+  .logo{
+    width:56px;height:56px;border-radius:16px;flex:0 0 auto;
+    display:grid;place-items:center;font-size:30px;
+    background:linear-gradient(145deg,#14532d,#0a332c);
+    border:1px solid var(--gold); box-shadow:0 6px 24px rgba(0,0,0,.35);
+  }
+  h1{font-size:clamp(22px,4.5vw,34px);margin:0;line-height:1.3}
+  h1 .gold{color:var(--gold)}
+  .tagline{color:var(--muted);margin:2px 0 0;font-size:15px}
+  nav.main{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+  nav.main a{
+    text-decoration:none;color:var(--text);font-size:14px;
+    border:1px solid var(--line);border-radius:999px;padding:6px 14px;
+    background:rgba(13,61,52,.65);
+  }
+  nav.main a:hover{border-color:var(--gold);color:var(--gold2)}
+  section{margin-top:34px}
+  h2{font-size:22px;margin:0 0 6px}
+  h2 .gold{color:var(--gold)}
+  .sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+  .panel{
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.25);
+  }
+  /* announcements */
+  #announceBox{display:none;margin-top:18px}
+  .announce{
+    border:1px solid var(--gold);border-radius:var(--radius);
+    background:linear-gradient(180deg,rgba(232,182,76,.14),rgba(232,182,76,.05));
+    padding:14px 18px;margin-bottom:10px;
+  }
+  .announce b{color:var(--gold2)}
+  .announce p{margin:4px 0 0;white-space:pre-wrap}
+  /* board controls */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .tab{
+    cursor:pointer;border:1px solid var(--line);background:rgba(13,61,52,.7);
+    color:var(--text);border-radius:999px;padding:9px 18px;font-size:16px;
+    font-family:inherit;
+  }
+  .tab:hover{border-color:var(--gold)}
+  .tab.active{
+    background:linear-gradient(180deg,var(--gold2),var(--gold));
+    color:#231a04;border-color:var(--gold);font-weight:700;
+  }
+  .controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .controls input[type="search"]{flex:1 1 240px}
+  input,textarea,select{
+    width:100%;background:#07271f;color:var(--text);
+    border:1px solid var(--line);border-radius:12px;
+    padding:11px 14px;font-size:16px;font-family:inherit;
+  }
+  input:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+  label{display:block;font-size:14px;color:var(--muted);margin:12px 0 5px}
+  .btn{
+    cursor:pointer;border:1px solid var(--line);border-radius:12px;
+    background:rgba(13,61,52,.85);color:var(--text);
+    padding:10px 18px;font-size:15px;font-family:inherit;
+  }
+  .btn:hover{border-color:var(--gold);color:var(--gold2)}
+  .btn.gold{
+    background:linear-gradient(180deg,var(--gold2),var(--gold));
+    color:#231a04;border-color:var(--gold);font-weight:700;
+  }
+  .btn.gold:hover{color:#231a04;filter:brightness(1.06)}
+  .btn.danger{border-color:#7f2d2d;color:#fecaca}
+  .btn.danger:hover{border-color:var(--danger);color:var(--danger)}
+  .btn.small{padding:6px 12px;font-size:14px;border-radius:10px}
+  .btn:disabled{opacity:.55;cursor:wait}
+  /* cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  @media (max-width:380px){.grid{grid-template-columns:1fr}}
+  .card{
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px;display:flex;flex-direction:column;gap:8px;
+    box-shadow:0 8px 24px rgba(0,0,0,.22);
+  }
+  .card img.photo{
+    width:100%;max-height:240px;object-fit:cover;border-radius:12px;
+    border:1px solid var(--line);
+  }
+  .card h3{margin:0;font-size:18px;line-height:1.45}
+  .badges{display:flex;gap:6px;flex-wrap:wrap}
+  .badge{
+    font-size:12.5px;border-radius:999px;padding:2px 10px;
+    border:1px solid var(--line);color:var(--muted);
+  }
+  .badge.verified{border-color:var(--teal);color:var(--teal)}
+  .badge.pinned{border-color:var(--gold);color:var(--gold2)}
+  .badge.hiddenb{border-color:var(--danger);color:var(--danger)}
+  .badge.type{border-color:var(--gold);color:#231a04;background:var(--gold);font-weight:700}
+  .desc{color:#e6e2d2;white-space:pre-wrap;word-break:break-word;margin:0}
+  .meta{color:var(--muted);font-size:14.5px;display:flex;flex-direction:column;gap:2px}
+  .meta .price{color:var(--gold2);font-weight:700;font-size:16px}
+  .card .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+  .call{
+    text-decoration:none;border-radius:12px;padding:9px 16px;font-weight:700;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a04;
+  }
+  .videolink{
+    text-decoration:none;border:1px solid var(--teal);color:var(--teal);
+    border-radius:12px;padding:8px 14px;
+  }
+  .empty,.loading,.errorbox{
+    border:1px dashed var(--line);border-radius:var(--radius);
+    padding:28px 18px;text-align:center;color:var(--muted);
+  }
+  .errorbox{border-color:#7f2d2d;color:#fecaca}
+  /* admin */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+  .stat{
+    background:#07271f;border:1px solid var(--line);border-radius:14px;
+    padding:14px;text-align:center;
+  }
+  .stat .num{font-size:30px;font-weight:800;color:var(--gold2);line-height:1.2}
+  .stat .lbl{color:var(--muted);font-size:14px}
+  .adminlist{display:flex;flex-direction:column;gap:10px}
+  .adminrow{
+    background:#07271f;border:1px solid var(--line);border-radius:14px;
+    padding:13px 15px;display:flex;flex-direction:column;gap:7px;
+  }
+  .adminrow .rowbtns{display:flex;gap:7px;flex-wrap:wrap}
+  .adminrow img.slip{max-width:220px;max-height:220px;border-radius:10px;border:1px solid var(--line)}
+  .toggle-on{border-color:var(--gold)!important;color:var(--gold2)!important}
+  h3.adminh{margin:26px 0 10px;font-size:18px;color:var(--gold2)}
+  .checkrow{display:flex;align-items:center;gap:9px;margin-top:12px;color:var(--muted)}
+  .checkrow input{width:20px;height:20px;accent-color:var(--gold)}
+  .msg{margin-top:12px;font-size:15px;min-height:1.4em}
+  .msg.ok{color:var(--ok)} .msg.err{color:var(--danger)}
+  .hidden{display:none!important}
+  /* policy */
+  .policy h3{color:var(--gold2);margin:20px 0 6px;font-size:17px}
+  .policy p,.policy li{color:#e6e2d2}
+  .policy ul{margin:6px 0;padding-left:22px}
+  .policy .en{color:var(--muted);font-size:14.5px}
+  footer{
+    margin-top:48px;border-top:1px solid var(--line);padding-top:22px;
+    color:var(--muted);font-size:14.5px;
+  }
+  footer h2{font-size:18px;color:var(--text)}
+  footer ol{padding-left:22px}
+  footer li{margin:5px 0}
+  code{background:#07271f;border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:var(--gold2);word-break:break-all}
+  #toast{
+    position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);
+    background:#0f473c;border:1px solid var(--gold);color:var(--text);
+    border-radius:12px;padding:11px 20px;font-size:15px;opacity:0;
+    pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center;
+    box-shadow:0 12px 32px rgba(0,0,0,.45);
+  }
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div id="smartBanner" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#0f473c;border:1px solid #c9a227;border-radius:14px;padding:14px 16px;margin:16px 0">
+    <div><strong>📱 မြန်မာအလုပ်သမား အကူ App</strong><br><span style="opacity:.85">App ရှိပြီးသားဆို ဒီကနေ တိုက်ရိုက်ဖွင့်ပါ။ မရှိသေးရင် Play Store / owner ဆီက APK download လုပ်ပါ။</span></div>
+    <a href="workerhelper://open" style="background:#c9a227;color:#10201b;font-weight:700;text-decoration:none;border-radius:10px;padding:11px 18px;white-space:nowrap">📱 App ဖွင့်မယ်</a>
+  </div>
+  <header class="top">
+    <div class="logo" aria-hidden="true">🇲🇲</div>
+    <div>
+      <h1>မြန်မာအလုပ်သမား <span class="gold">အကူ</span></h1>
+      <p class="tagline">အလုပ်အကိုင် · အခန်းငှား · အကူအညီ · Community — app မဖွင့်ဘဲ browser ကနေ ကြည့်လို့ရပါတယ်</p>
+    </div>
+  </header>
+
+  <nav class="main">
+    <a href="#board">📋 ကြော်ငြာဘုတ်</a>
+    <a href="#owner">👑 Owner Login</a>
+    <a href="#privacy">🔒 Privacy Policy</a>
+    <a href="#delete-account">🗑️ အကောင့်ဖျက်ရန်</a>
+    <a href="#hosting">🌐 Hosting လမ်းညွှန်</a>
+  </nav>
+
+  <div id="announceBox" aria-live="polite"></div>
+
+  <!-- ================= Public board ================= -->
+  <section id="board">
+    <h2>📋 <span class="gold">ကြော်ငြာဘုတ်</span></h2>
+    <p class="sub">App ထဲက အများသုံး ကြော်ငြာတွေကို ဒီမှာ တိုက်ရိုက် ကြည့်နိုင်ပါတယ်။ ဆက်သွယ်ချင်ရင် ဖုန်းခေါ်ခလုတ်ကို နှိပ်ပါ။</p>
+
+    <div class="tabs" role="tablist" aria-label="ကြော်ငြာ အမျိုးအစား">
+      <button type="button" class="tab active" data-tab="job">💼 အလုပ်အကိုင်</button>
+      <button type="button" class="tab" data-tab="rental">🏠 အခန်းငှား</button>
+      <button type="button" class="tab" data-tab="help">🆘 အကူအညီ</button>
+      <button type="button" class="tab" data-tab="feed">📰 Feed</button>
+    </div>
+
+    <div class="controls">
+      <input type="search" id="searchInput" aria-label="ရှာဖွေရန်" autocomplete="off">
+      <button type="button" class="btn" id="refreshBtn">🔄 ပြန်တင်ရန်</button>
+    </div>
+
+    <div id="boardStatus" class="loading">ကြော်ငြာတွေ တင်နေပါတယ်…</div>
+    <div id="boardGrid" class="grid hidden"></div>
+  </section>
+
+  <!-- ================= Owner / Admin ================= -->
+  <section id="owner">
+    <h2>👑 <span class="gold">Owner Login</span></h2>
+    <p class="sub">App ပိုင်ရှင်အတွက် သီးသန့်ပါ။ Owner email နဲ့ login ဝင်မှသာ Admin အပိုင်း ပေါ်လာပါမယ်။</p>
+
+    <div class="panel" id="loginPanel">
+      <form id="loginForm">
+        <label for="loginEmail">Email</label>
+        <input type="email" id="loginEmail" autocomplete="username" required>
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" autocomplete="current-password" required>
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+          <button type="submit" class="btn gold" id="loginBtn">Login ဝင်ရန်</button>
+        </div>
+        <p class="msg" id="loginMsg" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <div class="panel hidden" id="signedInPanel">
+      <p style="margin:0">Login ဝင်ထားသည် — <b id="signedInEmail"></b></p>
+      <p class="msg err hidden" id="notOwnerMsg">ဒီ email က owner email မဟုတ်လို့ Admin အပိုင်းကို ပြလို့ မရပါဘူး။</p>
+      <div style="margin-top:12px">
+        <button type="button" class="btn" id="logoutBtn">Logout ထွက်ရန်</button>
+      </div>
+    </div>
+
+    <div class="panel hidden" id="adminPanel" style="margin-top:16px">
+      <h2 style="font-size:20px">👑 Admin <span class="gold">Panel</span></h2>
+      <p class="sub">စာရင်းအင်း၊ ကြော်ငြာ စီမံမှု၊ Premium ငွေလွှဲ အတည်ပြုမှုနှင့် ကြေညာချက် တင်ရန်။</p>
+      <div style="margin-bottom:16px">
+        <button type="button" class="btn" id="adminRefreshBtn">🔄 Admin အချက်အလက် ပြန်တင်ရန်</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="num" id="statPosts">–</div><div class="lbl">ကြော်ငြာ စုစုပေါင်း</div></div>
+        <div class="stat"><div class="num" id="statUsers">–</div><div class="lbl">အသုံးပြုသူ (profiles)</div></div>
+        <div class="stat"><div class="num" id="statPayments">–</div><div class="lbl">ငွေလွှဲ စောင့်ဆိုင်းနေဆဲ</div></div>
+        <div class="stat"><div class="num" id="statReports">–</div><div class="lbl">Report လုပ်ထားမှု</div></div>
+      </div>
+
+      <h3 class="adminh">💳 Premium ငွေလွှဲ တောင်းဆိုမှုများ (စောင့်ဆိုင်းနေဆဲ)</h3>
+      <p class="sub">အတည်ပြု/ပယ်ချရင် တောင်းဆိုမှုရဲ့ status ကိုပဲ ပြောင်းပေးပါတယ်။ Premium code ထုတ်ပေးတာကိုတော့ app ထဲက Admin Panel ကနေ ဆက်လုပ်ပါ။</p>
+      <div id="paymentList" class="adminlist"><div class="empty">တင်နေပါတယ်…</div></div>
+
+      <h3 class="adminh">📋 ကြော်ငြာများ စီမံရန်</h3>
+      <div id="adminPostList" class="adminlist"><div class="empty">တင်နေပါတယ်…</div></div>
+
+      <h3 class="adminh">📣 ကြေညာချက် အသစ်တင်ရန်</h3>
+      <form id="announceForm">
+        <label for="annTitle">ခေါင်းစဉ်</label>
+        <input type="text" id="annTitle" required maxlength="200">
+        <label for="annBody">အကြောင်းအရာ</label>
+        <textarea id="annBody" rows="3" required maxlength="2000"></textarea>
+        <div class="checkrow">
+          <input type="checkbox" id="annActive" checked>
+          <label for="annActive" style="margin:0">ချက်ချင်း ပြသရန် (active)</label>
+        </div>
+        <div style="margin-top:16px">
+          <button type="submit" class="btn gold" id="annBtn">ကြေညာချက် တင်ရန်</button>
+        </div>
+        <p class="msg" id="annMsg" aria-live="polite"></p>
+      </form>
+
+      <h3 class="adminh">📣 ကြေညာချက်များ</h3>
+      <div id="announceList" class="adminlist"><div class="empty">တင်နေပါတယ်…</div></div>
+    </div>
+  </section>
+
+  <!-- ================= Privacy ================= -->
+  <section id="privacy" class="policy">
+    <h2>🔒 <span class="gold">Privacy Policy</span> — ကိုယ်ရေးအချက်အလက် မူဝါဒ</h2>
+    <p class="sub">မြန်မာအလုပ်သမား အကူ (Myanmar Worker Helper) app နှင့် ဒီဝဘ်စာမျက်နှာအတွက် · နောက်ဆုံး ပြင်ဆင်သည့်ရက် — ၂၀၂၆-၁၂-၂၀</p>
+    <div class="panel">
+      <h3>၁။ ဖုန်းထဲမှာပဲ သိမ်းတဲ့ အချက်အလက်</h3>
+      <p>လစာ/OT တွက်ချက်မှု၊ စာရွက်စာတမ်း သက်တမ်းသတိပေးချက်၊ အသုံးစရိတ် မှတ်တမ်း၊ ဆက်တင်များနှင့် AI assistant အတွက် ကိုယ်တိုင်ထည့်တဲ့ API key တို့ဟာ သင့်ဖုန်းထဲမှာပဲ သိမ်းထားပါတယ်။ API key ကို server ဆီ မပို့ပါဘူး။</p>
+      <p class="en">Salary/OT calculations, document-expiry reminders, expense records, settings, and any AI API key you enter are stored only on your device. Your API key is never sent to our server.</p>
+
+      <h3>၂။ အကောင့်နှင့် Cloud Sync (Supabase)</h3>
+      <p>အကောင့် ဖွင့်ထားရင် email၊ နာမည်နှင့် sync လုပ်ထားတဲ့ app အချက်အလက်တွေကို Supabase cloud မှာ သိမ်းပါတယ်။ Row Level Security ကြောင့် ကိုယ့်အချက်အလက်ကို ကိုယ်ပဲ ဖတ်/ပြင်နိုင်ပြီး တခြားသူ ကြည့်လို့ မရပါဘူး။ Password ကို Supabase Auth က လုံခြုံစွာ စီမံပြီး ကျွန်ုပ်တို့ မြင်ရခြင်း မရှိပါ။</p>
+      <p class="en">If you create an account, your email, name, and synced app data are stored in Supabase. Row Level Security means only you can read or change your own data. Passwords are handled securely by Supabase Auth and are never visible to us.</p>
+
+      <h3>၃။ အများမြင် ကြော်ငြာများ</h3>
+      <p>အလုပ်အကိုင်/အခန်းငှား/အကူအညီ/Feed ကြော်ငြာတင်ရင် ခေါင်းစဉ်၊ အကြောင်းအရာ၊ နေရာ၊ ဈေးနှုန်း၊ ဆက်သွယ်ရန် ဖုန်းနံပါတ်၊ ဓာတ်ပုံ/ဗီဒီယို link တို့ကို အများမြင်အောင် ပြသပါတယ် — app ထဲမှာရော ဒီဝဘ်စာမျက်နှာမှာပါ ပေါ်ပါတယ်။ ကိုယ်ရေးကိုယ်တာ အချက်အလက်ကို ကြော်ငြာထဲ မထည့်ဖို့ သတိပြုပါ။ ကြော်ငြာကို ကိုယ်တိုင် ပြင်/ဖျက်နိုင်ပါတယ်။</p>
+      <p class="en">Posts you publish (jobs, rentals, help, feed) — including title, description, location, price, contact number, and any photo/video link — are public and visible in the app and on this web page. Do not put private information in a post. You can edit or delete your own posts.</p>
+
+      <h3>၄။ စကားပြောခြင်း၊ အဆင့်သတ်မှတ်ခြင်းနှင့် Premium</h3>
+      <p>App ထဲက chat စာတွေကို ပို့သူနဲ့ လက်ခံသူပဲ ဖတ်နိုင်ပါတယ်။ Review/အဆင့်တွေက အများမြင်ပါတယ်။ Premium ဝယ်ရင် ငွေလွှဲ slip ဓာတ်ပုံကို အတည်ပြုဖို့အတွက်သာ သုံးပြီး ပိုင်ရှင်ပဲ ကြည့်နိုင်ပါတယ်။</p>
+      <p class="en">In-app chat messages are visible only to the sender and receiver. Reviews are public. If you buy Premium, your payment slip image is used only for approval and is visible only to the owner.</p>
+
+      <h3>၅။ အမည်မသိ အသုံးပြုမှု စာရင်းအင်း</h3>
+      <p>App ကို တိုးတက်အောင် လုပ်ဖို့ မည်သူမည်ဝါမှန်း မသိနိုင်တဲ့ အမည်မသိ (anonymous) အသုံးပြုမှု event တွေကို စုဆောင်းနိုင်ပါတယ်။ ဒါတွေထဲမှာ နာမည်၊ email သို့မဟုတ် ကိုယ်ရေးအချက်အလက် မပါပါဘူး။</p>
+      <p class="en">We may collect anonymous usage events to improve the app. These contain no name, email, or personal information.</p>
+
+      <h3>၆။ ကြော်ငြာ (Ads) မရှိပါ</h3>
+      <p>ဒီ app မှာ ကြော်ငြာ (ads) မပြပါဘူး၊ အချက်အလက်ကို မရောင်းပါဘူး၊ ကြော်ငြာကုမ္ပဏီတွေဆီ မမျှဝေပါဘူး။</p>
+      <p class="en">This app shows no ads. We do not sell your data or share it with advertisers.</p>
+
+      <h3>၇။ ဆက်သွယ်ရန်</h3>
+      <p>ကိုယ်ရေးအချက်အလက်နဲ့ ပတ်သက်ပြီး မေးချင်/တောင်းဆိုချင်တာ ရှိရင် <a href="mailto:1999kzt999@gmail.com">1999kzt999@gmail.com</a> ကို email ပို့ပါ။</p>
+      <p class="en">For privacy questions or requests, email <a href="mailto:1999kzt999@gmail.com">1999kzt999@gmail.com</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= Delete account ================= -->
+  <span id="delete"></span>
+  <section id="delete-account" class="policy">
+    <h2>🗑️ <span class="gold">အကောင့် ဖျက်ရန်</span> — Delete Your Account</h2>
+    <p class="sub">မြန်မာအလုပ်သမား အကူ အကောင့်နှင့် အချက်အလက်များ ဖျက်နည်း</p>
+    <div class="panel">
+      <h3>နည်း ၁ — App ထဲကနေ ကိုယ်တိုင် ဖျက်ရန်</h3>
+      <ul>
+        <li>App ကို ဖွင့်ပြီး ကိုယ့်အကောင့်နဲ့ login ဝင်ထားပါ။</li>
+        <li>ဆက်တင် (Settings) → အကောင့် (Account) ကို သွားပါ။</li>
+        <li>“အကောင့် ဖျက်ရန်” ကို နှိပ်ပြီး အတည်ပြုပါ။</li>
+      </ul>
+      <p class="en">In the app: sign in, go to Settings → Account, tap “Delete account”, and confirm.</p>
+
+      <h3>နည်း ၂ — Email ဖြင့် တောင်းဆိုရန်</h3>
+      <p>App ကို ဖျက်လိုက်ပြီ ဖြစ်စေ၊ ဝင်လို့ မရတော့သည် ဖြစ်စေ အကောင့် ဖွင့်ထားတဲ့ email ကနေ <a href="mailto:1999kzt999@gmail.com?subject=Delete%20my%20account">1999kzt999@gmail.com</a> ကို “Delete my account” လို့ ခေါင်းစဉ်တပ်ပြီး ပို့ပါ။ ၃၀ ရက်အတွင်း ဖျက်ပေးပါမယ်။</p>
+      <p class="en">If you can no longer use the app, email <a href="mailto:1999kzt999@gmail.com?subject=Delete%20my%20account">1999kzt999@gmail.com</a> from your account email with the subject “Delete my account”. We will delete it within 30 days.</p>
+
+      <h3>ဘာတွေ ပျက်သွားမလဲ</h3>
+      <ul>
+        <li>အကောင့် (email နှင့် login) — အပြီးတိုင် ပျက်ပါမယ်။</li>
+        <li>Cloud sync အချက်အလက်နှင့် profile — ပျက်ပါမယ်။</li>
+        <li>တင်ထားတဲ့ ကြော်ငြာများ၊ chat စာများနှင့် review များ — ပျက်ပါမယ်။</li>
+        <li>Premium သက်တမ်း ကျန်နေရင်လည်း ပြန်အမ်းငွေ မရနိုင်တော့ပါ။</li>
+        <li>ဖုန်းထဲမှာပဲ ရှိတဲ့ အချက်အလက်တွေကိုတော့ app ကို uninstall လုပ်ရင် ပျက်သွားပါမယ်။</li>
+      </ul>
+      <p class="en">Deleting your account permanently removes your login, cloud-synced data and profile, your posts, chat messages, and reviews. Any remaining Premium time is lost. Data stored only on your phone is removed when you uninstall the app.</p>
+    </div>
+  </section>
+
+  <!-- ================= Hosting guide ================= -->
+  <footer id="hosting">
+    <h2>🌐 ဒီစာမျက်နှာကို အင်တာနက်ပေါ် အခမဲ့ တင်နည်း</h2>
+    <p><b>နည်း ၁ — Netlify Drop (အလွယ်ဆုံး)</b></p>
+    <ol>
+      <li>ကွန်ပျူတာ browser မှာ <code>app.netlify.com/drop</code> ကို ဖွင့်ပါ။</li>
+      <li>ဒီဖိုင်ကို <code>index.html</code> လို့ နာမည်ပြောင်းပြီး စာမျက်နှာပေါ် ဆွဲချလိုက်ပါ။</li>
+      <li><code>https://xxxx.netlify.app</code> link ရလာရင် မျှဝေလို့ ရပါပြီ။ အမြဲသုံးဖို့ Netlify account အခမဲ့ ဖွင့်ပြီး site ကို claim လုပ်ထားပါ။</li>
+    </ol>
+    <p><b>နည်း ၂ — GitHub Pages (အခမဲ့၊ အမြဲတမ်း)</b></p>
+    <ol>
+      <li><code>github.com</code> မှာ Public repository အသစ် ဆောက်ပါ။</li>
+      <li>ဒီဖိုင်ကို <code>index.html</code> နာမည်နဲ့ upload လုပ်ပါ (Add file → Upload files)။</li>
+      <li>Settings → Pages → Source: “Deploy from a branch”၊ Branch: <code>main</code> / <code>/ (root)</code> ရွေးပြီး Save နှိပ်ပါ။</li>
+      <li>၁–၂ မိနစ်နေရင် <code>https://&lt;username&gt;.github.io/&lt;repository&gt;/</code> link ရလာပါမယ်။</li>
+    </ol>
+    <p>Play Store အတွက် URL များ — Privacy: <code>https://kyaw5064.github.io/worker-helper-web/privacy.html</code> · Account deletion: <code>https://kyaw5064.github.io/worker-helper-web/delete-account.html</code></p>
+    <p>မြန်မာအလုပ်သမား အကူ · ဆက်သွယ်ရန် <a href="mailto:1999kzt999@gmail.com">1999kzt999@gmail.com</a></p>
+  </footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- Supabase JS (UMD build from jsDelivr CDN) — no build step needed. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+'use strict';
+/* Supabase project (same project as the Android app).
+   The publishable key below is a public key: it is safe to embed
+   ONLY because Row Level Security restricts every user to their
+   own data and owner-only actions to the owner emails.
+   NEVER put a secret key in this file. */
+var SUPABASE_URL = 'https://mrsawemgwhxituvomapj.supabase.co';
+var SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_xg9RuyiXv8QjPRwh9EHMhQ_Xr0PN8Te';
+var OWNER_EMAILS = ['1999kzt999@gmail.com', 'www.1999kzt999@gmail.com'];
+
+var TYPE_LABELS = { job: '💼 အလုပ်အကိုင်', rental: '🏠 အခန်းငှား', help: '🆘 အကူအညီ', feed: '📰 Feed', story: '📰 Story' };
+
+var sb = null;
+var currentTab = 'job';
+var searchText = '';
+var allPosts = [];
+var currentUser = null;
+
+function $(id) { return document.getElementById(id); }
+
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+var toastTimer = null;
+function toast(text) {
+  var t = $('toast');
+  t.textContent = text;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove('show'); }, 3200);
+}
+
+/* photo/slip columns hold base64 (sometimes a full data: URL). */
+function imgSrc(v) {
+  if (!v) return '';
+  var s = String(v).trim();
+  if (!s) return '';
+  if (s.indexOf('data:image/') === 0) return s;
+  if (/^https?:\/\//i.test(s)) return s;
+  var b64 = s.replace(/\s+/g, '');
+  if (b64.length > 80 && /^[A-Za-z0-9+/=]+$/.test(b64)) {
+    return 'data:image/jpeg;base64,' + b64;
+  }
+  return '';
+}
+
+function safeHttpUrl(v) {
+  if (!v) return '';
+  var s = String(v).trim();
+  return /^https?:\/\/[^\s"'<>]+$/i.test(s) ? s : '';
+}
+
+function telHref(contact) {
+  var digits = String(contact || '').replace(/[^0-9+]/g, '');
+  return digits.replace(/\+/g, '').length >= 6 ? 'tel:' + digits : '';
+}
+
+function fmtDate(iso) {
+  if (!iso) return '';
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) return '';
+  try { return d.toLocaleString('my-MM', { dateStyle: 'medium', timeStyle: 'short' }); }
+  catch (e) { return d.toLocaleString(); }
+}
+
+function isOwner(email) {
+  if (!email) return false;
+  return OWNER_EMAILS.indexOf(String(email).trim().toLowerCase()) !== -1;
+}
+
+/* ---------------- Public board ---------------- */
+
+function postMatchesTab(p) {
+  if (currentTab === 'feed') return p.type === 'feed' || p.type === 'story';
+  return p.type === currentTab;
+}
+
+function postMatchesSearch(p) {
+  if (!searchText) return true;
+  var hay = [p.title, p.description, p.location, p.category, p.author_name, p.price]
+    .join(' ').toLowerCase();
+  return hay.indexOf(searchText) !== -1;
+}
+
+function cardHtml(p) {
+  var photo = imgSrc(p.photo);
+  var video = safeHttpUrl(p.video_url);
+  var tel = telHref(p.contact);
+  var h = '<article class="card">';
+  if (photo) h += '<img class="photo" alt="" loading="lazy" src="' + esc(photo) + '">';
+  h += '<div class="badges">';
+  h += '<span class="badge type">' + esc(TYPE_LABELS[p.type] || p.type || '') + '</span>';
+  if (p.pinned) h += '<span class="badge pinned">📌 ထိပ်မှာ တင်ထားသည်</span>';
+  if (p.verified) h += '<span class="badge verified">✅ အတည်ပြုပြီး</span>';
+  if (p.resolved) h += '<span class="badge">✔️ ပြီးဆုံးပြီး</span>';
+  h += '</div>';
+  h += '<h3>' + esc(p.title || '(ခေါင်းစဉ် မရှိ)') + '</h3>';
+  if (p.description) h += '<p class="desc">' + esc(p.description) + '</p>';
+  h += '<div class="meta">';
+  if (p.price) h += '<span class="price">💰 ' + esc(p.price) + '</span>';
+  if (p.location) h += '<span>📍 ' + esc(p.location) + '</span>';
+  if (p.category) h += '<span>🏷️ ' + esc(p.category) + '</span>';
+  if (p.author_name) h += '<span>👤 ' + esc(p.author_name) + '</span>';
+  if (p.contact) h += '<span>📞 ' + esc(p.contact) + '</span>';
+  if (p.created_at) h += '<span>🕐 ' + esc(fmtDate(p.created_at)) + '</span>';
+  h += '</div>';
+  if (tel || video) {
+    h += '<div class="actions">';
+    if (tel) h += '<a class="call" href="' + esc(tel) + '">📞 ဖုန်းခေါ်ရန်</a>';
+    if (video) h += '<a class="videolink" href="' + esc(video) + '" target="_blank" rel="noopener noreferrer">▶️ ဗီဒီယို ကြည့်ရန်</a>';
+    h += '</div>';
+  }
+  h += '</article>';
+  return h;
+}
+
+function renderBoard() {
+  var grid = $('boardGrid');
+  var status = $('boardStatus');
+  var list = allPosts.filter(function (p) { return postMatchesTab(p) && postMatchesSearch(p); });
+  if (!list.length) {
+    grid.classList.add('hidden');
+    grid.innerHTML = '';
+    status.className = 'empty';
+    status.textContent = searchText
+      ? 'ရှာထားတာနဲ့ ကိုက်တဲ့ ကြော်ငြာ မတွေ့ပါဘူး။'
+      : 'ဒီအမျိုးအစားမှာ ကြော်ငြာ မရှိသေးပါဘူး။ App ထဲကနေ တင်လို့ ရပါတယ်။';
+    status.classList.remove('hidden');
+    return;
+  }
+  status.classList.add('hidden');
+  grid.innerHTML = list.map(cardHtml).join('');
+  grid.classList.remove('hidden');
+}
+
+function loadBoard() {
+  var status = $('boardStatus');
+  var grid = $('boardGrid');
+  status.className = 'loading';
+  status.textContent = 'ကြော်ငြာတွေ တင်နေပါတယ်…';
+  status.classList.remove('hidden');
+  grid.classList.add('hidden');
+  if (!sb) {
+    status.className = 'errorbox';
+    status.textContent = 'Supabase library တင်လို့ မရပါဘူး။ အင်တာနက် ချိတ်ဆက်မှု စစ်ပြီး စာမျက်နှာကို ပြန်ဖွင့်ပါ။';
+    return Promise.resolve();
+  }
+  /* select('*') so newer columns (e.g. video_url in v8) appear
+     automatically when present, and nothing breaks before that. */
+  return sb.from('public_posts').select('*')
+    .order('pinned', { ascending: false })
+    .order('created_at', { ascending: false })
+    .limit(200)
+    .then(function (res) {
+      if (res.error) throw res.error;
+      allPosts = res.data || [];
+      renderBoard();
+    })
+    .catch(function (err) {
+      /* Older database without the pinned column: retry plain. */
+      return sb.from('public_posts').select('*')
+        .order('created_at', { ascending: false })
+        .limit(200)
+        .then(function (res2) {
+          if (res2.error) throw res2.error;
+          allPosts = res2.data || [];
+          renderBoard();
+        })
+        .catch(function () {
+          status.className = 'errorbox';
+          status.textContent = 'ကြော်ငြာတွေ တင်လို့ မရပါဘူး။ (' + (err && err.message ? err.message : 'network error') + ') ပြန်တင်ရန် ခလုတ်ကို နှိပ်ပြီး ထပ်စမ်းပါ။';
+          status.classList.remove('hidden');
+        });
+    });
+}
+
+function loadAnnouncements() {
+  if (!sb) return Promise.resolve();
+  return sb.from('announcements').select('id,title,body,active,created_at')
+    .eq('active', true)
+    .order('created_at', { ascending: false })
+    .limit(5)
+    .then(function (res) {
+      var box = $('announceBox');
+      if (res.error || !res.data || !res.data.length) { box.style.display = 'none'; box.innerHTML = ''; return; }
+      box.innerHTML = res.data.map(function (a) {
+        return '<div class="announce"><b>📣 ' + esc(a.title) + '</b>' +
+          (a.body ? '<p>' + esc(a.body) + '</p>' : '') + '</div>';
+      }).join('');
+      box.style.display = 'block';
+    })
+    .catch(function () { /* announcements are optional */ });
+}
+
+/* ---------------- Admin ---------------- */
+
+function countRows(table, filter) {
+  var q = sb.from(table).select('*', { count: 'exact', head: true });
+  if (filter) q = filter(q);
+  return q.then(function (res) {
+    return res.error ? null : (res.count == null ? 0 : res.count);
+  }).catch(function () { return null; });
+}
+
+function setStat(id, n) { $(id).textContent = (n == null ? '–' : String(n)); }
+
+function loadStats() {
+  return Promise.all([
+    countRows('public_posts'),
+    countRows('profiles'),
+    countRows('payment_requests', function (q) { return q.eq('status', 'pending'); }),
+    countRows('post_reports')
+  ]).then(function (r) {
+    setStat('statPosts', r[0]);
+    setStat('statUsers', r[1]);
+    setStat('statPayments', r[2]);
+    setStat('statReports', r[3]);
+  });
+}
+
+function adminPostHtml(p) {
+  var h = '<div class="adminrow">';
+  h += '<div class="badges">';
+  h += '<span class="badge type">' + esc(TYPE_LABELS[p.type] || p.type || '') + '</span>';
+  if (p.pinned) h += '<span class="badge pinned">📌 Pinned</span>';
+  if (p.verified) h += '<span class="badge verified">✅ Verified</span>';
+  if (p.hidden) h += '<span class="badge hiddenb">🙈 ဝှက်ထားသည်</span>';
+  h += '</div>';
+  h += '<b>' + esc(p.title || '(ခေါင်းစဉ် မရှိ)') + '</b>';
+  if (p.description) h += '<span class="desc">' + esc(String(p.description).slice(0, 240)) + '</span>';
+  h += '<span class="meta">';
+  if (p.location) h += '<span>📍 ' + esc(p.location) + '</span>';
+  if (p.price) h += '<span>💰 ' + esc(p.price) + '</span>';
+  if (p.contact) h += '<span>📞 ' + esc(p.contact) + '</span>';
+  if (p.author_name) h += '<span>👤 ' + esc(p.author_name) + '</span>';
+  if (p.created_at) h += '<span>🕐 ' + esc(fmtDate(p.created_at)) + '</span>';
+  h += '</span>';
+  h += '<div class="rowbtns">';
+  h += '<button type="button" class="btn small' + (p.verified ? ' toggle-on' : '') + '" data-action="toggle" data-field="verified" data-id="' + esc(p.id) + '" data-value="' + (p.verified ? '1' : '0') + '">' + (p.verified ? '✅ Verified ဖြုတ်ရန်' : '✅ Verified လုပ်ရန်') + '</button>';
+  h += '<button type="button" class="btn small' + (p.pinned ? ' toggle-on' : '') + '" data-action="toggle" data-field="pinned" data-id="' + esc(p.id) + '" data-value="' + (p.pinned ? '1' : '0') + '">' + (p.pinned ? '📌 Pin ဖြုတ်ရန်' : '📌 Pin လုပ်ရန်') + '</button>';
+  h += '<button type="button" class="btn small' + (p.hidden ? ' toggle-on' : '') + '" data-action="toggle" data-field="hidden" data-id="' + esc(p.id) + '" data-value="' + (p.hidden ? '1' : '0') + '">' + (p.hidden ? '👁️ ပြန်ပြရန်' : '🙈 ဝှက်ရန်') + '</button>';
+  h += '<button type="button" class="btn small danger" data-action="delete-post" data-id="' + esc(p.id) + '">🗑️ ဖျက်ရန်</button>';
+  h += '</div></div>';
+  return h;
+}
+
+function loadAdminPosts() {
+  var box = $('adminPostList');
+  box.innerHTML = '<div class="empty">တင်နေပါတယ်…</div>';
+  return sb.from('public_posts').select('*')
+    .order('created_at', { ascending: false })
+    .limit(100)
+    .then(function (res) {
+      if (res.error) throw res.error;
+      var list = res.data || [];
+      box.innerHTML = list.length ? list.map(adminPostHtml).join('')
+        : '<div class="empty">ကြော်ငြာ မရှိသေးပါဘူး။</div>';
+    })
+    .catch(function (err) {
+      box.innerHTML = '<div class="errorbox">ကြော်ငြာတွေ တင်လို့ မရပါဘူး။ (' + esc(err && err.message ? err.message : '') + ')</div>';
+    });
+}
+
+function paymentHtml(r) {
+  var slip = imgSrc(r.slip);
+  var h = '<div class="adminrow">';
+  h += '<b>💳 ' + esc(r.email || '(email မရှိ)') + '</b>';
+  h += '<span class="meta">';
+  if (r.plan) h += '<span>Plan — ' + esc(r.plan) + '</span>';
+  if (r.amount != null && r.amount !== '') h += '<span>ပမာဏ — ฿' + esc(r.amount) + '</span>';
+  h += '<span>Status — ' + esc(r.status || 'pending') + '</span>';
+  if (r.created_at) h += '<span>🕐 ' + esc(fmtDate(r.created_at)) + '</span>';
+  h += '</span>';
+  if (slip) h += '<img class="slip" alt="ငွေလွှဲ slip" src="' + esc(slip) + '">';
+  h += '<div class="rowbtns">';
+  h += '<button type="button" class="btn small gold" data-action="pay-approve" data-id="' + esc(r.id) + '">✅ အတည်ပြုရန်</button>';
+  h += '<button type="button" class="btn small danger" data-action="pay-reject" data-id="' + esc(r.id) + '">❌ ပယ်ချရန်</button>';
+  h += '</div></div>';
+  return h;
+}
+
+function loadPayments() {
+  var box = $('paymentList');
+  box.innerHTML = '<div class="empty">တင်နေပါတယ်…</div>';
+  return sb.from('payment_requests').select('*')
+    .eq('status', 'pending')
+    .order('created_at', { ascending: false })
+    .limit(100)
+    .then(function (res) {
+      if (res.error) throw res.error;
+      var list = res.data || [];
+      box.innerHTML = list.length ? list.map(paymentHtml).join('')
+        : '<div class="empty">စောင့်ဆိုင်းနေတဲ့ ငွေလွှဲ တောင်းဆိုမှု မရှိပါဘူး။ 🎉</div>';
+    })
+    .catch(function (err) {
+      box.innerHTML = '<div class="errorbox">ငွေလွှဲ တောင်းဆိုမှုတွေ တင်လို့ မရပါဘူး။ (' + esc(err && err.message ? err.message : '') + ')</div>';
+    });
+}
+
+function announceAdminHtml(a) {
+  var h = '<div class="adminrow">';
+  h += '<b>📣 ' + esc(a.title) + '</b>';
+  if (a.body) h += '<span class="desc">' + esc(a.body) + '</span>';
+  h += '<span class="meta"><span>' + (a.active ? '🟢 ပြသနေသည် (active)' : '⚪ ပိတ်ထားသည်') +
+    (a.created_at ? ' · 🕐 ' + esc(fmtDate(a.created_at)) : '') + '</span></span>';
+  h += '<div class="rowbtns">';
+  h += '<button type="button" class="btn small' + (a.active ? ' toggle-on' : '') + '" data-action="ann-toggle" data-id="' + esc(a.id) + '" data-value="' + (a.active ? '1' : '0') + '">' + (a.active ? 'ပိတ်ရန်' : 'ပြန်ဖွင့်ရန်') + '</button>';
+  h += '<button type="button" class="btn small danger" data-action="ann-delete" data-id="' + esc(a.id) + '">🗑️ ဖျက်ရန်</button>';
+  h += '</div></div>';
+  return h;
+}
+
+function loadAdminAnnouncements() {
+  var box = $('announceList');
+  box.innerHTML = '<div class="empty">တင်နေပါတယ်…</div>';
+  return sb.from('announcements').select('id,title,body,active,created_at')
+    .order('created_at', { ascending: false })
+    .limit(50)
+    .then(function (res) {
+      if (res.error) throw res.error;
+      var list = res.data || [];
+      box.innerHTML = list.length ? list.map(announceAdminHtml).join('')
+        : '<div class="empty">ကြေညာချက် မရှိသေးပါဘူး။</div>';
+    })
+    .catch(function (err) {
+      box.innerHTML = '<div class="errorbox">ကြေညာချက်တွေ တင်လို့ မရပါဘူး။ (' + esc(err && err.message ? err.message : '') + ')</div>';
+    });
+}
+
+function loadAdmin() {
+  if (!sb || !currentUser || !isOwner(currentUser.email)) return Promise.resolve();
+  return Promise.all([loadStats(), loadPayments(), loadAdminPosts(), loadAdminAnnouncements()]);
+}
+
+function refreshAll() {
+  return Promise.all([loadBoard(), loadAnnouncements(), loadAdmin()]);
+}
+
+/* Admin button actions (event delegation) */
+document.addEventListener('click', function (ev) {
+  var btn = ev.target.closest ? ev.target.closest('[data-action]') : null;
+  if (!btn || !sb) return;
+  var action = btn.getAttribute('data-action');
+  var id = btn.getAttribute('data-id');
+  if (!id) return;
+
+  function busy(promise, okText) {
+    btn.disabled = true;
+    return promise.then(function (res) {
+      if (res && res.error) throw res.error;
+      toast(okText);
+      return refreshAll();
+    }).catch(function (err) {
+      btn.disabled = false;
+      toast('မအောင်မြင်ပါဘူး — ' + (err && err.message ? err.message : 'error'));
+    });
+  }
+
+  if (action === 'toggle') {
+    var field = btn.getAttribute('data-field');
+    if (['verified', 'pinned', 'hidden'].indexOf(field) === -1) return;
+    var patch = {};
+    patch[field] = btn.getAttribute('data-value') !== '1';
+    busy(sb.from('public_posts').update(patch).eq('id', id), 'ပြင်ပြီးပါပြီ ✅');
+  } else if (action === 'delete-post') {
+    if (!window.confirm('ဒီကြော်ငြာကို အပြီးတိုင် ဖျက်မှာ သေချာလား?')) return;
+    busy(sb.from('public_posts').delete().eq('id', id), 'ကြော်ငြာ ဖျက်ပြီးပါပြီ 🗑️');
+  } else if (action === 'pay-approve') {
+    if (!window.confirm('ဒီငွေလွှဲကို အတည်ပြုမှာ သေချာလား? (status ကိုပဲ ပြောင်းပေးမှာပါ — Premium code ကို app Admin ကနေ ထုတ်ပေးပါ)')) return;
+    busy(sb.from('payment_requests').update({ status: 'approved' }).eq('id', id), 'အတည်ပြုပြီးပါပြီ ✅');
+  } else if (action === 'pay-reject') {
+    if (!window.confirm('ဒီငွေလွှဲ တောင်းဆိုမှုကို ပယ်ချမှာ သေချာလား?')) return;
+    busy(sb.from('payment_requests').update({ status: 'rejected' }).eq('id', id), 'ပယ်ချပြီးပါပြီ ❌');
+  } else if (action === 'ann-toggle') {
+    busy(sb.from('announcements').update({ active: btn.getAttribute('data-value') !== '1' }).eq('id', id), 'ကြေညာချက် ပြင်ပြီးပါပြီ ✅');
+  } else if (action === 'ann-delete') {
+    if (!window.confirm('ဒီကြေညာချက်ကို ဖျက်မှာ သေချာလား?')) return;
+    busy(sb.from('announcements').delete().eq('id', id), 'ကြေညာချက် ဖျက်ပြီးပါပြီ 🗑️');
+  }
+});
+
+/* ---------------- Auth / owner gate ---------------- */
+
+function updateAuthUi() {
+  var signedIn = !!currentUser;
+  $('loginPanel').classList.toggle('hidden', signedIn);
+  $('signedInPanel').classList.toggle('hidden', !signedIn);
+  if (signedIn) $('signedInEmail').textContent = currentUser.email || '';
+  var owner = signedIn && isOwner(currentUser.email);
+  $('notOwnerMsg').classList.toggle('hidden', !(signedIn && !owner));
+  $('adminPanel').classList.toggle('hidden', !owner);
+  if (owner) loadAdmin();
+}
+
+function init() {
+  /* tabs */
+  var tabs = document.querySelectorAll('.tab');
+  Array.prototype.forEach.call(tabs, function (tab) {
+    tab.addEventListener('click', function () {
+      Array.prototype.forEach.call(tabs, function (t) { t.classList.remove('active'); });
+      tab.classList.add('active');
+      currentTab = tab.getAttribute('data-tab');
+      renderBoard();
+    });
+  });
+
+  $('searchInput').addEventListener('input', function (ev) {
+    searchText = ev.target.value.trim().toLowerCase();
+    renderBoard();
+  });
+
+  $('refreshBtn').addEventListener('click', function () {
+    loadBoard(); loadAnnouncements();
+    toast('ပြန်တင်နေပါတယ်… 🔄');
+  });
+
+  $('adminRefreshBtn').addEventListener('click', function () {
+    loadAdmin();
+    toast('Admin အချက်အလက် ပြန်တင်နေပါတယ်… 🔄');
+  });
+
+  if (!window.supabase || !window.supabase.createClient) {
+    loadBoard();
+    $('loginMsg').className = 'msg err';
+    $('loginMsg').textContent = 'Supabase library တင်လို့ မရလို့ login ဝင်လို့ မရပါဘူး။ အင်တာနက် စစ်ပြီး ပြန်ဖွင့်ပါ။';
+    return;
+  }
+  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+  $('loginForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var email = $('loginEmail').value.trim();
+    var password = $('loginPassword').value;
+    var btn = $('loginBtn');
+    var msg = $('loginMsg');
+    btn.disabled = true;
+    msg.className = 'msg';
+    msg.textContent = 'Login ဝင်နေပါတယ်…';
+    sb.auth.signInWithPassword({ email: email, password: password })
+      .then(function (res) {
+        btn.disabled = false;
+        if (res.error) throw res.error;
+        $('loginPassword').value = '';
+        msg.className = 'msg ok';
+        msg.textContent = 'Login အောင်မြင်ပါတယ် ✅';
+        currentUser = res.data && res.data.user ? res.data.user : null;
+        updateAuthUi();
+        if (currentUser && isOwner(currentUser.email)) toast('ကြိုဆိုပါတယ် Owner 👑');
+      })
+      .catch(function (err) {
+        btn.disabled = false;
+        msg.className = 'msg err';
+        msg.textContent = 'Login မအောင်မြင်ပါဘူး — email/password မှန်မမှန် စစ်ပါ။ (' + (err && err.message ? err.message : '') + ')';
+      });
+  });
+
+  $('logoutBtn').addEventListener('click', function () {
+    sb.auth.signOut().then(function () {
+      currentUser = null;
+      updateAuthUi();
+      toast('Logout ထွက်ပြီးပါပြီ 👋');
+    });
+  });
+
+  $('announceForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var btn = $('annBtn');
+    var msg = $('annMsg');
+    btn.disabled = true;
+    msg.className = 'msg';
+    msg.textContent = 'တင်နေပါတယ်…';
+    sb.from('announcements').insert({
+      title: $('annTitle').value.trim(),
+      body: $('annBody').value.trim(),
+      active: $('annActive').checked
+    }).then(function (res) {
+      btn.disabled = false;
+      if (res.error) throw res.error;
+      $('annTitle').value = '';
+      $('annBody').value = '';
+      $('annActive').checked = true;
+      msg.className = 'msg ok';
+      msg.textContent = 'ကြေညာချက် တင်ပြီးပါပြီ 📣';
+      loadAnnouncements();
+      loadAdminAnnouncements();
+    }).catch(function (err) {
+      btn.disabled = false;
+      msg.className = 'msg err';
+      msg.textContent = 'တင်လို့ မရပါဘူး — ' + (err && err.message ? err.message : 'error');
+    });
+  });
+
+  sb.auth.getSession().then(function (res) {
+    var session = res.data && res.data.session;
+    currentUser = session ? session.user : null;
+    updateAuthUi();
+  }).catch(function () { updateAuthUi(); });
+
+  sb.auth.onAuthStateChange(function (_event, session) {
+    currentUser = session ? session.user : null;
+    updateAuthUi();
+  });
+
+  loadBoard();
+  loadAnnouncements();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+</script>
+</body>
+</html>
