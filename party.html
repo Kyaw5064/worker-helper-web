@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7c3aed">
+<title>ပါတီပွဲ လာမည့်သူများ စာရင်း — 24 Dec 2026</title>
+<meta name="description" content="24 December 2026 friends party — RSVP / စာရင်းပေးရန် / ลงชื่อเข้าร่วม / ចុះឈ្មោះ">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --ink:#241332;--muted:#5b4a6e;--card:rgba(255,255,255,.88);--line:rgba(124,58,237,.22);
+  --violet:#7c3aed;--pink:#ec4899;--orange:#f97316;--teal:#0d9488;--gold:#f59e0b;
+  --radius:24px;--shadow:0 24px 60px rgba(46,16,101,.35);
+}
+html,body{margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Myanmar","Noto Sans Thai","Noto Sans Khmer",sans-serif;
+  color:var(--ink);min-height:100vh;line-height:1.65;overflow-x:hidden;
+  background:linear-gradient(125deg,#312e81,#7c3aed,#db2777,#f97316,#0d9488,#312e81);
+  background-size:400% 400%;animation:gradientMove 22s ease infinite;
+}
+@keyframes gradientMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes floatUp{0%{transform:translateY(110vh) rotate(-4deg)}100%{transform:translateY(-25vh) rotate(6deg)}}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+@keyframes popIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 10px 30px rgba(236,72,153,.45)}50%{box-shadow:0 10px 42px rgba(249,115,22,.65)}}
+.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.balloon{position:absolute;bottom:-20vh;width:52px;height:66px;border-radius:50% 50% 50% 50%/55% 55% 45% 45%;opacity:.85;animation:floatUp linear infinite}
+.balloon::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:64px;background:rgba(255,255,255,.65);transform:translateX(-50%)}
+.balloon::before{content:"";position:absolute;left:14px;top:10px;width:14px;height:22px;border-radius:50%;background:rgba(255,255,255,.45);transform:rotate(-18deg)}
+.star{position:absolute;color:#fff;animation:twinkle 2.6s ease-in-out infinite;text-shadow:0 0 12px #fff}
+.wrap{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:18px 14px 44px}
+.langbar{display:flex;gap:8px;justify-content:center;margin:4px 0 16px;flex-wrap:wrap}
+.langbtn{
+  border:2px solid rgba(255,255,255,.75);background:rgba(255,255,255,.18);color:#fff;
+  font:inherit;font-weight:800;font-size:1rem;padding:10px 20px;border-radius:999px;cursor:pointer;
+  backdrop-filter:blur(8px);transition:all .2s;min-height:48px;
+}
+.langbtn.active{background:#fff;color:var(--violet);transform:scale(1.06);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.card{
+  background:var(--card);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.7);
+  border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 22px;margin-bottom:18px;animation:popIn .55s ease both;
+}
+.hero{text-align:center;padding-top:30px}
+.badge{display:inline-block;background:linear-gradient(90deg,var(--pink),var(--orange));color:#fff;font-weight:800;
+  padding:6px 18px;border-radius:999px;font-size:.95rem;box-shadow:0 6px 18px rgba(236,72,153,.4)}
+h1{font-size:2rem;line-height:1.35;margin:14px 0 6px;background:linear-gradient(90deg,var(--violet),var(--pink),var(--orange));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{color:var(--muted);margin:0;font-size:1.05rem}
+.countdown{display:flex;gap:10px;justify-content:center;margin:20px 0 4px;flex-wrap:wrap}
+.cdbox{background:linear-gradient(160deg,#4c1d95,#7c3aed);color:#fff;border-radius:16px;min-width:70px;padding:10px 6px;box-shadow:0 10px 22px rgba(76,29,149,.4)}
+.cdnum{font-size:1.7rem;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.cdlabel{font-size:.8rem;opacity:.9}
+.cdtitle{font-weight:800;color:var(--violet);margin-top:14px}
+h2{font-size:1.3rem;margin:0 0 14px;color:#4c1d95}
+.points{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.points li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.65);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.points .ico{font-size:1.35rem;line-height:1.4;flex:none;animation:wiggle 3s ease-in-out infinite}
+.points p{margin:0}
+label.flabel{display:block;font-weight:800;margin:20px 0 10px;color:#4c1d95;font-size:1.05rem}
+label.flabel:first-of-type{margin-top:4px}
+input[type=text],input[type=email],input[type=password]{
+  width:100%;font:inherit;font-size:1.1rem;padding:14px 16px;border:2px solid var(--line);border-radius:16px;
+  background:#fff;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s;
+}
+input:focus{border-color:var(--violet);box-shadow:0 0 0 4px rgba(124,58,237,.18)}
+.opts{display:grid;gap:10px}
+.opts.cols2{grid-template-columns:1fr 1fr}
+.opts.cols3{grid-template-columns:1fr 1fr 1fr}
+.opt{
+  font:inherit;font-weight:800;font-size:1.02rem;padding:16px 8px;border-radius:18px;cursor:pointer;text-align:center;
+  border:2.5px solid var(--line);background:#fff;color:var(--ink);transition:all .18s;min-height:64px;line-height:1.45;
+}
+.opt .sub{display:block;font-size:.82rem;font-weight:600;color:var(--muted)}
+.opt:active{transform:scale(.97)}
+.opt.sel{border-color:transparent;color:#fff;background:linear-gradient(135deg,var(--violet),var(--pink));transform:scale(1.03);box-shadow:0 12px 26px rgba(219,39,119,.4)}
+.opt.sel .sub{color:rgba(255,255,255,.9)}
+.pickup{
+  display:none;margin-top:14px;background:linear-gradient(135deg,#ecfdf5,#d1fae5);border:2px solid #34d399;
+  color:#065f46;border-radius:16px;padding:14px 16px;font-weight:700;animation:popIn .35s ease both;
+}
+.pickup.show{display:block}
+.note{color:var(--muted);font-size:.95rem;margin-top:16px;text-align:center}
+.error{display:none;background:#fef2f2;border:2px solid #f87171;color:#991b1b;border-radius:16px;padding:13px 16px;font-weight:700;margin-top:16px;animation:popIn .3s ease both}
+.error.show{display:block}
+.bigbtn{
+  width:100%;font:inherit;font-size:1.2rem;font-weight:900;color:#fff;border:none;cursor:pointer;
+  padding:17px;border-radius:999px;margin-top:22px;min-height:60px;
+  background:linear-gradient(90deg,var(--violet),var(--pink),var(--orange));background-size:200% 100%;
+  animation:pulseGlow 2.4s ease-in-out infinite;transition:transform .15s,opacity .2s;
+}
+.bigbtn:active{transform:scale(.98)}
+.bigbtn:disabled{opacity:.55;cursor:wait;animation:none}
+.ghostbtn{
+  width:100%;font:inherit;font-size:1.05rem;font-weight:800;color:var(--violet);background:#fff;cursor:pointer;
+  padding:14px;border-radius:999px;margin-top:12px;border:2.5px solid var(--violet);min-height:54px;
+}
+.sharebtn{
+  width:100%;font:inherit;font-size:1.05rem;font-weight:800;color:#fff;background:rgba(255,255,255,.2);cursor:pointer;
+  padding:15px;border-radius:999px;border:2px solid rgba(255,255,255,.8);backdrop-filter:blur(8px);min-height:56px;
+}
+.summary{background:rgba(255,255,255,.75);border:2px dashed var(--violet);border-radius:18px;padding:16px 18px;display:grid;gap:8px}
+.summary .row{display:flex;justify-content:space-between;gap:14px}
+.summary .k{color:var(--muted);font-weight:700;flex:none}
+.summary .v{font-weight:900;text-align:right;word-break:break-word}
+.bigico{font-size:4rem;text-align:center;line-height:1.2;animation:wiggle 2s ease-in-out infinite}
+.center{text-align:center}
+.hidden{display:none!important}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+.footer{text-align:center;color:rgba(255,255,255,.92);font-size:.92rem;margin-top:6px;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+/* Admin */
+.admin .card{max-width:100%}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.stat{background:linear-gradient(160deg,#4c1d95,#7c3aed);color:#fff;border-radius:16px;padding:14px;text-align:center}
+.stat .n{font-size:1.9rem;font-weight:900;line-height:1.1}
+.stat .l{font-size:.85rem;opacity:.92}
+table{width:100%;border-collapse:collapse;font-size:.95rem;background:#fff;border-radius:14px;overflow:hidden}
+th,td{padding:10px 8px;text-align:left;border-bottom:1px solid #eee;vertical-align:top}
+th{background:#ede9fe;color:#4c1d95}
+.tablewrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
+.adminbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.adminbtns button{flex:1;min-width:140px;font:inherit;font-weight:800;padding:13px;border-radius:999px;cursor:pointer;border:2px solid var(--violet);background:#fff;color:var(--violet);min-height:52px}
+.adminbtns button.primary{background:linear-gradient(90deg,var(--violet),var(--pink));color:#fff;border:none}
+.pickuplist{background:#ecfdf5;border:2px solid #34d399;border-radius:16px;padding:14px 18px}
+.pickuplist ul{margin:6px 0;padding-left:20px}
+@media (max-width:480px){
+  h1{font-size:1.65rem}.card{padding:22px 16px}.opts.cols3{grid-template-columns:1fr}
+  .cdbox{min-width:62px}.cdnum{font-size:1.45rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  body{background-size:100% 100%}
+}
+</style>
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<div class="wrap" id="publicWrap">
+  <div class="langbar" role="group" aria-label="Language">
+    <button type="button" class="langbtn" data-lang="my">မြန်မာ</button>
+    <button type="button" class="langbtn" data-lang="th">ไทย</button>
+    <button type="button" class="langbtn" data-lang="km">ខ្មែរ</button>
+  </div>
+
+  <section class="card hero">
+    <span class="badge" data-i18n="dateBadge"></span>
+    <h1 data-i18n="title"></h1>
+    <p class="subtitle" data-i18n="subtitle"></p>
+    <div class="cdtitle" data-i18n="countdownLabel"></div>
+    <div class="countdown" id="countdown">
+      <div class="cdbox"><div class="cdnum" id="cdD">–</div><div class="cdlabel" data-i18n="days"></div></div>
+      <div class="cdbox"><div class="cdnum" id="cdH">–</div><div class="cdlabel" data-i18n="hours"></div></div>
+      <div class="cdbox"><div class="cdnum" id="cdM">–</div><div class="cdlabel" data-i18n="minutes"></div></div>
+      <div class="cdbox"><div class="cdnum" id="cdS">–</div><div class="cdlabel" data-i18n="seconds"></div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="announceTitle"></h2>
+    <ul class="points">
+      <li><span class="ico">💖</span><p data-i18n="pTaza"></p></li>
+      <li><span class="ico">🍽️</span><p data-i18n="pHeadcount"></p></li>
+      <li><span class="ico">🤝</span><p data-i18n="pTogether"></p></li>
+      <li><span class="ico">🏆</span><p data-i18n="pGames"></p></li>
+      <li><span class="ico">🎁</span><p data-i18n="pGift"></p></li>
+      <li><span class="ico">🚗</span><p data-i18n="pPickup"></p></li>
+      <li><span class="ico">❤️</span><p data-i18n="pMoney"></p></li>
+    </ul>
+  </section>
+
+  <!-- Form -->
+  <section class="card" id="formCard">
+    <h2 data-i18n="formTitle"></h2>
+    <label class="flabel" for="nameInput" data-i18n="nameLabel"></label>
+    <input type="text" id="nameInput" maxlength="80" autocomplete="name">
+
+    <label class="flabel" data-i18n="genderLabel"></label>
+    <div class="opts cols2" id="genderOpts">
+      <button type="button" class="opt" data-val="male">♂ <span data-i18n="male"></span></button>
+      <button type="button" class="opt" data-val="female">♀ <span data-i18n="female"></span></button>
+    </div>
+
+    <label class="flabel" data-i18n="countLabel"></label>
+    <div class="opts cols2" id="countOpts">
+      <button type="button" class="opt" data-val="1"><span data-i18n="count1"></span></button>
+      <button type="button" class="opt" data-val="2"><span data-i18n="count2"></span></button>
+    </div>
+
+    <label class="flabel" data-i18n="placeLabel"></label>
+    <div class="opts cols3" id="placeOpts">
+      <button type="button" class="opt" data-val="dorm">🏠 <span data-i18n="dorm"></span></button>
+      <button type="button" class="opt" data-val="noodle">🍜 <span data-i18n="noodle"></span></button>
+      <button type="button" class="opt" data-val="tire">🛞 <span data-i18n="tire"></span></button>
+    </div>
+    <div class="pickup" id="pickupNote">🚗 <span data-i18n="pickupNote"></span></div>
+
+    <div class="error" id="formError" role="alert"></div>
+    <button type="button" class="bigbtn" id="reviewBtn" data-i18n="reviewBtn"></button>
+    <p class="note" data-i18n="oneTimeNote"></p>
+  </section>
+
+  <!-- Confirm -->
+  <section class="card hidden" id="confirmCard">
+    <h2 data-i18n="confirmTitle"></h2>
+    <div class="summary" id="confirmSummary"></div>
+    <p class="note" data-i18n="confirmNote"></p>
+    <div class="error" id="confirmError" role="alert"></div>
+    <button type="button" class="bigbtn" id="confirmBtn" data-i18n="confirmYes"></button>
+    <button type="button" class="ghostbtn" id="backBtn" data-i18n="confirmBack"></button>
+  </section>
+
+  <!-- Success / already -->
+  <section class="card hidden" id="doneCard">
+    <div class="bigico" id="doneIcon">🎉</div>
+    <h2 class="center" id="doneTitle"></h2>
+    <p class="center" id="doneMsg"></p>
+    <div class="summary" id="doneSummary"></div>
+    <p class="note hidden" id="doneHint"></p>
+    <button type="button" class="ghostbtn hidden" id="diffPersonBtn" data-i18n="diffPersonBtn"></button>
+  </section>
+
+  <button type="button" class="sharebtn" id="shareBtn"></button>
+  <p class="footer" data-i18n="footerNote"></p>
+</div>
+
+<!-- Admin -->
+<div class="wrap admin hidden" id="adminWrap">
+  <section class="card" id="adminLoginCard">
+    <h2>👑 Admin — Party RSVP စာရင်း</h2>
+    <label class="flabel" for="adminEmail">Email</label>
+    <input type="email" id="adminEmail" value="1999kzt999@gmail.com" autocomplete="username">
+    <label class="flabel" for="adminPass">Password</label>
+    <input type="password" id="adminPass" autocomplete="current-password">
+    <div class="error" id="adminLoginError" role="alert"></div>
+    <button type="button" class="bigbtn" id="adminLoginBtn">Login ဝင်မည်</button>
+  </section>
+
+  <section class="card hidden" id="adminMainCard">
+    <h2>🎉 Party RSVP — 24 Dec 2026</h2>
+    <div class="error" id="adminError" role="alert"></div>
+    <div class="stats" id="adminStats"></div>
+    <div id="adminBreakdown"></div>
+    <h2 style="margin-top:22px">🚗 လာကြိုရမည့်သူများ (အဆောင်ကမဟုတ်သူများ)</h2>
+    <div class="pickuplist" id="adminPickup"></div>
+    <h2 style="margin-top:22px">📋 စာရင်းအားလုံး</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>#</th><th>နာမည်</th><th>ကျား/မ</th><th>လူဦးရေ</th><th>နေရာ</th><th>အချိန်</th></tr></thead>
+      <tbody id="adminTbody"></tbody>
+    </table></div>
+    <div class="adminbtns">
+      <button type="button" class="primary" id="adminRefreshBtn">🔄 Refresh</button>
+      <button type="button" id="adminCsvBtn">⬇️ CSV ဒေါင်းလုဒ်</button>
+      <button type="button" id="adminCopyBtn">📋 စာရင်း Copy</button>
+      <button type="button" id="adminLogoutBtn">Logout</button>
+    </div>
+    <p class="note" id="adminUpdated"></p>
+  </section>
+</div>
+
+<script>
+"use strict";
+/* ===== Config: Supabase publishable (public client) key only ===== */
+var SUPABASE_URL = "https://mrsawemgwhxituvomapj.supabase.co";
+var SUPABASE_KEY = "sb_publishable_xg9RuyiXv8QjPRwh9EHMhQ_Xr0PN8Te";
+var PARTY_DATE = new Date(2026, 11, 24, 0, 0, 0); /* 24 Dec 2026, local time */
+
+/* ===== i18n: identical keys in all three languages ===== */
+var I18N = {
+my: {
+  dateBadge:"🎉 ကြာသပတေးနေ့ · ၂၄ ဒီဇင်ဘာ ၂၀၂၆",
+  title:"သူငယ်ချင်းတို့ ဆုံတွေ့ပွဲ ❤️",
+  subtitle:"လာမည့်သူများ စာရင်းပေးကြပါနော်",
+  countdownLabel:"⏳ ပွဲနေ့အထိ ကျန်သေးသည်",
+  days:"ရက်", hours:"နာရီ", minutes:"မိနစ်", seconds:"စက္ကန့်",
+  partyDay:"🎉 ဒီနေ့ ပွဲနေ့ပါ! တွေ့ကြမယ်နော် ❤️",
+  announceTitle:"💌 ဖိတ်ကြားချက်",
+  pTaza:"တာဇမမကြီးလည်း လာရောက် ပူးပေါင်းပေးမှာပါနော် 💖",
+  pHeadcount:"အစားအသောက်နဲ့ လိုအပ်တာတွေ လူဦးရေအလိုက် ကြိုတင် ဝယ်ယူ စီစဉ်ရမှာမို့ စာရင်းလေး သေချာပေးကြပါနော် 🍽️",
+  pTogether:"အဓိကကတော့ လူများများ လာပြီး အားလုံး အတူတူ ပျော်ပျော်ပါးပါး ဆုံတွေ့ကြဖို့ပါပဲ။ အလုပ်ကိစ္စတွေ၊ အမြင်မတူတာတွေ ခဏမေ့ထားပြီး အမှတ်တရကောင်းလေးတွေ ဖန်တီးကြရအောင် 🤝",
+  pGames:"အဖွဲ့လေးတွေခွဲပြီး Game အစီအစဉ်တွေ လုပ်ကြမယ်။ နိုင်တဲ့သူတွေကို ဆုလက်ဆောင်လေးတွေ ပေးသွားမှာပါ 😁🏆",
+  pGift:"လာမည့်သူတိုင်း တစ်ခုခုစီ ယူလာပေးစေချင်ပါတယ် — အစားအသောက် ဖြစ်ဖြစ်၊ အသုံးအဆောင် ဖြစ်ဖြစ် ကိုယ်တတ်နိုင်သလောက်လေးပေါ့။ လူတိုင်း ရရှိနိုင်မယ့် ပစ္စည်းလေး ဖြစ်စေချင်ပါတယ်။ ယူလာတဲ့ လက်ဆောင်တွေကို မဲဖောက်တဲ့ အစီအစဉ်ထဲ ထည့်ပေးမှာမို့ ဘယ်သူ့လက်ဆောင် ဘယ်သူရမလဲ စိတ်ဝင်စားစရာပါ 🎁",
+  pPickup:"လာဖို့ အဆင်မပြေဘဲ အခက်အခဲရှိတဲ့သူတွေကို ကျော်က ကားနဲ့ လာကြိုပေးမှာမို့ မလာနိုင်ဘူးဆိုပြီး မစိုးရိမ်ကြပါနဲ့ 🚗",
+  pMoney:"အဓိကက ပိုက်ဆံ မဟုတ်ပါဘူး။ လူစုံစုံလင်လင်နဲ့ အတူတူ ပျော်ဖို့၊ ရယ်မောဖို့၊ အမှတ်တရကောင်းလေးတွေ ကျန်ခဲ့ဖို့ပါ ❤️🍻",
+  formTitle:"📝 စာရင်းပေးရန်",
+  nameLabel:"နာမည် *",
+  namePlaceholder:"သင့်နာမည် ရေးပါ",
+  genderLabel:"ကျား / မ *",
+  male:"ကျား", female:"မ",
+  countLabel:"လူဘယ်နှစ်ယောက် လာမှာလဲ? *",
+  count1:"၁ ယောက်", count2:"၂ ယောက်",
+  placeLabel:"ဘယ်ကလာမှာလဲ? *",
+  dorm:"အဆောင်", noodle:"ကြာဇံရုံ", tire:"တာယာရုံ",
+  pickupNote:"စိတ်မပူပါနဲ့နော် — ကျော်က ကားနဲ့ လာကြိုပေးမှာပါ 🚗💨",
+  reviewBtn:"စာရင်းပေးမည် ➜",
+  oneTimeNote:"⚠️ စာရင်းက တစ်ခါပဲ ပေးလို့ရပါတယ်။ သေချာစစ်ပြီးမှ အတည်ပြုပါနော်။",
+  confirmTitle:"✅ ဒီအတိုင်း မှန်ပါသလား?",
+  confirmNote:"အတည်ပြုပြီးရင် ပြင်လို့ မရတော့ပါဘူးနော်။ မှန်တယ်ဆိုမှ အတည်ပြုခလုတ်ကို နှိပ်ပါ။",
+  confirmYes:"✔️ မှန်တယ်၊ အတည်ပြုမည်",
+  confirmBack:"← ပြန်ပြင်မည်",
+  sending:"ပို့နေသည်… ခဏစောင့်ပါ ⏳",
+  successTitle:"🎉 စာရင်းပေးပြီးပါပြီ!",
+  successMsg:"ကျေးဇူးတင်ပါတယ် ❤️ ၂၄ ရက်နေ့မှာ တွေ့ကြမယ်နော်။ လက်ဆောင်လေး တစ်ခုခု ယူလာဖို့ မမေ့နဲ့နော် 🎁",
+  alreadyTitle:"💖 စာရင်းပေးထားပြီးပါပြီ",
+  alreadyMsg:"ဒီနာမည်နဲ့ စာရင်းပေးထားပြီးသား ဖြစ်ပါတယ်။ ထပ်ပေးစရာ မလိုပါဘူးနော် — ၂၄ ရက်နေ့မှာ တွေ့ကြမယ် ❤️",
+  alreadyHint:"နာမည်တူ တခြားလူတစ်ယောက် ဖြစ်နေရင် နာမည်နောက်မှာ ခွဲခြားနိုင်တဲ့ စာလုံးလေး တစ်ခုခု ထည့်ပြီး ပြန်စာရင်းပေးပါနော်။",
+  diffPersonBtn:"နာမည်တူ တခြားသူပါ — နာမည်ပြင်ပြီး စာရင်းပေးမည်",
+  errName:"နာမည် ရေးပေးပါနော် 🙏",
+  errGender:"ကျား / မ ရွေးပေးပါနော် 🙏",
+  errCount:"လူဘယ်နှစ်ယောက် လာမှာလဲ ရွေးပေးပါနော် 🙏",
+  errPlace:"ဘယ်ကလာမှာလဲ ရွေးပေးပါနော် 🙏",
+  errNetwork:"အင်တာနက် အဆင်မပြေလို့ မပို့နိုင်သေးပါဘူး။ ခဏနေပြီး ထပ်ကြိုးစားကြည့်ပါနော် 🙏",
+  errGeneric:"တစ်ခုခု အဆင်မပြေ ဖြစ်သွားပါတယ်။ ခဏနေပြီး ထပ်ကြိုးစားကြည့်ပါနော် 🙏",
+  shareBtn:"🔗 သူငယ်ချင်းတွေဆီ Link ပို့မည် / Share",
+  copied:"✔️ Link ကို Copy ကူးပြီးပါပြီ!",
+  shareTitle:"သူငယ်ချင်းတို့ ဆုံတွေ့ပွဲ — ၂၄ ဒီဇင်ဘာ ၂၀၂၆",
+  shareText:"🎉 ၂၄ ရက်နေ့ ဆုံတွေ့ပွဲအတွက် ဒီ Link မှာ စာရင်းပေးပေးပါနော် ❤️",
+  footerNote:"❤️ လူစုံစုံလင်လင်နဲ့ ပျော်ကြရအောင် — ၂၄ ဒီဇင်ဘာ ၂၀၂၆ ❤️"
+},
+th: {
+  dateBadge:"🎉 วันพฤหัสบดี · 24 ธันวาคม 2026",
+  title:"งานรวมเพื่อน ๆ ❤️",
+  subtitle:"กรุณาลงชื่อผู้ที่จะมาร่วมงานนะครับ/คะ",
+  countdownLabel:"⏳ นับถอยหลังสู่วันงาน",
+  days:"วัน", hours:"ชั่วโมง", minutes:"นาที", seconds:"วินาที",
+  partyDay:"🎉 วันนี้วันงานแล้ว! เจอกันนะ ❤️",
+  announceTitle:"💌 คำเชิญ",
+  pTaza:"พี่ตาซามะมะจี (တာဇမမကြီး) ก็จะมาร่วมงานด้วยนะ 💖",
+  pHeadcount:"เราต้องซื้อและเตรียมอาหารกับของที่จำเป็นล่วงหน้าตามจำนวนคน จึงขอให้ลงชื่อกันให้แน่นอนนะครับ/คะ 🍽️",
+  pTogether:"สิ่งสำคัญที่สุดคืออยากให้มากันเยอะ ๆ ได้เจอกันอย่างสนุกสนานพร้อมหน้าพร้อมตา ลืมเรื่องงานและความเห็นที่ไม่ตรงกันไว้สักพัก แล้วมาสร้างความทรงจำดี ๆ ด้วยกัน 🤝",
+  pGames:"เราจะแบ่งเป็นทีมเล็ก ๆ เล่นเกมกัน และมีของรางวัลให้ผู้ชนะด้วย 😁🏆",
+  pGift:"อยากให้ทุกคนที่มานำของติดมือมาคนละหนึ่งอย่าง จะเป็นอาหารหรือของใช้ก็ได้ ตามกำลังของแต่ละคน ขอเป็นของที่ใครก็รับได้ ของขวัญที่นำมาจะนำไปจับฉลากกัน ลุ้นกันว่าใครจะได้ของของใคร สนุกแน่นอน 🎁",
+  pPickup:"ใครที่มาเองลำบากหรือมีอุปสรรค ไม่ต้องกังวลนะ จ่อ (Kyaw) จะขับรถไปรับให้เอง 🚗",
+  pMoney:"สิ่งสำคัญไม่ใช่เงิน แต่คือการได้อยู่พร้อมหน้าพร้อมตา สนุก หัวเราะ และเหลือความทรงจำดี ๆ ไว้ด้วยกัน ❤️🍻",
+  formTitle:"📝 ลงชื่อเข้าร่วม",
+  nameLabel:"ชื่อ *",
+  namePlaceholder:"กรุณากรอกชื่อของคุณ",
+  genderLabel:"เพศ *",
+  male:"ชาย", female:"หญิง",
+  countLabel:"จะมากันกี่คน? *",
+  count1:"1 คน", count2:"2 คน",
+  placeLabel:"มาจากที่ไหน? *",
+  dorm:"หอพัก", noodle:"โรงงานเส้นหมี่ (วุ้นเส้น)", tire:"โรงงานยางรถยนต์",
+  pickupNote:"ไม่ต้องกังวลนะ — จ่อ (Kyaw) จะขับรถไปรับให้เอง 🚗💨",
+  reviewBtn:"ลงชื่อเลย ➜",
+  oneTimeNote:"⚠️ ลงชื่อได้เพียงครั้งเดียวเท่านั้น กรุณาตรวจสอบให้ดีก่อนยืนยันนะ",
+  confirmTitle:"✅ ข้อมูลถูกต้องไหม?",
+  confirmNote:"เมื่อยืนยันแล้วจะแก้ไขไม่ได้อีก กรุณากดยืนยันเมื่อข้อมูลถูกต้องเท่านั้น",
+  confirmYes:"✔️ ถูกต้อง ยืนยันเลย",
+  confirmBack:"← กลับไปแก้ไข",
+  sending:"กำลังส่ง… รอสักครู่ ⏳",
+  successTitle:"🎉 ลงชื่อเรียบร้อยแล้ว!",
+  successMsg:"ขอบคุณมาก ❤️ เจอกันวันที่ 24 นะ อย่าลืมนำของขวัญเล็ก ๆ ติดมือมาด้วยนะ 🎁",
+  alreadyTitle:"💖 ลงชื่อไว้แล้ว",
+  alreadyMsg:"ชื่อนี้ได้ลงชื่อไว้เรียบร้อยแล้ว ไม่ต้องลงซ้ำนะ — เจอกันวันที่ 24 ❤️",
+  alreadyHint:"ถ้าคุณเป็นคนละคนแต่ชื่อเหมือนกัน กรุณาเติมคำหรือตัวอักษรต่อท้ายชื่อให้แยกออก แล้วลงชื่อใหม่อีกครั้งนะ",
+  diffPersonBtn:"ฉันเป็นคนละคน ชื่อเหมือนกัน — ขอแก้ชื่อแล้วลงใหม่",
+  errName:"กรุณากรอกชื่อด้วยนะ 🙏",
+  errGender:"กรุณาเลือกเพศ ชาย / หญิง ด้วยนะ 🙏",
+  errCount:"กรุณาเลือกว่าจะมากันกี่คนด้วยนะ 🙏",
+  errPlace:"กรุณาเลือกว่ามาจากที่ไหนด้วยนะ 🙏",
+  errNetwork:"ส่งไม่สำเร็จเนื่องจากอินเทอร์เน็ต กรุณารอสักครู่แล้วลองใหม่อีกครั้งนะ 🙏",
+  errGeneric:"เกิดข้อผิดพลาดบางอย่าง กรุณารอสักครู่แล้วลองใหม่อีกครั้งนะ 🙏",
+  shareBtn:"🔗 ส่งลิงก์ให้เพื่อน / แชร์",
+  copied:"✔️ คัดลอกลิงก์เรียบร้อยแล้ว!",
+  shareTitle:"งานรวมเพื่อน ๆ — 24 ธันวาคม 2026",
+  shareText:"🎉 กรุณาลงชื่อเข้าร่วมงานวันที่ 24 ที่ลิงก์นี้นะ ❤️",
+  footerNote:"❤️ มาสนุกกันพร้อมหน้าพร้อมตา — 24 ธันวาคม 2026 ❤️"
+},
+km: {
+  dateBadge:"🎉 ថ្ងៃព្រហស្បតិ៍ · ២៤ ធ្នូ ២០២៦",
+  title:"ពិធីជួបជុំមិត្តភក្តិ ❤️",
+  subtitle:"សូមចុះឈ្មោះអ្នកដែលនឹងមកចូលរួម",
+  countdownLabel:"⏳ រាប់ថយក្រោយដល់ថ្ងៃពិធី",
+  days:"ថ្ងៃ", hours:"ម៉ោង", minutes:"នាទី", seconds:"វិនាទី",
+  partyDay:"🎉 ថ្ងៃនេះជាថ្ងៃពិធីហើយ! ជួបគ្នាណា ❤️",
+  announceTitle:"💌 ការអញ្ជើញ",
+  pTaza:"បងស្រី Taza Ma Ma Gyi (တာဇမမကြီး) ក៏នឹងមកចូលរួមដែរ 💖",
+  pHeadcount:"យើងត្រូវទិញ និងរៀបចំម្ហូបអាហារ និងរបស់ចាំបាច់ទុកជាមុន តាមចំនួនមនុស្ស ដូច្នេះសូមចុះឈ្មោះឱ្យបានច្បាស់លាស់ណា 🍽️",
+  pTogether:"រឿងសំខាន់បំផុតគឺចង់ឱ្យមកគ្នាឱ្យបានច្រើន ជួបជុំគ្នាយ៉ាងសប្បាយរីករាយ ភ្លេចរឿងការងារ និងការយល់ឃើញមិនត្រូវគ្នាមួយរយៈ ហើយបង្កើតអនុស្សាវរីយ៍ល្អៗជាមួយគ្នា 🤝",
+  pGames:"យើងនឹងបែងចែកជាក្រុមតូចៗ លេងហ្គេមជាមួយគ្នា ហើយអ្នកឈ្នះនឹងទទួលបានរង្វាន់ផងដែរ 😁🏆",
+  pGift:"សូមឱ្យអ្នកមកចូលរួមគ្រប់រូប យករបស់មួយមកជាមួយម្នាក់មួយ ជាម្ហូបអាហារ ឬរបស់ប្រើប្រាស់ក៏បាន តាមលទ្ធភាពរៀងៗខ្លួន សូមឱ្យជារបស់ដែលនរណាក៏ទទួលបាន។ អំណោយដែលយកមក នឹងដាក់ចូលក្នុងការចាប់ឆ្នោត ចាំមើលថាអំណោយរបស់នរណា នឹងធ្លាក់ទៅលើនរណា គួរឱ្យចាប់អារម្មណ៍ណាស់ 🎁",
+  pPickup:"អ្នកដែលពិបាកមកដោយខ្លួនឯង ឬមានឧបសគ្គ សូមកុំបារម្ភ Kyaw នឹងបើកឡានទៅទទួលដោយខ្លួនឯង 🚗",
+  pMoney:"រឿងសំខាន់មិនមែនជាលុយទេ គឺការជួបជុំគ្នាគ្រប់គ្នា សប្បាយ សើច និងបន្សល់ទុកអនុស្សាវរីយ៍ល្អៗជាមួយគ្នា ❤️🍻",
+  formTitle:"📝 ចុះឈ្មោះចូលរួម",
+  nameLabel:"ឈ្មោះ *",
+  namePlaceholder:"សូមសរសេរឈ្មោះរបស់អ្នក",
+  genderLabel:"ភេទ *",
+  male:"ប្រុស", female:"ស្រី",
+  countLabel:"នឹងមកគ្នាប៉ុន្មាននាក់? *",
+  count1:"១ នាក់", count2:"២ នាក់",
+  placeLabel:"មកពីណា? *",
+  dorm:"អន្តេវាសិកដ្ឋាន (កន្លែងស្នាក់នៅ)", noodle:"រោងចក្រមីសួ", tire:"រោងចក្រកង់ឡាន",
+  pickupNote:"កុំបារម្ភណា — Kyaw នឹងបើកឡានទៅទទួលអ្នក 🚗💨",
+  reviewBtn:"ចុះឈ្មោះ ➜",
+  oneTimeNote:"⚠️ ចុះឈ្មោះបានតែម្តងប៉ុណ្ណោះ សូមពិនិត្យឱ្យបានច្បាស់ មុននឹងបញ្ជាក់ណា។",
+  confirmTitle:"✅ ព័ត៌មាននេះត្រឹមត្រូវទេ?",
+  confirmNote:"ក្រោយពីបញ្ជាក់ហើយ មិនអាចកែបានទៀតទេ សូមចុចបញ្ជាក់តែពេលព័ត៌មានត្រឹមត្រូវប៉ុណ្ណោះ។",
+  confirmYes:"✔️ ត្រឹមត្រូវ បញ្ជាក់",
+  confirmBack:"← ត្រឡប់ទៅកែវិញ",
+  sending:"កំពុងផ្ញើ… សូមរង់ចាំបន្តិច ⏳",
+  successTitle:"🎉 ចុះឈ្មោះរួចរាល់ហើយ!",
+  successMsg:"អរគុណច្រើន ❤️ ជួបគ្នាថ្ងៃទី ២៤ ណា កុំភ្លេចយកអំណោយតូចមួយមកជាមួយផង 🎁",
+  alreadyTitle:"💖 បានចុះឈ្មោះរួចហើយ",
+  alreadyMsg:"ឈ្មោះនេះបានចុះឈ្មោះរួចរាល់ហើយ មិនបាច់ចុះម្តងទៀតទេ — ជួបគ្នាថ្ងៃទី ២៤ ❤️",
+  alreadyHint:"បើអ្នកជាមនុស្សផ្សេង ប៉ុន្តែមានឈ្មោះដូចគ្នា សូមបន្ថែមពាក្យ ឬអក្សរនៅខាងក្រោយឈ្មោះឱ្យបែងចែកបាន រួចចុះឈ្មោះម្តងទៀតណា។",
+  diffPersonBtn:"ខ្ញុំជាមនុស្សផ្សេង ឈ្មោះដូចគ្នា — កែឈ្មោះរួចចុះម្តងទៀត",
+  errName:"សូមសរសេរឈ្មោះផងណា 🙏",
+  errGender:"សូមជ្រើសរើសភេទ ប្រុស / ស្រី ផងណា 🙏",
+  errCount:"សូមជ្រើសរើសថានឹងមកគ្នាប៉ុន្មាននាក់ផងណា 🙏",
+  errPlace:"សូមជ្រើសរើសថាមកពីណាផងណា 🙏",
+  errNetwork:"ផ្ញើមិនបានដោយសារអ៊ីនធឺណិត សូមរង់ចាំបន្តិច រួចព្យាយាមម្តងទៀតណា 🙏",
+  errGeneric:"មានបញ្ហាអ្វីមួយបានកើតឡើង សូមរង់ចាំបន្តិច រួចព្យាយាមម្តងទៀតណា 🙏",
+  shareBtn:"🔗 ផ្ញើតំណទៅមិត្តភក្តិ / ចែករំលែក",
+  copied:"✔️ បានចម្លងតំណរួចរាល់ហើយ!",
+  shareTitle:"ពិធីជួបជុំមិត្តភក្តិ — ២៤ ធ្នូ ២០២៦",
+  shareText:"🎉 សូមចុះឈ្មោះចូលរួមពិធីថ្ងៃទី ២៤ តាមតំណនេះណា ❤️",
+  footerNote:"❤️ មកសប្បាយជុំគ្នាគ្រប់គ្នា — ២៤ ធ្នូ ២០២៦ ❤️"
+}
+};
+
+/* ===== State & helpers ===== */
+var lang = "my";
+try { var savedLang = localStorage.getItem("party2026_lang"); if (savedLang && I18N[savedLang]) lang = savedLang; } catch (e) {}
+var sel = { gender: null, count: null, place: null };
+var sending = false;
+var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function $(id) { return document.getElementById(id); }
+function t(key) { return (I18N[lang] && I18N[lang][key]) || I18N.my[key] || key; }
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function deviceId() {
+  var id = null;
+  try { id = localStorage.getItem("party2026_device_id"); } catch (e) {}
+  if (!id) {
+    id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+      : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+          var r = Math.random() * 16 | 0, v = c === "x" ? r : (r & 0x3 | 0x8);
+          return v.toString(16);
+        });
+    try { localStorage.setItem("party2026_device_id", id); } catch (e) {}
+  }
+  return id;
+}
+function normalizeName(name) {
+  return String(name || "").trim().replace(/\s+/g, " ").toLowerCase();
+}
+/* Deterministic id: SHA-256("party2026|<normalized name>|<place>") -> UUID from first 32 hex chars.
+   Same name+place always maps to the same primary key, so a second registration
+   (even from another phone) conflicts with HTTP 409. */
+function registrationId(name, place) {
+  var text = "party2026|" + normalizeName(name) + "|" + place;
+  return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function (buf) {
+    var hex = Array.prototype.map.call(new Uint8Array(buf), function (b) {
+      return ("0" + b.toString(16)).slice(-2);
+    }).join("");
+    var h = hex.slice(0, 32);
+    return h.slice(0, 8) + "-" + h.slice(8, 12) + "-" + h.slice(12, 16) + "-" +
+           h.slice(16, 20) + "-" + h.slice(20, 32);
+  });
+}
+function summaryHTML(reg) {
+  var placeLabel = t(reg.place), genderLabel = t(reg.gender);
+  var countLabel = reg.count === 2 ? t("count2") : t("count1");
+  return '<div class="row"><span class="k">' + esc(t("nameLabel").replace(" *", "")) + '</span><span class="v">' + esc(reg.name) + '</span></div>' +
+         '<div class="row"><span class="k">' + esc(t("genderLabel").replace(" *", "")) + '</span><span class="v">' + esc(genderLabel) + '</span></div>' +
+         '<div class="row"><span class="k">' + esc(t("countLabel").replace(" *", "")) + '</span><span class="v">' + esc(countLabel) + '</span></div>' +
+         '<div class="row"><span class="k">' + esc(t("placeLabel").replace(" *", "")) + '</span><span class="v">' + esc(placeLabel) + '</span></div>' +
+         (reg.place !== "dorm" ? '<div class="row"><span class="v" style="text-align:left;color:#065f46">🚗 ' + esc(t("pickupNote")) + '</span></div>' : '');
+}
+function showError(id, msg) {
+  var el = $(id);
+  if (msg) { el.textContent = msg; el.classList.add("show"); }
+  else { el.textContent = ""; el.classList.remove("show"); }
+}
+
+/* ===== Language ===== */
+function applyLang(newLang) {
+  if (!I18N[newLang]) newLang = "my";
+  lang = newLang;
+  try { localStorage.setItem("party2026_lang", lang); } catch (e) {}
+  document.documentElement.lang = lang === "my" ? "my" : (lang === "th" ? "th" : "km");
+  document.title = t("shareTitle");
+  var nodes = document.querySelectorAll("[data-i18n]");
+  for (var i = 0; i < nodes.length; i++) nodes[i].textContent = t(nodes[i].getAttribute("data-i18n"));
+  $("nameInput").placeholder = t("namePlaceholder");
+  $("shareBtn").textContent = t("shareBtn");
+  var btns = document.querySelectorAll(".langbtn");
+  for (var j = 0; j < btns.length; j++) btns[j].classList.toggle("active", btns[j].getAttribute("data-lang") === lang);
+  /* Re-render dynamic summaries in the new language */
+  if (!$("confirmCard").classList.contains("hidden")) renderConfirm();
+  var saved = loadRegistration();
+  if (saved && !$("doneCard").classList.contains("hidden")) renderDone(saved);
+  updateCountdown();
+}
+
+/* ===== Countdown ===== */
+function pad(n) { return (n < 10 ? "0" : "") + n; }
+function updateCountdown() {
+  var diff = PARTY_DATE.getTime() - Date.now();
+  if (diff <= 0) {
+    $("countdown").innerHTML = '<div style="font-weight:900;font-size:1.15rem;color:#db2777">' + esc(t("partyDay")) + '</div>';
+    return;
+  }
+  var s = Math.floor(diff / 1000);
+  $("cdD").textContent = Math.floor(s / 86400);
+  $("cdH").textContent = pad(Math.floor(s % 86400 / 3600));
+  $("cdM").textContent = pad(Math.floor(s % 3600 / 60));
+  $("cdS").textContent = pad(s % 60);
+}
+
+/* ===== Decor: balloons & stars (pure CSS shapes / unicode) ===== */
+function buildSky() {
+  if (reducedMotion) return;
+  var sky = $("sky");
+  var colors = ["#f472b6", "#fbbf24", "#34d399", "#60a5fa", "#a78bfa", "#fb7185", "#f97316"];
+  for (var i = 0; i < 9; i++) {
+    var b = document.createElement("div");
+    b.className = "balloon";
+    b.style.left = (4 + i * 11 + Math.random() * 5) + "%";
+    b.style.background = "radial-gradient(circle at 35% 30%, rgba(255,255,255,.75), " + colors[i % colors.length] + " 60%)";
+    b.style.animationDuration = (16 + Math.random() * 14) + "s";
+    b.style.animationDelay = (-Math.random() * 24) + "s";
+    var scale = 0.7 + Math.random() * 0.7;
+    b.style.width = (52 * scale) + "px"; b.style.height = (66 * scale) + "px";
+    sky.appendChild(b);
+  }
+  for (var j = 0; j < 26; j++) {
+    var st = document.createElement("span");
+    st.className = "star";
+    st.textContent = j % 3 === 0 ? "✦" : "★";
+    st.style.left = Math.random() * 100 + "%";
+    st.style.top = Math.random() * 100 + "%";
+    st.style.fontSize = (10 + Math.random() * 14) + "px";
+    st.style.animationDelay = (Math.random() * 2.6) + "s";
+    sky.appendChild(st);
+  }
+}
+
+/* ===== Confetti (pure canvas, no libraries) ===== */
+function confettiBurst() {
+  if (reducedMotion) return;
+  var canvas = $("confetti"), ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+  var colors = ["#ec4899", "#f97316", "#f59e0b", "#10b981", "#3b82f6", "#8b5cf6", "#ef4444"];
+  var parts = [];
+  for (var i = 0; i < 160; i++) {
+    parts.push({
+      x: canvas.width / 2 + (Math.random() - 0.5) * canvas.width * 0.7,
+      y: canvas.height * 0.35,
+      vx: (Math.random() - 0.5) * 11, vy: -(6 + Math.random() * 9),
+      w: 6 + Math.random() * 7, h: 8 + Math.random() * 8,
+      rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3,
+      color: colors[i % colors.length]
+    });
+  }
+  var start = null;
+  function frame(ts) {
+    if (!start) start = ts;
+    var elapsed = ts - start;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    parts.forEach(function (p) {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.32; p.vx *= 0.99; p.rot += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.globalAlpha = Math.max(0, 1 - elapsed / 2800);
+      ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    if (elapsed < 2900) requestAnimationFrame(frame);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ===== Registration storage ===== */
+function loadRegistration() {
+  try {
+    var raw = localStorage.getItem("party2026_registration");
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) { return null; }
+}
+function saveRegistration(reg) {
+  try { localStorage.setItem("party2026_registration", JSON.stringify(reg)); } catch (e) {}
+}
+function clearRegistration() {
+  try { localStorage.removeItem("party2026_registration"); } catch (e) {}
+}
+
+/* ===== Form flow ===== */
+function bindOpts(containerId, key, onChange) {
+  var box = $(containerId);
+  box.addEventListener("click", function (ev) {
+    var btn = ev.target.closest ? ev.target.closest(".opt") : null;
+    if (!btn || !box.contains(btn)) return;
+    var val = btn.getAttribute("data-val");
+    sel[key] = key === "count" ? parseInt(val, 10) : val;
+    var opts = box.querySelectorAll(".opt");
+    for (var i = 0; i < opts.length; i++) opts[i].classList.toggle("sel", opts[i] === btn);
+    showError("formError", null);
+    if (onChange) onChange();
+  });
+}
+function currentReg() {
+  return {
+    name: $("nameInput").value.trim().replace(/\s+/g, " "),
+    gender: sel.gender, count: sel.count, place: sel.place, lang: lang
+  };
+}
+function validate(reg) {
+  if (!reg.name) return t("errName");
+  if (!reg.gender) return t("errGender");
+  if (!reg.count) return t("errCount");
+  if (!reg.place) return t("errPlace");
+  return null;
+}
+function renderConfirm() {
+  $("confirmSummary").innerHTML = summaryHTML(currentReg());
+}
+function showCard(which) {
+  $("formCard").classList.toggle("hidden", which !== "form");
+  $("confirmCard").classList.toggle("hidden", which !== "confirm");
+  $("doneCard").classList.toggle("hidden", which !== "done");
+}
+function renderDone(reg) {
+  var already = !!reg.already;
+  $("doneIcon").textContent = already ? "💖" : "🎉";
+  $("doneTitle").textContent = already ? t("alreadyTitle") : t("successTitle");
+  $("doneMsg").textContent = already ? t("alreadyMsg") : t("successMsg");
+  $("doneSummary").innerHTML = summaryHTML(reg);
+  var hint = $("doneHint");
+  if (already) { hint.textContent = t("alreadyHint"); hint.classList.remove("hidden"); }
+  else hint.classList.add("hidden");
+  $("diffPersonBtn").classList.toggle("hidden", !already);
+}
+
+function submitRegistration() {
+  if (sending) return;
+  var reg = currentReg();
+  var problem = validate(reg);
+  if (problem) { showError("confirmError", problem); return; }
+  sending = true;
+  var btn = $("confirmBtn");
+  btn.disabled = true;
+  btn.textContent = t("sending");
+  showError("confirmError", null);
+
+  registrationId(reg.name, reg.place).then(function (id) {
+    var payload = {
+      name: reg.name, gender: reg.gender, count: reg.count,
+      place: reg.place, lang: lang, ts: Date.now()
+    };
+    return fetch(SUPABASE_URL + "/rest/v1/app_events", {
+      method: "POST",
+      headers: {
+        "apikey": SUPABASE_KEY,
+        "Authorization": "Bearer " + SUPABASE_KEY,
+        "Content-Type": "application/json",
+        "Prefer": "return=minimal"
+      },
+      body: JSON.stringify({
+        id: id,
+        device_id: deviceId(),
+        event: "party_rsvp_2026:" + JSON.stringify(payload),
+        app_version: "party-web-v1"
+      })
+    });
+  }).then(function (res) {
+    sending = false;
+    btn.disabled = false;
+    btn.textContent = t("confirmYes");
+    if (res.status === 201 || res.status === 200 || res.status === 204) {
+      var done = { name: reg.name, gender: reg.gender, count: reg.count, place: reg.place, lang: lang, already: false };
+      saveRegistration(done);
+      renderDone(done);
+      showCard("done");
+      confettiBurst();
+      $("doneCard").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
+    } else if (res.status === 409) {
+      /* Primary-key conflict: this name+place is already registered
+         (or an earlier attempt actually landed). Treat as success state. */
+      var already = { name: reg.name, gender: reg.gender, count: reg.count, place: reg.place, lang: lang, already: true };
+      saveRegistration(already);
+      renderDone(already);
+      showCard("done");
+      $("doneCard").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
+    } else {
+      showError("confirmError", t("errGeneric"));
+    }
+  }).catch(function () {
+    sending = false;
+    btn.disabled = false;
+    btn.textContent = t("confirmYes");
+    showError("confirmError", t("errNetwork"));
+  });
+}
+
+/* ===== Share ===== */
+function shareLink() {
+  var url = window.location.href.split("#")[0];
+  var data = { title: t("shareTitle"), text: t("shareText"), url: url };
+  if (navigator.share) {
+    navigator.share(data).catch(function () {});
+  } else if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(function () {
+      $("shareBtn").textContent = t("copied");
+      setTimeout(function () { $("shareBtn").textContent = t("shareBtn"); }, 2500);
+    }).catch(function () { window.prompt(t("shareBtn"), url); });
+  } else {
+    window.prompt(t("shareBtn"), url);
+  }
+}
+
+/* ===== Admin (#admin) ===== */
+var adminRows = [];
+var PLACE_MY = { dorm: "အဆောင်", noodle: "ကြာဇံရုံ", tire: "တာယာရုံ" };
+var GENDER_MY = { male: "ကျား", female: "မ" };
+
+function adminToken() {
+  try { return sessionStorage.getItem("party2026_admin_token"); } catch (e) { return null; }
+}
+function setAdminToken(tok) {
+  try {
+    if (tok) sessionStorage.setItem("party2026_admin_token", tok);
+    else sessionStorage.removeItem("party2026_admin_token");
+  } catch (e) {}
+}
+function adminLogin() {
+  var email = $("adminEmail").value.trim();
+  var pass = $("adminPass").value;
+  showError("adminLoginError", null);
+  if (!email || !pass) { showError("adminLoginError", "Email နဲ့ Password ထည့်ပေးပါ။"); return; }
+  var btn = $("adminLoginBtn");
+  btn.disabled = true; btn.textContent = "ဝင်နေသည်… ⏳";
+  fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
+    method: "POST",
+    headers: { "apikey": SUPABASE_KEY, "Content-Type": "application/json" },
+    body: JSON.stringify({ email: email, password: pass })
+  }).then(function (res) {
+    return res.json().catch(function () { return {}; }).then(function (data) {
+      btn.disabled = false; btn.textContent = "Login ဝင်မည်";
+      if (res.ok && data.access_token) {
+        setAdminToken(data.access_token);
+        $("adminPass").value = "";
+        showAdminMain();
+        loadAdminData();
+      } else {
+        showError("adminLoginError", "Login မရပါ — Email / Password မှန်လား ပြန်စစ်ပါ။");
+      }
+    });
+  }).catch(function () {
+    btn.disabled = false; btn.textContent = "Login ဝင်မည်";
+    showError("adminLoginError", "အင်တာနက် အဆင်မပြေပါ။ ထပ်ကြိုးစားကြည့်ပါ။");
+  });
+}
+function showAdminMain() {
+  $("adminLoginCard").classList.add("hidden");
+  $("adminMainCard").classList.remove("hidden");
+}
+function showAdminLogin() {
+  $("adminMainCard").classList.add("hidden");
+  $("adminLoginCard").classList.remove("hidden");
+}
+function loadAdminData() {
+  var tok = adminToken();
+  if (!tok) { showAdminLogin(); return; }
+  showError("adminError", null);
+  $("adminUpdated").textContent = "ဖတ်နေသည်… ⏳";
+  var url = SUPABASE_URL + "/rest/v1/app_events?select=id,device_id,event,created_at" +
+            "&event=like.party_rsvp_2026:*&order=created_at.asc";
+  fetch(url, {
+    headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + tok }
+  }).then(function (res) {
+    if (res.status === 401 || res.status === 403) {
+      setAdminToken(null);
+      showAdminLogin();
+      showError("adminLoginError", "Login သက်တမ်းကုန်သွားပါပြီ — ပြန်ဝင်ပေးပါ။");
+      return null;
+    }
+    if (!res.ok) throw new Error("http " + res.status);
+    return res.json();
+  }).then(function (rows) {
+    if (!rows) return;
+    var seen = {}, parsed = [];
+    rows.forEach(function (r) {
+      if (!r || seen[r.id]) return;
+      seen[r.id] = true;
+      var raw = String(r.event || "");
+      var jsonPart = raw.slice(raw.indexOf(":") + 1);
+      try {
+        var p = JSON.parse(jsonPart);
+        parsed.push({
+          id: r.id, name: p.name || "", gender: p.gender || "",
+          count: (p.count === 2 ? 2 : 1), place: p.place || "",
+          lang: p.lang || "", created_at: r.created_at || ""
+        });
+      } catch (e) { /* skip malformed row */ }
+    });
+    adminRows = parsed;
+    renderAdmin();
+  }).catch(function () {
+    $("adminUpdated").textContent = "";
+    showError("adminError", "စာရင်း ဖတ်လို့ မရပါ — အင်တာနက် စစ်ပြီး Refresh နှိပ်ကြည့်ပါ။");
+  });
+}
+function fmtTime(iso) {
+  if (!iso) return "";
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) return iso;
+  return d.toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+}
+function renderAdmin() {
+  var totalPeople = 0, male = 0, female = 0;
+  var byPlace = { dorm: 0, noodle: 0, tire: 0 };
+  var byPlacePeople = { dorm: 0, noodle: 0, tire: 0 };
+  adminRows.forEach(function (r) {
+    totalPeople += r.count;
+    if (r.gender === "male") male++; else if (r.gender === "female") female++;
+    if (byPlace.hasOwnProperty(r.place)) { byPlace[r.place]++; byPlacePeople[r.place] += r.count; }
+  });
+  $("adminStats").innerHTML =
+    '<div class="stat"><div class="n">' + adminRows.length + '</div><div class="l">စာရင်းပေးသူ (ဦး)</div></div>' +
+    '<div class="stat"><div class="n">' + totalPeople + '</div><div class="l">စုစုပေါင်း လူဦးရေ</div></div>' +
+    '<div class="stat"><div class="n">♂ ' + male + '</div><div class="l">ကျား</div></div>' +
+    '<div class="stat"><div class="n">♀ ' + female + '</div><div class="l">မ</div></div>';
+  $("adminBreakdown").innerHTML =
+    '<div class="summary">' +
+    '<div class="row"><span class="k">🏠 အဆောင်</span><span class="v">' + byPlace.dorm + ' ဦး (' + byPlacePeople.dorm + ' ယောက်)</span></div>' +
+    '<div class="row"><span class="k">🍜 ကြာဇံရုံ</span><span class="v">' + byPlace.noodle + ' ဦး (' + byPlacePeople.noodle + ' ယောက်)</span></div>' +
+    '<div class="row"><span class="k">🛞 တာယာရုံ</span><span class="v">' + byPlace.tire + ' ဦး (' + byPlacePeople.tire + ' ယောက်)</span></div>' +
+    '</div>';
+
+  var pickup = adminRows.filter(function (r) { return r.place !== "dorm"; });
+  if (!pickup.length) {
+    $("adminPickup").innerHTML = "<p style='margin:4px 0'>လာကြိုရမည့်သူ မရှိသေးပါ။</p>";
+  } else {
+    var pickupPeople = pickup.reduce(function (a, r) { return a + r.count; }, 0);
+    var html = "<p style='margin:4px 0;font-weight:800'>စုစုပေါင်း " + pickup.length + " ဦး (" + pickupPeople + " ယောက်)</p><ul>";
+    pickup.forEach(function (r) {
+      html += "<li><strong>" + esc(r.name) + "</strong> — " + esc(PLACE_MY[r.place] || r.place) +
+              " · " + r.count + " ယောက် · " + esc(GENDER_MY[r.gender] || r.gender) + "</li>";
+    });
+    $("adminPickup").innerHTML = html + "</ul>";
+  }
+
+  var tbody = $("adminTbody");
+  tbody.innerHTML = "";
+  if (!adminRows.length) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#5b4a6e">စာရင်းပေးသူ မရှိသေးပါ။</td></tr>';
+  }
+  adminRows.forEach(function (r, i) {
+    var tr = document.createElement("tr");
+    [String(i + 1), r.name, GENDER_MY[r.gender] || r.gender, String(r.count),
+     PLACE_MY[r.place] || r.place, fmtTime(r.created_at)].forEach(function (val) {
+      var td = document.createElement("td");
+      td.textContent = val;
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  $("adminUpdated").textContent = "နောက်ဆုံး update: " + new Date().toLocaleTimeString();
+}
+function csvCell(v) {
+  v = String(v == null ? "" : v);
+  return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+}
+function downloadCsv() {
+  var lines = ["No,Name,Gender,Count,Place,Language,Registered At"];
+  adminRows.forEach(function (r, i) {
+    lines.push([i + 1, r.name, r.gender, r.count, PLACE_MY[r.place] || r.place, r.lang, r.created_at].map(csvCell).join(","));
+  });
+  var blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "party-rsvp-2026-12-24.csv";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+function copyList() {
+  var totalPeople = adminRows.reduce(function (a, r) { return a + r.count; }, 0);
+  var lines = ["🎉 Party RSVP — 24 Dec 2026",
+               "စာရင်းပေးသူ " + adminRows.length + " ဦး · စုစုပေါင်း " + totalPeople + " ယောက်", ""];
+  adminRows.forEach(function (r, i) {
+    lines.push((i + 1) + ". " + r.name + " (" + (GENDER_MY[r.gender] || r.gender) + ") — " +
+               r.count + " ယောက် — " + (PLACE_MY[r.place] || r.place));
+  });
+  var pickup = adminRows.filter(function (r) { return r.place !== "dorm"; });
+  if (pickup.length) {
+    lines.push("", "🚗 လာကြိုရမည့်သူများ:");
+    pickup.forEach(function (r) {
+      lines.push("- " + r.name + " — " + (PLACE_MY[r.place] || r.place) + " · " + r.count + " ယောက်");
+    });
+  }
+  var text = lines.join("\n");
+  function done() {
+    $("adminCopyBtn").textContent = "✔️ Copy ကူးပြီးပါပြီ";
+    setTimeout(function () { $("adminCopyBtn").textContent = "📋 စာရင်း Copy"; }, 2500);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(function () { window.prompt("Copy:", text); });
+  } else window.prompt("Copy:", text);
+}
+
+/* ===== Init ===== */
+function init() {
+  buildSky();
+  var isAdmin = window.location.hash === "#admin";
+  if (isAdmin) {
+    $("publicWrap").classList.add("hidden");
+    $("adminWrap").classList.remove("hidden");
+    document.title = "Admin — Party RSVP";
+    $("adminLoginBtn").addEventListener("click", adminLogin);
+    $("adminPass").addEventListener("keydown", function (e) { if (e.key === "Enter") adminLogin(); });
+    $("adminRefreshBtn").addEventListener("click", loadAdminData);
+    $("adminCsvBtn").addEventListener("click", downloadCsv);
+    $("adminCopyBtn").addEventListener("click", copyList);
+    $("adminLogoutBtn").addEventListener("click", function () {
+      setAdminToken(null); adminRows = []; showAdminLogin();
+    });
+    if (adminToken()) { showAdminMain(); loadAdminData(); }
+    return;
+  }
+
+  var langBtns = document.querySelectorAll(".langbtn");
+  for (var i = 0; i < langBtns.length; i++) {
+    langBtns[i].addEventListener("click", function () { applyLang(this.getAttribute("data-lang")); });
+  }
+  bindOpts("genderOpts", "gender");
+  bindOpts("countOpts", "count");
+  bindOpts("placeOpts", "place", function () {
+    $("pickupNote").classList.toggle("show", sel.place && sel.place !== "dorm");
+  });
+  $("nameInput").addEventListener("input", function () { showError("formError", null); });
+  $("reviewBtn").addEventListener("click", function () {
+    var problem = validate(currentReg());
+    if (problem) { showError("formError", problem); return; }
+    showError("formError", null);
+    renderConfirm();
+    showCard("confirm");
+    $("confirmCard").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
+  });
+  $("backBtn").addEventListener("click", function () { showCard("form"); });
+  $("confirmBtn").addEventListener("click", submitRegistration);
+  $("diffPersonBtn").addEventListener("click", function () {
+    clearRegistration();
+    showCard("form");
+    $("nameInput").focus();
+  });
+  $("shareBtn").addEventListener("click", shareLink);
+
+  applyLang(lang);
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  var saved = loadRegistration();
+  if (saved && saved.name) {
+    renderDone(saved);
+    showCard("done");
+  }
+}
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
