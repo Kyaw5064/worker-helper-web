@@ -804,7 +804,7 @@ function renderAdminTally() {
       '<span class="v">' + adminOnlinePeople + ' ယောက်</span></div></div>';
     return;
   }
-  var c = { total: 0, day: 0, night: 0, male: 0, female: 0, dorm: 0, noodle: 0, tire: 0, phaepa: 0, football: 0 };
+  var c = { total: 0, day: 0, night: 0, male: 0, female: 0, dorm: 0, noodle: 0, tire: 0, phaepa: 0, football: 0, moto: 0 };
   adminTally.entries.forEach(function (e) {
     if (!e) return;
     c.total++;
@@ -812,6 +812,7 @@ function renderAdminTally() {
     if (c.hasOwnProperty(e.gender)) c[e.gender]++;
     if (c.hasOwnProperty(e.place)) c[e.place]++;
     if (e.football) c.football++;
+    if (e.moto) c.moto++;
   });
   function row(k, v) {
     return '<div class="row"><span class="k">' + k + '</span><span class="v">' + v + "</span></div>";
@@ -825,6 +826,7 @@ function renderAdminTally() {
     row("🛞 တာယာရုံ", c.tire + " ယောက်") +
     row("📍 ဖယ်ပါး", c.phaepa + " ယောက်") +
     row("⚽ ဘောလုံးချိန်းထားသူ", c.football + " ယောက်") +
+    row("🏍️ ဆိုင်ကယ်သမား", c.moto + " ယောက်") +
     row("🎉 Online (" + adminOnlinePeople + ") + လက်ဖြင့်ကောက် (" + c.total + ") စုစုပေါင်း",
         (adminOnlinePeople + c.total) + " ယောက်") +
     "</div>" +
