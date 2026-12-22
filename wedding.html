@@ -118,6 +118,32 @@
     background: var(--rose-soft); border: 1px solid rgba(216,167,177,.55); color: #7a5560;
     animation: fadeUp .5s ease both;
   }
+  .choice .icon { font-size: 30px; display: block; line-height: 1.35; }
+  .choice.sel .icon { animation: iconBounce .65s ease both; }
+  @keyframes iconBounce {
+    0% { transform: translateY(0) scale(1); }
+    35% { transform: translateY(-9px) scale(1.18) rotate(-5deg); }
+    65% { transform: translateY(2px) scale(1.05) rotate(4deg); }
+    100% { transform: translateY(0) scale(1.1); }
+  }
+  .place-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .place-grid .choice { flex: none; }
+  .pickup-note {
+    position: relative; overflow: hidden; text-align: left; padding-left: 64px;
+    background: linear-gradient(120deg, #fff6e8, var(--rose-soft));
+  }
+  .pickup-note .car {
+    position: absolute; left: 10px; top: 50%; font-size: 34px; line-height: 1;
+    transform: translateY(-50%); animation: carDrive 1.1s cubic-bezier(.2,.9,.3,1.25) both;
+  }
+  @keyframes carDrive {
+    0% { transform: translate(-56px,-50%) rotate(-4deg); opacity: 0; }
+    60% { transform: translate(6px,-58%) rotate(3deg); opacity: 1; }
+    100% { transform: translate(0,-50%) rotate(0); opacity: 1; }
+  }
+  .pickup-note .hearts { position: absolute; right: 12px; top: 8px; font-size: 15px; animation: heartFloat 2.2s ease-in-out infinite; }
+  @keyframes heartFloat { 0%,100% { transform: translateY(0); opacity:.75; } 50% { transform: translateY(-6px); opacity:1; } }
+  .summary .note { display: block; text-align: center; }
   .err { color: #b0413e; text-align: center; margin-top: 12px; font-size: 15.5px; min-height: 1em; }
   .summary { text-align: left; margin: 8px auto; max-width: 420px; }
   .summary div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 2px; border-bottom: 1px dashed var(--line); font-size: 16px; }
@@ -231,6 +257,25 @@
           <div class="choices" id="countChoices"></div>
         </div>
 
+        <div id="placeWrap" class="hidden">
+          <label class="fld" data-i18n="placeLabel"></label>
+          <div class="place-grid">
+            <button type="button" class="choice" data-place="dorm"><span class="icon">🏠</span><span class="big" data-i18n="placeDorm"></span></button>
+            <button type="button" class="choice" data-place="noodle"><span class="icon">🍜</span><span class="big" data-i18n="placeNoodle"></span></button>
+            <button type="button" class="choice" data-place="tire"><span class="icon">🛞</span><span class="big" data-i18n="placeTire"></span></button>
+            <button type="button" class="choice" data-place="other"><span class="icon">📍</span><span class="big" data-i18n="placeOther"></span></button>
+          </div>
+          <div id="placeOtherWrap" class="hidden">
+            <label class="fld" for="fPlaceOther" data-i18n="placeOtherLabel"></label>
+            <input type="text" id="fPlaceOther" maxlength="80">
+          </div>
+          <div class="note pickup-note hidden" id="pickupNote">
+            <span class="car">🚗</span><span class="hearts">💛</span>
+            <span id="pickupNoteText"></span>
+          </div>
+          <div class="note hidden" id="dormNote" data-i18n="dormNote"></div>
+        </div>
+
         <label class="fld" data-i18n="sideLabel"></label>
         <div class="choices">
           <button type="button" class="choice" data-side="groom"><span class="big" data-i18n="sideGroom"></span></button>
@@ -305,6 +350,11 @@
           <div class="stat"><div class="n" id="stGroom">0</div><div class="t">သတို့သားဘက် (လူ)</div></div>
           <div class="stat"><div class="n" id="stBride">0</div><div class="t">သတို့သမီးဘက် (လူ)</div></div>
           <div class="stat"><div class="n" id="stBoth">0</div><div class="t">နှစ်ဖက်စလုံး (လူ)</div></div>
+          <div class="stat"><div class="n" id="stPlaceDorm">0</div><div class="t">🏠 အဆောင် (လူ)</div></div>
+          <div class="stat"><div class="n" id="stPlaceNoodle">0</div><div class="t">🍜 ကြာဇံရုံ (လူ)</div></div>
+          <div class="stat"><div class="n" id="stPlaceTire">0</div><div class="t">🛞 တာယာရုံ (လူ)</div></div>
+          <div class="stat"><div class="n" id="stPlaceOther">0</div><div class="t">📍 တခြားနေရာ (လူ)</div></div>
+          <div class="stat"><div class="n" id="stPickupPeople">0</div><div class="t">🚗 ကြိုပို့ရမည့် လူဦးရေ</div></div>
         </div>
         <div class="toolbar">
           <button type="button" class="btn small" id="adminRefreshBtn">🔄 Refresh</button>
@@ -317,11 +367,17 @@
         <div class="err" id="adminErr"></div>
         <div class="tablewrap">
           <table>
-            <thead><tr><th>အမည်</th><th>လာမည်?</th><th>လူဦးရေ</th><th>ဘက်</th><th>ဆုတောင်းစကား</th><th>အချိန်</th><th></th></tr></thead>
+            <thead><tr><th>အမည်</th><th>လာမည်?</th><th>လူဦးရေ</th><th>ဘက်</th><th>နေရာ</th><th>ဆုတောင်းစကား</th><th>အချိန်</th><th></th></tr></thead>
             <tbody id="guestTbody"></tbody>
           </table>
         </div>
         <p style="font-size:14px;color:var(--muted);margin-top:10px">မှတ်ချက် — စာရင်းတစ်ခု မှားနေရင် “ဖျက်မည်” နှိပ်လိုက်ပါ။ မူရင်းမှတ်တမ်းကို တိုက်ရိုက်ဖျက်၍မရသောကြောင့် စာရင်းမှ ဖယ်ထုတ်ထားပေးပါသည် (excluded)၊ လူဦးရေထဲလည်း မပါတော့ပါ။</p>
+      </section>
+
+      <section class="card">
+        <h2 class="serif">🚗 ကားကြိုပို့ စာရင်း</h2>
+        <p id="pickupTotal" style="font-weight:600;color:var(--gold-dark)"></p>
+        <div id="pickupList"></div>
       </section>
 
       <section class="card">
@@ -431,6 +487,14 @@ my: {
   shareText: "ကျွန်တော်တို့၏ မင်္ဂလာဆောင်ဖိတ်စာကို လေးစားစွာ ဖိတ်ကြားအပ်ပါသည်။ ကြွရောက်နိုင်မည်ကို ဒီ link တွင် အကြောင်းကြားပေးပါခင်ဗျာ။",
   copied: "Link ကို ကူးယူပြီးပါပြီ ✅",
   errorText: "ပို့ရာတွင် အခက်အခဲဖြစ်နေပါသည်။ ခဏနေပြီး ထပ်မံကြိုးစားပေးပါခင်ဗျာ။",
+  placeLabel: "ကားကြိုပို့ရန်အတွက် မည်သည့်နေရာမှ ကြွရောက်ပါမည်လဲ",
+  placeDorm: "အဆောင်", placeNoodle: "ကြာဇံရုံ", placeTire: "တာယာရုံ", placeOther: "တခြားနေရာ",
+  placeOtherLabel: "နေရာအမည်ကို ရေးပေးပါ", placeOtherPh: "ဥပမာ — စက်ရုံအမည် / ရပ်ကွက်",
+  valPlace: "ကားကြိုပို့ရန်အတွက် နေရာကို ရွေးပေးပါခင်ဗျာ။",
+  valPlaceOther: "နေရာအမည်ကို ရေးပေးပါခင်ဗျာ။",
+  pickupNote: "စိတ်မပူပါနှင့်ခင်ဗျာ 🚗 ကားအကြိုအပို့ စီစဉ်ထားပါသည်။ ရွေးထားသောနေရာသို့ လာရောက်ကြိုဆိုပြီး ပွဲပြီးလျှင်လည်း ပြန်လည်ပို့ဆောင်ပေးပါမည်။ ချစ်ခင်စွာ စောင့်မျှော်နေပါသည် 💐",
+  dormNote: "အဆောင်မှ ကြွရောက်မည်ဆိုလျှင် နီးနီးလေးမို့ စိတ်ချလက်ချ ကြွလာခဲ့ပါနော် 💐",
+  sumPlace: "ကြိုပို့မည့်နေရာ",
   footerText: "ချစ်ခင်လေးစားစွာဖြင့်"
 },
 th: {
@@ -482,6 +546,14 @@ th: {
   shareText: "ขอเรียนเชิญท่านในงานมงคลสมรสของเราด้วยความเคารพ กรุณาตอบรับที่ลิงก์นี้ครับ",
   copied: "คัดลอกลิงก์แล้ว ✅",
   errorText: "เกิดปัญหาในการส่ง กรุณาลองใหม่อีกครั้งในภายหลังครับ",
+  placeLabel: "ท่านจะเดินทางมาจากที่ใด (สำหรับจัดรถรับ-ส่ง)",
+  placeDorm: "หอพัก", placeNoodle: "โรงงานวุ้นเส้น", placeTire: "โรงงานยางรถยนต์", placeOther: "สถานที่อื่น",
+  placeOtherLabel: "กรุณาเขียนชื่อสถานที่", placeOtherPh: "เช่น ชื่อโรงงาน / ชื่อหมู่บ้าน",
+  valPlace: "กรุณาเลือกสถานที่สำหรับจัดรถรับ-ส่งครับ",
+  valPlaceOther: "กรุณาเขียนชื่อสถานที่ครับ",
+  pickupNote: "ไม่ต้องกังวลนะครับ 🚗 เราจัดรถรับ-ส่งไว้ให้แล้ว จะไปรับท่านที่สถานที่ที่เลือก และเมื่อจบงานจะไปส่งกลับให้ด้วยครับ รอต้อนรับท่านด้วยความยินดีครับ 💐",
+  dormNote: "หากท่านมาจากหอพัก อยู่ใกล้ ๆ เอง มาได้อย่างสบายใจเลยนะครับ 💐",
+  sumPlace: "สถานที่รับ-ส่ง",
   footerText: "ด้วยความเคารพและปรารถนาดี"
 },
 km: {
@@ -533,6 +605,14 @@ km: {
   shareText: "សូមគោរពអញ្ជើញលោកអ្នកក្នុងពិធីអាពាហ៍ពិពាហ៍របស់យើងខ្ញុំ។ សូមឆ្លើយតបនៅតំណនេះ។",
   copied: "បានចម្លងតំណរួចហើយ ✅",
   errorText: "មានបញ្ហាក្នុងការផ្ញើ។ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។",
+  placeLabel: "លោកអ្នកនឹងធ្វើដំណើរមកពីទីណា (សម្រាប់រៀបចំឡានទទួល-ជូន)",
+  placeDorm: "អន្តេវាសិកដ្ឋាន", placeNoodle: "រោងចក្រមីសួរ", placeTire: "រោងចក្រកង់ឡាន", placeOther: "កន្លែងផ្សេង",
+  placeOtherLabel: "សូមសរសេរឈ្មោះកន្លែង", placeOtherPh: "ឧទាហរណ៍ — ឈ្មោះរោងចក្រ / ភូមិ",
+  valPlace: "សូមជ្រើសរើសកន្លែងសម្រាប់រៀបចំឡានទទួល-ជូន។",
+  valPlaceOther: "សូមសរសេរឈ្មោះកន្លែង។",
+  pickupNote: "សូមកុំបារម្ភអី 🚗 យើងខ្ញុំបានរៀបចំឡានទទួល-ជូនរួចហើយ។ យើងខ្ញុំនឹងទៅទទួលលោកអ្នកនៅកន្លែងដែលបានជ្រើសរើស ហើយពេលចប់ពិធីនឹងជូនត្រឡប់វិញផងដែរ។ រង់ចាំទទួលលោកអ្នកដោយក្តីរីករាយ 💐",
+  dormNote: "បើលោកអ្នកមកពីអន្តេវាសិកដ្ឋាន គឺនៅជិតៗទេ សូមមកដោយសប្បាយចិត្តចុះ 💐",
+  sumPlace: "កន្លែងទទួល-ជូន",
   footerText: "ដោយក្តីស្រឡាញ់ និងការគោរព"
 }
 };
@@ -543,7 +623,7 @@ function t(k) { return (I18N[lang] && I18N[lang][k]) || I18N.my[k] || k; }
 
 var config = { groom: "ကျော်", bride: "", date: "", time: "", venue: "", address: "", map: "", message: "" };
 var photoData = "";
-var form = { attending: null, count: 1, side: null };
+var form = { attending: null, count: 1, side: null, place: null };
 var doneData = null;
 try { doneData = JSON.parse(localStorage.getItem("wedding_rsvp_done") || "null"); } catch (e) { doneData = null; }
 var alreadyMode = false;
@@ -728,6 +808,8 @@ function applyLang() {
   });
   $("fName").placeholder = t("namePh");
   $("fWish").placeholder = t("wishPh");
+  $("fPlaceOther").placeholder = t("placeOtherPh");
+  updatePickupNote();
   renderInvite();
   if (!$("confirmView").classList.contains("hidden")) renderSummary($("confirmSummary"), currentPayload());
   if (!$("doneView").classList.contains("hidden")) renderDone();
@@ -759,8 +841,33 @@ function setAttending(v) {
   $("attYes").classList.toggle("sel", v === true);
   $("attNo").classList.toggle("sel", v === false);
   $("countWrap").classList.toggle("hidden", v === false);
+  $("placeWrap").classList.toggle("hidden", v !== true);
   $("declineNote").classList.toggle("hidden", v !== false);
 }
+function updatePickupNote() {
+  var showPickup = form.attending === true && form.place && form.place !== "dorm";
+  var note = $("pickupNote");
+  if (showPickup) {
+    $("pickupNoteText").textContent = t("pickupNote");
+    if (note.classList.contains("hidden")) {
+      note.classList.remove("hidden");
+      var car = note.querySelector(".car");
+      car.style.animation = "none"; void car.offsetWidth; car.style.animation = "";
+    }
+  } else note.classList.add("hidden");
+  $("dormNote").classList.toggle("hidden", !(form.attending === true && form.place === "dorm"));
+}
+document.querySelectorAll("[data-place]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    form.place = b.getAttribute("data-place");
+    document.querySelectorAll("[data-place]").forEach(function (x) {
+      x.classList.toggle("sel", x.getAttribute("data-place") === form.place);
+    });
+    $("placeOtherWrap").classList.toggle("hidden", form.place !== "other");
+    if (form.place === "other") $("fPlaceOther").focus();
+    updatePickupNote();
+  });
+});
 $("attYes").addEventListener("click", function () { setAttending(true); });
 $("attNo").addEventListener("click", function () { setAttending(false); });
 document.querySelectorAll("[data-side]").forEach(function (b) {
@@ -777,11 +884,21 @@ function currentPayload() {
     attending: form.attending === true,
     count: form.attending === true ? form.count : 0,
     side: form.side,
+    place: form.attending === true ? form.place : null,
+    place_other: (form.attending === true && form.place === "other") ? $("fPlaceOther").value.trim() : "",
     wish: $("fWish").value.trim()
   };
 }
 function sideText(side) {
   return side === "groom" ? t("sideGroom") : side === "bride" ? t("sideBride") : side === "both" ? t("sideBoth") : "—";
+}
+function placeText(d) {
+  if (!d || !d.place) return "—";
+  if (d.place === "dorm") return t("placeDorm");
+  if (d.place === "noodle") return t("placeNoodle");
+  if (d.place === "tire") return t("placeTire");
+  if (d.place === "other") return t("placeOther") + (d.place_other ? " — " + d.place_other : "");
+  return "—";
 }
 function renderSummary(el, d) {
   var rows = [
@@ -789,16 +906,22 @@ function renderSummary(el, d) {
     [t("sumAttending"), d.attending ? t("yesCard") : t("noCard")]
   ];
   if (d.attending) rows.push([t("sumCount"), d.count + " " + t("peopleUnit")]);
+  if (d.attending && d.place) rows.push([t("sumPlace"), placeText(d)]);
   rows.push([t("sumSide"), sideText(d.side)]);
   if (d.wish) rows.push([t("sumWish"), d.wish]);
   el.innerHTML = rows.map(function (r) {
     return '<div><span class="k">' + esc(r[0]) + '</span><span class="v">' + esc(r[1]) + "</span></div>";
-  }).join("");
+  }).join("") + ((d.attending && d.place && d.place !== "dorm")
+    ? '<div class="note">🚗 ' + esc(t("pickupNote")) + "</div>" : "");
 }
 $("toConfirmBtn").addEventListener("click", function () {
   var err = $("formErr"); err.textContent = "";
   if (!$("fName").value.trim()) { err.textContent = t("valName"); $("fName").focus(); return; }
   if (form.attending === null) { err.textContent = t("valAttending"); return; }
+  if (form.attending === true && !form.place) { err.textContent = t("valPlace"); return; }
+  if (form.attending === true && form.place === "other" && !$("fPlaceOther").value.trim()) {
+    err.textContent = t("valPlaceOther"); $("fPlaceOther").focus(); return;
+  }
   if (!form.side) { err.textContent = t("valSide"); return; }
   renderSummary($("confirmSummary"), currentPayload());
   $("formView").classList.add("hidden");
@@ -817,6 +940,7 @@ $("confirmYesBtn").addEventListener("click", function () {
   deterministicId(d.name).then(function (id) {
     var payload = {
       name: d.name, attending: d.attending, count: d.count, side: d.side,
+      place: d.place || null, place_other: d.place_other || "",
       wish: d.wish, lang: lang, ts: new Date().toISOString()
     };
     if (TEST_MODE) payload.test = true;
@@ -873,7 +997,7 @@ function showForm(clearName) {
   $("doneView").classList.add("hidden");
   $("confirmView").classList.add("hidden");
   $("formView").classList.remove("hidden");
-  if (clearName) { $("fName").value = ""; $("fWish").value = ""; }
+  if (clearName) { $("fName").value = ""; $("fWish").value = ""; $("fPlaceOther").value = ""; }
   $("fName").focus();
 }
 $("fixNameBtn").addEventListener("click", function () { showForm(false); });
@@ -932,6 +1056,17 @@ function upsertConfig(key, value) {
 function sideTextMy(side) {
   return side === "groom" ? "သတို့သားဘက်" : side === "bride" ? "သတို့သမီးဘက်" : side === "both" ? "နှစ်ဖက်စလုံး" : "—";
 }
+function placeTextMy(g) {
+  if (!g || !g.place) return "—";
+  if (g.place === "dorm") return "🏠 အဆောင်";
+  if (g.place === "noodle") return "🍜 ကြာဇံရုံ";
+  if (g.place === "tire") return "🛞 တာယာရုံ";
+  if (g.place === "other") return "📍 တခြားနေရာ" + (g.place_other ? " — " + g.place_other : "");
+  return "—";
+}
+function pickupRows(counted) {
+  return counted.filter(function (g) { return g.attending && g.place && g.place !== "dorm"; });
+}
 function visibleRows() {
   var showAll = $("showExcludedChk").checked;
   return guestRows.filter(function (g) {
@@ -956,6 +1091,29 @@ function renderAdmin() {
   $("stGroom").textContent = sidePeople("groom");
   $("stBride").textContent = sidePeople("bride");
   $("stBoth").textContent = sidePeople("both");
+  function placePeople(place) {
+    return att.filter(function (g) { return g.place === place; })
+      .reduce(function (s, g) { return s + (g.count || 0); }, 0);
+  }
+  $("stPlaceDorm").textContent = placePeople("dorm");
+  $("stPlaceNoodle").textContent = placePeople("noodle");
+  $("stPlaceTire").textContent = placePeople("tire");
+  $("stPlaceOther").textContent = placePeople("other");
+  var pickups = pickupRows(counted);
+  var pickupPeople = pickups.reduce(function (s, g) { return s + (g.count || 0); }, 0);
+  $("stPickupPeople").textContent = pickupPeople;
+  $("pickupTotal").textContent = "ကြိုပို့ရမည့် စာရင်း " + pickups.length + " ခု / လူဦးရေ " + pickupPeople + " ဦး";
+  var pl = $("pickupList");
+  pl.innerHTML = "";
+  if (!pickups.length) {
+    pl.innerHTML = '<p style="color:var(--muted);text-align:center">ကြိုပို့ရမည့်သူ မရှိသေးပါ</p>';
+  }
+  pickups.forEach(function (g, i) {
+    var div = document.createElement("div");
+    div.style.cssText = "padding:9px 4px;border-bottom:1px dashed var(--line)";
+    div.textContent = (i + 1) + ". 🚗 " + g.name + " — " + placeTextMy(g) + " (" + g.count + " ဦး)";
+    pl.appendChild(div);
+  });
 
   var tbody = $("guestTbody");
   tbody.innerHTML = "";
@@ -968,6 +1126,7 @@ function renderAdmin() {
     td(g.attending ? "✅ လာမည်" : "💐 မလာနိုင်");
     td(g.attending ? String(g.count) : "—");
     td(sideTextMy(g.side));
+    td(g.attending ? placeTextMy(g) : "—");
     td(g.wish || "");
     td(g.created_at ? new Date(g.created_at).toLocaleString() : "");
     var actionTd = document.createElement("td");
@@ -981,7 +1140,7 @@ function renderAdmin() {
     tbody.appendChild(tr);
   });
   if (!visibleRows().length) {
-    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted)">စာရင်း မရှိသေးပါ</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted)">စာရင်း မရှိသေးပါ</td></tr>';
   }
 
   var wishes = counted.filter(function (g) { return g.wish; });
@@ -1032,6 +1191,7 @@ function loadAdminData() {
           id: row.id, created_at: row.created_at,
           name: p.name || "", attending: p.attending === true,
           count: +p.count || 0, side: p.side || "", wish: p.wish || "",
+          place: p.place || null, place_other: p.place_other || "",
           test: p.test === true
         });
       } catch (e) {}
@@ -1101,11 +1261,18 @@ $("adminLogoutBtn").addEventListener("click", adminLogout);
 $("adminRefreshBtn").addEventListener("click", loadAdminData);
 $("showExcludedChk").addEventListener("change", renderAdmin);
 $("adminCsvBtn").addEventListener("click", function () {
-  var lines = ["အမည်,လာမည်,လူဦးရေ,ဘက်,ဆုတောင်းစကား,အချိန်"];
+  var lines = ["အမည်,လာမည်,လူဦးရေ,ဘက်,နေရာ,ဆုတောင်းစကား,အချိန်"];
   countedRows().forEach(function (g) {
     function q(s) { return '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"'; }
     lines.push([q(g.name), q(g.attending ? "လာမည်" : "မလာနိုင်"), g.attending ? g.count : 0,
-      q(sideTextMy(g.side)), q(g.wish), q(g.created_at || "")].join(","));
+      q(sideTextMy(g.side)), q(g.attending ? placeTextMy(g) : "—"), q(g.wish), q(g.created_at || "")].join(","));
+  });
+  var pickups = pickupRows(countedRows());
+  var pickupPeople = pickups.reduce(function (s, g) { return s + (g.count || 0); }, 0);
+  lines.push("", "ကားကြိုပို့ စာရင်း (လူဦးရေ " + pickupPeople + " ဦး)");
+  pickups.forEach(function (g, i) {
+    function q(s) { return '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"'; }
+    lines.push([(i + 1) + ". " + q(g.name), q(placeTextMy(g)), g.count].join(","));
   });
   var blob = new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
   var a = document.createElement("a");
@@ -1123,7 +1290,14 @@ $("adminCopyBtn").addEventListener("click", function () {
     "မလာနိုင်သူ: " + (counted.length - att.length) + " ဦး", ""];
   counted.forEach(function (g, i) {
     lines.push((i + 1) + ". " + g.name + " — " + (g.attending ? "လာမည် (" + g.count + " ဦး)" : "မလာနိုင်") +
-      " [" + sideTextMy(g.side) + "]" + (g.wish ? " 💌 " + g.wish : ""));
+      " [" + sideTextMy(g.side) + "]" + (g.attending && g.place ? " " + placeTextMy(g) : "") +
+      (g.wish ? " 💌 " + g.wish : ""));
+  });
+  var pickups = pickupRows(counted);
+  var pickupPeople = pickups.reduce(function (s, g) { return s + (g.count || 0); }, 0);
+  lines.push("", "🚗 ကားကြိုပို့ စာရင်း (လူဦးရေ " + pickupPeople + " ဦး)");
+  pickups.forEach(function (g, i) {
+    lines.push((i + 1) + ". " + g.name + " — " + placeTextMy(g) + " (" + g.count + " ဦး)");
   });
   var text = lines.join("\n");
   function done() {
