@@ -804,7 +804,7 @@ function renderAdminTally() {
       '<span class="v">' + adminOnlinePeople + ' ယောက်</span></div></div>';
     return;
   }
-  var c = { total: 0, day: 0, night: 0, male: 0, female: 0, dorm: 0, noodle: 0, tire: 0, football: 0 };
+  var c = { total: 0, day: 0, night: 0, male: 0, female: 0, dorm: 0, noodle: 0, tire: 0, phaepa: 0, football: 0 };
   adminTally.entries.forEach(function (e) {
     if (!e) return;
     c.total++;
@@ -823,6 +823,7 @@ function renderAdminTally() {
     row("🏠 အဆောင်", c.dorm + " ယောက်") +
     row("🍜 ကြာဇံရုံ", c.noodle + " ယောက်") +
     row("🛞 တာယာရုံ", c.tire + " ယောက်") +
+    row("📍 ဖယ်ပါး", c.phaepa + " ယောက်") +
     row("⚽ ဘောလုံးချိန်းထားသူ", c.football + " ယောက်") +
     row("🎉 Online (" + adminOnlinePeople + ") + လက်ဖြင့်ကောက် (" + c.total + ") စုစုပေါင်း",
         (adminOnlinePeople + c.total) + " ယောက်") +
