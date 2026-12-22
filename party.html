@@ -244,6 +244,8 @@ th{background:#ede9fe;color:#4c1d95}
     <div class="error" id="adminError" role="alert"></div>
     <div class="stats" id="adminStats"></div>
     <div id="adminBreakdown"></div>
+    <h2 style="margin-top:22px">🧮 လက်ဖြင့်ကောက်ထားသောစာရင်း</h2>
+    <div id="adminTally"><p style="margin:4px 0">ဖတ်နေသည်… ⏳</p></div>
     <h2 style="margin-top:22px">🚗 လာကြိုရမည့်သူများ (အဆောင်ကမဟုတ်သူများ)</h2>
     <div class="pickuplist" id="adminPickup"></div>
     <h2 style="margin-top:22px">📋 စာရင်းအားလုံး</h2>
@@ -767,9 +769,70 @@ function showAdminLogin() {
   $("adminMainCard").classList.add("hidden");
   $("adminLoginCard").classList.remove("hidden");
 }
+var adminTally = null;      /* latest manual tally snapshot {entries, updated} or null */
+var adminOnlinePeople = 0;  /* online registrations total people, for combined total */
+function loadAdminTally(tok) {
+  var url = SUPABASE_URL + "/rest/v1/app_events?select=event,created_at" +
+            "&event=like.party_tally_2026:*&order=created_at.desc&limit=1";
+  fetch(url, {
+    headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + tok }
+  }).then(function (res) {
+    if (!res.ok) throw new Error("http " + res.status);
+    return res.json();
+  }).then(function (rows) {
+    adminTally = null;
+    if (rows && rows.length) {
+      var raw = String(rows[0].event || "");
+      try {
+        var p = JSON.parse(raw.slice(raw.indexOf(":") + 1));
+        if (p && Array.isArray(p.entries)) {
+          adminTally = { entries: p.entries, updated: p.updated || rows[0].created_at || "" };
+        }
+      } catch (e) { /* malformed snapshot: treat as none */ }
+    }
+    renderAdminTally();
+  }).catch(function () {
+    $("adminTally").innerHTML = "<p style='margin:4px 0'>လက်ဖြင့်ကောက်ထားသောစာရင်း ဖတ်လို့ မရပါ — Refresh နှိပ်ကြည့်ပါ။</p>";
+  });
+}
+function renderAdminTally() {
+  var el = $("adminTally");
+  if (!el) return;
+  if (!adminTally) {
+    el.innerHTML = "<p style='margin:4px 0'>မရှိသေးပါ။</p>" +
+      '<div class="summary"><div class="row"><span class="k">🎉 Online + လက်ဖြင့်ကောက် စုစုပေါင်း</span>' +
+      '<span class="v">' + adminOnlinePeople + ' ယောက်</span></div></div>';
+    return;
+  }
+  var c = { total: 0, day: 0, night: 0, male: 0, female: 0, dorm: 0, noodle: 0, tire: 0, football: 0 };
+  adminTally.entries.forEach(function (e) {
+    if (!e) return;
+    c.total++;
+    if (c.hasOwnProperty(e.shift)) c[e.shift]++;
+    if (c.hasOwnProperty(e.gender)) c[e.gender]++;
+    if (c.hasOwnProperty(e.place)) c[e.place]++;
+    if (e.football) c.football++;
+  });
+  function row(k, v) {
+    return '<div class="row"><span class="k">' + k + '</span><span class="v">' + v + "</span></div>";
+  }
+  el.innerHTML = '<div class="summary">' +
+    row("🧮 လက်ဖြင့်ကောက် စုစုပေါင်း", c.total + " ယောက်") +
+    row("☀️ နေ့ဆိုင်း / 🌙 ညဆိုင်း", c.day + " / " + c.night + " ယောက်") +
+    row("♂ ကျား / ♀ မ", c.male + " / " + c.female + " ယောက်") +
+    row("🏠 အဆောင်", c.dorm + " ယောက်") +
+    row("🍜 ကြာဇံရုံ", c.noodle + " ယောက်") +
+    row("🛞 တာယာရုံ", c.tire + " ယောက်") +
+    row("⚽ ဘောလုံးချိန်းထားသူ", c.football + " ယောက်") +
+    row("🎉 Online (" + adminOnlinePeople + ") + လက်ဖြင့်ကောက် (" + c.total + ") စုစုပေါင်း",
+        (adminOnlinePeople + c.total) + " ယောက်") +
+    "</div>" +
+    '<p class="note">နောက်ဆုံး update: ' + esc(fmtTime(adminTally.updated)) + "</p>";
+}
 function loadAdminData() {
   var tok = adminToken();
   if (!tok) { showAdminLogin(); return; }
+  loadAdminTally(tok);
   showError("adminError", null);
   $("adminUpdated").textContent = "ဖတ်နေသည်… ⏳";
   var url = SUPABASE_URL + "/rest/v1/app_events?select=id,device_id,event,created_at" +
@@ -824,6 +887,7 @@ function renderAdmin() {
     if (r.gender === "male") male++; else if (r.gender === "female") female++;
     if (byPlace.hasOwnProperty(r.place)) { byPlace[r.place]++; byPlacePeople[r.place] += r.count; }
   });
+  adminOnlinePeople = totalPeople;
   $("adminStats").innerHTML =
     '<div class="stat"><div class="n">' + adminRows.length + '</div><div class="l">စာရင်းပေးသူ (ဦး)</div></div>' +
     '<div class="stat"><div class="n">' + totalPeople + '</div><div class="l">စုစုပေါင်း လူဦးရေ</div></div>' +
@@ -865,6 +929,7 @@ function renderAdmin() {
     tbody.appendChild(tr);
   });
   $("adminUpdated").textContent = "နောက်ဆုံး update: " + new Date().toLocaleTimeString();
+  renderAdminTally();
 }
 function csvCell(v) {
   v = String(v == null ? "" : v);
@@ -922,7 +987,7 @@ function init() {
     $("adminCsvBtn").addEventListener("click", downloadCsv);
     $("adminCopyBtn").addEventListener("click", copyList);
     $("adminLogoutBtn").addEventListener("click", function () {
-      setAdminToken(null); adminRows = []; showAdminLogin();
+      setAdminToken(null); adminRows = []; adminTally = null; adminOnlinePeople = 0; showAdminLogin();
     });
     if (adminToken()) { showAdminMain(); loadAdminData(); }
     return;

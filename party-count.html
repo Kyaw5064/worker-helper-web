@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🧮 လူဦးရေ လက်ဖြင့်ကောက်ရန် — ၂၄ ရက်နေ့ပွဲ</title>
+<meta name="theme-color" content="#3b1163">
+<style>
+:root{
+  --violet:#7c3aed;--pink:#ec4899;--orange:#f59e0b;--teal:#14b8a6;--green:#22c55e;
+  --ink:#2a1145;--muted:#6b5a82;--card:rgba(255,255,255,.94);--line:#e9ddf7;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Pyidaungsu","Myanmar Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:var(--ink);min-height:100vh;
+  background:linear-gradient(160deg,#2a0a4a 0%,#5b21b6 38%,#be185d 75%,#f59e0b 130%);
+  background-attachment:fixed;padding:14px 12px 40px;
+}
+.wrap{max-width:560px;margin:0 auto}
+.card{background:var(--card);border-radius:22px;padding:18px 16px;margin-bottom:14px;
+  box-shadow:0 14px 40px rgba(20,0,50,.35)}
+h1{font-size:1.35rem;margin:2px 0 4px;text-align:center;line-height:1.5}
+.sub{text-align:center;color:var(--muted);margin:0 0 6px;font-size:.95rem;line-height:1.6}
+.sync{text-align:center;font-size:.85rem;font-weight:700;color:var(--muted);min-height:1.3em}
+.sync.ok{color:#15803d}.sync.warn{color:#b45309}
+.totalbox{text-align:center;padding:6px 0 2px}
+.totalbox .lbl{font-weight:800;color:var(--muted)}
+#grandTotal{font-size:4.6rem;font-weight:900;line-height:1.1;
+  background:linear-gradient(90deg,var(--violet),var(--pink),var(--orange));
+  -webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+#grandTotal.bump{animation:bump .35s ease}
+@keyframes bump{40%{transform:scale(1.18)}}
+.minigrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.mini{background:#faf5ff;border:2px solid var(--line);border-radius:14px;padding:8px 6px;text-align:center}
+.mini .n{font-size:1.5rem;font-weight:900}
+.mini .l{font-size:.85rem;color:var(--muted);font-weight:700}
+.group{margin:14px 0 4px}
+.glabel{font-weight:900;margin:0 0 8px;font-size:1.02rem}
+.opts{display:grid;gap:9px}
+.opts.c2{grid-template-columns:1fr 1fr}
+.opts.c3{grid-template-columns:1fr 1fr 1fr}
+.opt{font:inherit;font-weight:800;font-size:1.05rem;min-height:64px;border-radius:16px;cursor:pointer;
+  border:3px solid var(--line);background:#fff;color:var(--ink);padding:10px 4px;line-height:1.45;
+  transition:transform .12s ease,border-color .12s ease,background .12s ease}
+.opt:active{transform:scale(.96)}
+.opt.sel{border-color:var(--violet);background:linear-gradient(160deg,#ede9fe,#fce7f3);
+  box-shadow:0 6px 18px rgba(124,58,237,.3);transform:scale(1.03)}
+.opt .cnt{display:block;font-size:.85rem;color:var(--muted);font-weight:700}
+#footballBtn{width:100%;min-height:64px}
+#footballBtn.sel{border-color:var(--green);background:linear-gradient(160deg,#dcfce7,#fef9c3);
+  box-shadow:0 6px 18px rgba(34,197,94,.35)}
+.pluswrap{position:relative;margin:18px 0 6px}
+#plusBtn{width:100%;min-height:128px;border:none;border-radius:26px;cursor:pointer;color:#fff;
+  font:inherit;font-weight:900;font-size:2.6rem;line-height:1.3;
+  background:linear-gradient(135deg,var(--violet),var(--pink) 60%,var(--orange));
+  box-shadow:0 16px 36px rgba(190,24,93,.45);transition:transform .1s ease}
+#plusBtn:active{transform:scale(.96)}
+#plusBtn small{display:block;font-size:1.05rem;font-weight:800;opacity:.95}
+#plusBtn.pop{animation:pop .3s ease}
+@keyframes pop{40%{transform:scale(1.045)}}
+.float1{position:absolute;left:50%;top:8px;font-size:2.2rem;font-weight:900;color:#fff;
+  text-shadow:0 3px 12px rgba(0,0,0,.4);pointer-events:none;animation:floatUp 1s ease-out forwards;z-index:5}
+@keyframes floatUp{to{transform:translate(-50%,-110px) scale(1.35) rotate(-6deg);opacity:0}}
+.rowbtns{display:flex;gap:10px;margin-top:12px}
+.rowbtns button{flex:1;font:inherit;font-weight:800;font-size:1.02rem;min-height:58px;border-radius:16px;
+  cursor:pointer;border:3px solid var(--line);background:#fff;color:var(--ink)}
+.rowbtns button:active{transform:scale(.97)}
+.rowbtns button:disabled{opacity:.4}
+#resetBtn{color:#b91c1c;border-color:#fecaca}
+h2{font-size:1.12rem;margin:4px 0 10px}
+.sumrow{display:flex;justify-content:space-between;gap:10px;padding:8px 2px;
+  border-bottom:1px dashed var(--line);font-size:1.02rem}
+.sumrow:last-child{border-bottom:none}
+.sumrow .v{font-weight:900;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:8px 4px;text-align:center;border-bottom:1px solid var(--line)}
+th{background:#faf5ff}
+td:first-child,th:first-child{text-align:left;font-weight:700}
+td.tot{font-weight:900}
+.actbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actbtns button{font:inherit;font-weight:800;font-size:1rem;min-height:58px;border-radius:16px;cursor:pointer;
+  border:none;color:#fff;background:linear-gradient(90deg,var(--teal),var(--violet))}
+.actbtns button:last-child{background:linear-gradient(90deg,var(--orange),var(--pink))}
+.actbtns button:active{transform:scale(.97)}
+.note{color:var(--muted);font-size:.88rem;line-height:1.65;text-align:center;margin:8px 0 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);
+  background:#1f2937;color:#fff;font-weight:800;padding:13px 22px;border-radius:999px;
+  box-shadow:0 12px 30px rgba(0,0,0,.4);transition:transform .3s ease;z-index:50;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .float1{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="card">
+    <h1>🧮 လူဦးရေ လက်ဖြင့်ကောက်ရန်</h1>
+    <p class="sub">🎉 ၂၄ ရက်နေ့ပွဲအတွက် · နာမည်မလိုပါ၊ အရေအတွက်ပဲ နှိပ်ထည့်ရုံပါ</p>
+    <div class="sync" id="syncState">💾 ဒီဖုန်းထဲမှာ သိမ်းထားပါသည်</div>
+    <div class="totalbox">
+      <div class="lbl">စုစုပေါင်း ကောက်ပြီးသူ</div>
+      <span id="grandTotal">0</span>
+      <div class="lbl">ယောက်</div>
+    </div>
+    <div class="minigrid">
+      <div class="mini"><div class="n" id="miniDay">0</div><div class="l">☀️ နေ့ဆိုင်း</div></div>
+      <div class="mini"><div class="n" id="miniNight">0</div><div class="l">🌙 ညဆိုင်း</div></div>
+      <div class="mini"><div class="n" id="miniMale">0</div><div class="l">♂ ကျား</div></div>
+      <div class="mini"><div class="n" id="miniFemale">0</div><div class="l">♀ မ</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="group">
+      <p class="glabel">🕐 ဆိုင်း ရွေးပါ</p>
+      <div class="opts c2" id="shiftOpts">
+        <button type="button" class="opt" data-val="day">☀️ နေ့ဆိုင်း<span class="cnt" id="cntShiftDay"></span></button>
+        <button type="button" class="opt" data-val="night">🌙 ညဆိုင်း<span class="cnt" id="cntShiftNight"></span></button>
+      </div>
+    </div>
+    <div class="group">
+      <p class="glabel">👤 ကျား / မ</p>
+      <div class="opts c2" id="genderOpts">
+        <button type="button" class="opt" data-val="male">♂ ကျား<span class="cnt" id="cntMale"></span></button>
+        <button type="button" class="opt" data-val="female">♀ မ<span class="cnt" id="cntFemale"></span></button>
+      </div>
+    </div>
+    <div class="group">
+      <p class="glabel">📍 ဘယ်ကလဲ</p>
+      <div class="opts c3" id="placeOpts">
+        <button type="button" class="opt" data-val="dorm">🏠 အဆောင်<span class="cnt" id="cntDorm"></span></button>
+        <button type="button" class="opt" data-val="noodle">🍜 ကြာဇံရုံ<span class="cnt" id="cntNoodle"></span></button>
+        <button type="button" class="opt" data-val="tire">🛞 တာယာရုံ<span class="cnt" id="cntTire"></span></button>
+      </div>
+    </div>
+    <div class="group">
+      <p class="glabel">⚽ သီးသန့် မှတ်ရန် (ရှိမှသာ နှိပ်ပါ)</p>
+      <button type="button" class="opt" id="footballBtn">⚽ ဘောလုံးချိန်းထားသူ<span class="cnt" id="cntFootball"></span></button>
+    </div>
+
+    <div class="pluswrap" id="plusWrap">
+      <button type="button" id="plusBtn">+1<small id="plusLabel"></small></button>
+    </div>
+    <div class="rowbtns">
+      <button type="button" id="undoBtn">↩️ နောက်ဆုံးတစ်ယောက် ပြန်ဖြုတ်</button>
+      <button type="button" id="resetBtn">🗑️ အကုန်ရှင်း</button>
+    </div>
+    <p class="note">ဆိုင်း/ကျားမ/နေရာ ရွေးထားတာက ဆက်ရှိနေမယ်။<br>
+    ⚽ ဘောလုံးကတော့ တစ်ယောက်နှိပ်ပြီးတိုင်း အလိုအလျောက် ပြန်ပိတ်သွားမယ်။<br>
+    Page ကို ပိတ်ပြီး ပြန်ဝင်လည်း စာရင်း မပျက်ပါ ✅</p>
+  </section>
+
+  <section class="card">
+    <h2>📊 အကျဉ်းချုပ်</h2>
+    <div id="summaryRows"></div>
+  </section>
+
+  <section class="card">
+    <h2>🧾 ဆိုင်း × ကျားမ × နေရာ အသေးစိတ်</h2>
+    <table>
+      <thead><tr><th></th><th>🏠 အဆောင်</th><th>🍜 ကြာဇံရုံ</th><th>🛞 တာယာရုံ</th><th>ပေါင်း</th></tr></thead>
+      <tbody id="crossBody"></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <div class="actbtns">
+      <button type="button" id="copyBtn">📋 အကျဉ်းချုပ် Copy</button>
+      <button type="button" id="csvBtn">⬇️ CSV ဒေါင်းလုဒ်</button>
+    </div>
+    <p class="note">Copy ကူးပြီး တာဇမမကြီးကို တန်းပို့လို့ရပါတယ် 🍲</p>
+  </section>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+var SUPABASE_URL = "https://mrsawemgwhxituvomapj.supabase.co";
+var SUPABASE_KEY = "sb_publishable_xg9RuyiXv8QjPRwh9EHMhQ_Xr0PN8Te";
+
+var LS_ENTRIES = "partyTally2026_entries";
+var LS_SEL = "partyTally2026_sel";
+var LS_DEVICE = "partyTally2026_device";
+
+var SHIFT_MY = { day: "နေ့ဆိုင်း", night: "ညဆိုင်း" };
+var GENDER_MY = { male: "ကျား", female: "မ" };
+var PLACE_MY = { dorm: "အဆောင်", noodle: "ကြာဇံရုံ", tire: "တာယာရုံ" };
+
+function $(id) { return document.getElementById(id); }
+function lsGet(k, fb) { try { var v = localStorage.getItem(k); return v == null ? fb : JSON.parse(v); } catch (e) { return fb; } }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+var entries = lsGet(LS_ENTRIES, []);
+if (!Array.isArray(entries)) entries = [];
+var sel = lsGet(LS_SEL, { shift: "day", gender: "male", place: "dorm" });
+if (!SHIFT_MY[sel.shift]) sel.shift = "day";
+if (!GENDER_MY[sel.gender]) sel.gender = "male";
+if (!PLACE_MY[sel.place]) sel.place = "dorm";
+var football = false;
+
+var deviceId = lsGet(LS_DEVICE, null);
+if (!deviceId) {
+  deviceId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+    : "dev-" + Date.now() + "-" + Math.random().toString(16).slice(2);
+  lsSet(LS_DEVICE, deviceId);
+}
+
+function saveAll() { lsSet(LS_ENTRIES, entries); lsSet(LS_SEL, sel); }
+
+function counts() {
+  var c = { total: entries.length, day: 0, night: 0, male: 0, female: 0,
+            dorm: 0, noodle: 0, tire: 0, football: 0, fbDay: 0, fbNight: 0, cross: {} };
+  ["day", "night"].forEach(function (s) {
+    ["male", "female"].forEach(function (g) {
+      ["dorm", "noodle", "tire"].forEach(function (p) { c.cross[s + "|" + g + "|" + p] = 0; });
+    });
+  });
+  entries.forEach(function (e) {
+    if (c.hasOwnProperty(e.shift)) c[e.shift]++;
+    if (c.hasOwnProperty(e.gender)) c[e.gender]++;
+    if (c.hasOwnProperty(e.place)) c[e.place]++;
+    var k = e.shift + "|" + e.gender + "|" + e.place;
+    if (c.cross.hasOwnProperty(k)) c.cross[k]++;
+    if (e.football) {
+      c.football++;
+      if (e.shift === "day") c.fbDay++; else if (e.shift === "night") c.fbNight++;
+    }
+  });
+  return c;
+}
+
+function render(bump) {
+  var c = counts();
+  var gt = $("grandTotal");
+  gt.textContent = c.total;
+  if (bump) { gt.classList.remove("bump"); void gt.offsetWidth; gt.classList.add("bump"); }
+  $("miniDay").textContent = c.day;
+  $("miniNight").textContent = c.night;
+  $("miniMale").textContent = c.male;
+  $("miniFemale").textContent = c.female;
+  $("cntShiftDay").textContent = c.day + " ယောက်";
+  $("cntShiftNight").textContent = c.night + " ယောက်";
+  $("cntMale").textContent = c.male + " ယောက်";
+  $("cntFemale").textContent = c.female + " ယောက်";
+  $("cntDorm").textContent = c.dorm + " ယောက်";
+  $("cntNoodle").textContent = c.noodle + " ယောက်";
+  $("cntTire").textContent = c.tire + " ယောက်";
+  $("cntFootball").textContent = c.football + " ယောက် (နေ့ " + c.fbDay + " · ည " + c.fbNight + ")";
+
+  [["shiftOpts", sel.shift], ["genderOpts", sel.gender], ["placeOpts", sel.place]].forEach(function (pair) {
+    var btns = $(pair[0]).querySelectorAll(".opt");
+    btns.forEach(function (b) { b.classList.toggle("sel", b.getAttribute("data-val") === pair[1]); });
+  });
+  $("footballBtn").classList.toggle("sel", football);
+  $("plusLabel").textContent = SHIFT_MY[sel.shift] + " · " + GENDER_MY[sel.gender] + " · " +
+    PLACE_MY[sel.place] + (football ? " · ⚽" : "");
+  $("undoBtn").disabled = entries.length === 0;
+
+  var rows = [
+    ["🎉 စုစုပေါင်း", c.total + " ယောက်"],
+    ["☀️ နေ့ဆိုင်း", c.day + " ယောက်"],
+    ["🌙 ညဆိုင်း", c.night + " ယောက်"],
+    ["♂ ကျား", c.male + " ယောက်"],
+    ["♀ မ", c.female + " ယောက်"],
+    ["🏠 အဆောင်", c.dorm + " ယောက်"],
+    ["🍜 ကြာဇံရုံ", c.noodle + " ယောက်"],
+    ["🛞 တာယာရုံ", c.tire + " ယောက်"],
+    ["🚗 ကားကြိုရမည့်သူ (ကြာဇံ+တာယာ)", (c.noodle + c.tire) + " ယောက်"],
+    ["⚽ ဘောလုံးချိန်းထားသူ", c.football + " ယောက် (နေ့ဆိုင်း " + c.fbDay + " · ညဆိုင်း " + c.fbNight + ")"]
+  ];
+  $("summaryRows").innerHTML = rows.map(function (r) {
+    return '<div class="sumrow"><span>' + r[0] + '</span><span class="v">' + r[1] + "</span></div>";
+  }).join("");
+
+  var html = "";
+  [["day", "☀️ နေ့ဆိုင်း"], ["night", "🌙 ညဆိုင်း"]].forEach(function (s) {
+    ["male", "female"].forEach(function (g) {
+      var d = c.cross[s[0] + "|" + g + "|dorm"];
+      var n = c.cross[s[0] + "|" + g + "|noodle"];
+      var t = c.cross[s[0] + "|" + g + "|tire"];
+      html += "<tr><td>" + s[1] + " " + GENDER_MY[g] + "</td><td>" + d + "</td><td>" + n +
+              "</td><td>" + t + '</td><td class="tot">' + (d + n + t) + "</td></tr>";
+    });
+  });
+  html += '<tr><td>စုစုပေါင်း</td><td class="tot">' + c.dorm + '</td><td class="tot">' + c.noodle +
+          '</td><td class="tot">' + c.tire + '</td><td class="tot">' + c.total + "</td></tr>";
+  $("crossBody").innerHTML = html;
+}
+
+var toastTimer = null;
+function toast(msg) {
+  var t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2400);
+}
+
+/* ===== Cloud snapshot (best-effort; localStorage is source of truth) ===== */
+var syncTimer = null;
+function setSync(text, cls) {
+  var el = $("syncState");
+  el.textContent = text;
+  el.className = "sync" + (cls ? " " + cls : "");
+}
+function scheduleSnapshot() {
+  setSync("⏳ Cloud မှာ သိမ်းနေသည်…");
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(sendSnapshot, 2000);
+}
+function sendSnapshot() {
+  var body = {
+    id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+      : "snap-" + Date.now() + "-" + Math.random().toString(16).slice(2),
+    device_id: deviceId,
+    event: "party_tally_2026:" + JSON.stringify({ entries: entries, updated: new Date().toISOString() }),
+    app_version: "party-tally-v1"
+  };
+  fetch(SUPABASE_URL + "/rest/v1/app_events", {
+    method: "POST",
+    headers: {
+      "apikey": SUPABASE_KEY,
+      "Authorization": "Bearer " + SUPABASE_KEY,
+      "Content-Type": "application/json",
+      "Prefer": "return=minimal"
+    },
+    body: JSON.stringify(body)
+  }).then(function (res) {
+    if (!res.ok) throw new Error("http " + res.status);
+    setSync("☁️ Cloud မှာ သိမ်းပြီးပါပြီ · " + new Date().toLocaleTimeString(), "ok");
+  }).catch(function () {
+    setSync("⚠️ အင်တာနက်မရသေးပါ — ဒီဖုန်းထဲမှာ သိမ်းထားပါသည်", "warn");
+  });
+}
+
+/* ===== Actions ===== */
+function bindOpts(containerId, key) {
+  $(containerId).querySelectorAll(".opt").forEach(function (b) {
+    b.addEventListener("click", function () {
+      sel[key] = b.getAttribute("data-val");
+      saveAll();
+      render(false);
+      if (navigator.vibrate) navigator.vibrate(15);
+    });
+  });
+}
+bindOpts("shiftOpts", "shift");
+bindOpts("genderOpts", "gender");
+bindOpts("placeOpts", "place");
+
+$("footballBtn").addEventListener("click", function () {
+  football = !football;
+  render(false);
+  if (navigator.vibrate) navigator.vibrate(15);
+});
+
+$("plusBtn").addEventListener("click", function () {
+  entries.push({
+    shift: sel.shift, gender: sel.gender, place: sel.place,
+    football: football, ts: new Date().toISOString()
+  });
+  football = false;
+  saveAll();
+  render(true);
+  var btn = $("plusBtn");
+  btn.classList.remove("pop"); void btn.offsetWidth; btn.classList.add("pop");
+  var f = document.createElement("div");
+  f.className = "float1";
+  f.textContent = "+1 🎉";
+  f.style.marginLeft = (Math.random() * 90 - 45) + "px";
+  $("plusWrap").appendChild(f);
+  setTimeout(function () { f.remove(); }, 1050);
+  if (navigator.vibrate) navigator.vibrate(30);
+  scheduleSnapshot();
+});
+
+$("undoBtn").addEventListener("click", function () {
+  if (!entries.length) return;
+  var last = entries.pop();
+  saveAll();
+  render(false);
+  toast("↩️ ပြန်ဖြုတ်ပြီးပါပြီ — " + SHIFT_MY[last.shift] + " · " + GENDER_MY[last.gender] +
+        " · " + PLACE_MY[last.place] + (last.football ? " · ⚽" : ""));
+  if (navigator.vibrate) navigator.vibrate(20);
+  scheduleSnapshot();
+});
+
+$("resetBtn").addEventListener("click", function () {
+  if (!entries.length) { toast("စာရင်း မရှိသေးပါ"); return; }
+  if (!window.confirm("စာရင်းအားလုံး (" + entries.length + " ယောက်) ကို ရှင်းပစ်မှာ သေချာလား?")) return;
+  if (!window.confirm("တကယ် ရှင်းမှာနော်? ပြန်ယူလို့ မရတော့ပါ။")) return;
+  entries = [];
+  football = false;
+  saveAll();
+  render(false);
+  toast("🗑️ အကုန်ရှင်းပြီးပါပြီ");
+  scheduleSnapshot();
+});
+
+function summaryText() {
+  var c = counts();
+  return [
+    "🎉 ၂၄ ရက်နေ့ပွဲ — လက်ဖြင့်ကောက်ထားသော လူဦးရေစာရင်း",
+    "စုစုပေါင်း: " + c.total + " ယောက်",
+    "☀️ နေ့ဆိုင်း: " + c.day + " ယောက် · 🌙 ညဆိုင်း: " + c.night + " ယောက်",
+    "♂ ကျား: " + c.male + " ယောက် · ♀ မ: " + c.female + " ယောက်",
+    "🏠 အဆောင်: " + c.dorm + " ယောက်",
+    "🍜 ကြာဇံရုံ: " + c.noodle + " ယောက်",
+    "🛞 တာယာရုံ: " + c.tire + " ယောက်",
+    "🚗 ကားကြိုရမည့်သူ: " + (c.noodle + c.tire) + " ယောက်",
+    "⚽ ဘောလုံးချိန်းထားသူ: " + c.football + " ယောက် (နေ့ဆိုင်း " + c.fbDay + " · ညဆိုင်း " + c.fbNight + ")"
+  ].join("\n");
+}
+$("copyBtn").addEventListener("click", function () {
+  var text = summaryText();
+  function done() { toast("📋 Copy ကူးပြီးပါပြီ — ပို့လို့ရပါပြီ"); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(function () { window.prompt("Copy:", text); });
+  } else window.prompt("Copy:", text);
+});
+
+$("csvBtn").addEventListener("click", function () {
+  var c = counts();
+  var lines = ["Shift,Gender,Dorm,Noodle Factory,Tire Factory,Total"];
+  [["day", "နေ့ဆိုင်း"], ["night", "ညဆိုင်း"]].forEach(function (s) {
+    ["male", "female"].forEach(function (g) {
+      var d = c.cross[s[0] + "|" + g + "|dorm"];
+      var n = c.cross[s[0] + "|" + g + "|noodle"];
+      var t = c.cross[s[0] + "|" + g + "|tire"];
+      lines.push([s[1], GENDER_MY[g], d, n, t, d + n + t].join(","));
+    });
+  });
+  lines.push(["စုစုပေါင်း", "", c.dorm, c.noodle, c.tire, c.total].join(","));
+  lines.push(["⚽ ဘောလုံးချိန်းထားသူ", "", "နေ့ဆိုင်း " + c.fbDay, "ညဆိုင်း " + c.fbNight, "", c.football].join(","));
+  var blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "party-tally-2026-12-24.csv";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+});
+
+render(false);
+if (entries.length) setSync("💾 ဒီဖုန်းထဲမှာ သိမ်းထားပါသည် · " + entries.length + " ယောက် ပြန်ဖွင့်ထားပါသည်", "ok");
+</script>
+</body>
+</html>
