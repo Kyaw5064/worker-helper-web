@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy New Year 2027 Picnic</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;700&family=Noto+Sans+Thai:wght@400;700&family=Noto+Sans+Khmer:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0722;--card:rgba(255,255,255,.08);--line:rgba(255,255,255,.16);--a:#ff4ecd;--b:#ffd24c;--c:#35e0ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans Myanmar','Noto Sans Thai','Noto Sans Khmer',system-ui,sans-serif;background:var(--bg);color:#fff;line-height:1.8;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-30%;background:radial-gradient(circle at 20% 30%,#6a1b9a88,transparent 40%),radial-gradient(circle at 80% 20%,#ff4ecd55,transparent 35%),radial-gradient(circle at 50% 85%,#0077ff66,transparent 40%);animation:drift 14s ease-in-out infinite alternate;z-index:-1}
+@keyframes drift{to{transform:translate(6%,-5%) rotate(8deg)}}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:9}
+main{max-width:520px;margin:auto;padding:16px 16px 60px}
+.langs{display:flex;gap:6px;justify-content:center}
+button,input,select,textarea{font:inherit;color:#fff}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:8px 14px}
+button:active{transform:scale(.96)}
+.on{background:linear-gradient(120deg,var(--a),#8a4bff);border-color:transparent;box-shadow:0 0 18px #ff4ecd88}
+h1{text-align:center;font-size:1.7rem;margin:14px 0 4px;background:linear-gradient(90deg,var(--b),var(--a),var(--c),var(--b));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:300%}}
+h2{font-size:1.1rem;margin:22px 0 10px;color:var(--b)}
+.center{text-align:center}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin:10px 0;backdrop-filter:blur(10px)}
+.anim .box{animation:up .6s both}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.place{position:relative;cursor:pointer;overflow:hidden;transition:.3s}
+.place.sel{border-color:var(--b);box-shadow:0 0 24px #ffd24c77;transform:scale(1.02)}
+.art{height:110px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:3.6rem;background-size:cover;background-position:center}
+.art span{animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px) rotate(6deg)}}
+.beach{background-image:linear-gradient(160deg,#35e0ff,#1565c0 55%,#ffd27f)}
+.waterfall{background-image:linear-gradient(160deg,#00c9a7,#005f73)}
+.mountain{background-image:linear-gradient(160deg,#9be15d,#146b3a)}
+.other{background-image:linear-gradient(160deg,#ff9a8b,#8a4bff)}
+.tag{display:inline-block;background:#ffffff1c;border-radius:99px;padding:0 10px;font-size:.8rem;margin:4px 4px 0 0}
+.hot{background:linear-gradient(90deg,#ff5e3a,#ff2a85)}
+.bar{height:6px;background:#ffffff1a;border-radius:9px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c),var(--a));transition:width 1s}
+.price{font-size:1.5rem;font-weight:700;color:var(--b)}
+label{display:block;margin:12px 0 4px;font-size:.92rem}
+input,select,textarea{width:100%;background:#ffffff12;border:1px solid var(--line);border-radius:12px;padding:10px}
+select option{color:#000}
+input[type=checkbox]{width:auto}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+.go{width:100%;margin-top:16px;font-weight:700;font-size:1.05rem;padding:13px;background:linear-gradient(90deg,var(--a),#8a4bff,var(--c),var(--a));background-size:300%;animation:shine 4s linear infinite;border:0}
+.go:disabled{opacity:.6}
+.car{border-color:var(--c);color:#dffaff}
+.truck{display:inline-block;animation:drive 2.5s ease-in-out infinite}
+@keyframes drive{50%{transform:translateX(18px)}}
+#toast{position:fixed;left:16px;right:16px;bottom:16px;max-width:480px;margin:auto;background:#fff;color:#111;border-radius:14px;padding:12px;text-align:center;transform:translateY(200%);transition:.35s;z-index:10}
+#toast.show{transform:none}
+table{width:100%;border-collapse:collapse;font-size:.82rem}td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+.stat{text-align:center}.stat b{display:block;font-size:1.6rem;color:var(--c)}
+a{color:var(--c)}
+footer{text-align:center;margin-top:30px}footer button{font-size:.75rem;opacity:.6}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<main id="app"><p class="center" style="margin-top:40vh">⏳ Loading…</p></main>
+<div id="toast"></div>
+<script>
+const URL_='https://mrsawemgwhxituvomapj.supabase.co', KEY='sb_publishable_xg9RuyiXv8QjPRwh9EHMhQ_Xr0PN8Te';
+
+const T={
+my:{title:'🎉 နှစ်သစ် ပျော်ပွဲစား 2027',sub:'သွားချင်တဲ့နေရာ ရွေးပြီး စာရင်းပေးပါ',pick:'① နေရာရွေးပါ',form:'② စာရင်းပေးပါ',name:'နာမည်',gender:'ကျား / မ',m:'ကျား',f:'မ',party:'ဘယ်နှစ်ယောက် လာမလဲ',p1:'၁ ယောက်',p2:'၂ ယောက်',g2:'ဒုတိယလူ ကျား / မ',n2:'ဒုတိယလူ နာမည် (မထည့်လည်းရ)',origin:'ဘယ်ကလဲ',dorm:'အဆောင်',noodle:'ကြာဇံရုံ',tire:'တာယာရုံ',car:'အဆောင်ကသူ မဟုတ်ရင် ကားနဲ့ လာကြိုပေးပါမယ်။ စိတ်မပူပါနဲ့။',send:'✅ စာရင်းပေးမယ်',done:'စာရင်းပေးပြီးပါပြီ 🎊',once:'တစ်ယောက် တစ်ခါပဲ ပေးလို့ရပါတယ်။ ပြင်ချင်ရင် စီစဉ်သူကို ပြောပါ။',need:'နေရာ၊ နာမည်၊ အချက်အလက် အကုန်ဖြည့်ပါ',dup:'ဒီဖုန်း (သို့) ဒီနာမည်နဲ့ စာရင်းပေးပြီးသားပါ။ နာမည်တူသူဆိုရင် နာမည်ပြောင် ထည့်ရေးပါ။',closed:'စာရင်းပိတ်သွားပါပြီ',err:'ချိတ်ဆက်မရပါ။ အင်တာနက် စစ်ပြီး ပြန်ကြိုးစားပါ။',trip:'ကားခ/စားစရိတ်',entry:'ဝင်ကြေး',per:'တစ်ယောက်',total:'စုစုပေါင်း',tba:'မကြာမီ ကြေညာမယ်',map:'📍 မြေပုံကြည့်မယ်',chosen:'ယောက် ရွေးထား',hot:'🔥 အများဆုံးရွေး',final:'🏆 အတည်ပြုပြီးတဲ့နေရာ',date:'ရက်',time:'အချိန်',meet:'စုရပ်',retry:'ပြန်ကြိုးစားမယ်'},
+th:{title:'🎉 ปิกนิกปีใหม่ 2027',sub:'เลือกสถานที่ที่อยากไป แล้วลงชื่อ',pick:'① เลือกสถานที่',form:'② ลงชื่อ',name:'ชื่อ',gender:'เพศ',m:'ชาย',f:'หญิง',party:'มากี่คน',p1:'1 คน',p2:'2 คน',g2:'เพศของคนที่สอง',n2:'ชื่อคนที่สอง (ไม่ใส่ก็ได้)',origin:'มาจากที่ไหน',dorm:'หอพัก',noodle:'โรงงานวุ้นเส้น',tire:'โรงงานยาง',car:'ถ้าไม่ได้อยู่หอพัก จะมีรถไปรับ ไม่ต้องกังวล',send:'✅ ลงชื่อ',done:'ลงชื่อเรียบร้อยแล้ว 🎊',once:'ลงชื่อได้คนละครั้งเดียว ถ้าต้องการแก้ไขให้แจ้งผู้จัด',need:'กรุณาเลือกสถานที่และกรอกข้อมูลให้ครบ',dup:'โทรศัพท์หรือชื่อนี้ลงชื่อแล้ว ถ้าชื่อซ้ำกับคนอื่น ให้ใส่ชื่อเล่นเพิ่ม',closed:'ปิดรับลงชื่อแล้ว',err:'เชื่อมต่อไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่',trip:'ค่ารถ/อาหาร',entry:'ค่าเข้า',per:'ต่อคน',total:'รวม',tba:'จะประกาศเร็ว ๆ นี้',map:'📍 ดูแผนที่',chosen:'คนเลือก',hot:'🔥 คนเลือกมากสุด',final:'🏆 สถานที่ที่ยืนยันแล้ว',date:'วันที่',time:'เวลา',meet:'จุดนัดพบ',retry:'ลองใหม่'},
+km:{title:'🎉 ដើរលេងឆ្លងឆ្នាំថ្មី 2027',sub:'ជ្រើសរើសកន្លែងដែលចង់ទៅ ហើយចុះឈ្មោះ',pick:'① ជ្រើសរើសកន្លែង',form:'② ចុះឈ្មោះ',name:'ឈ្មោះ',gender:'ភេទ',m:'ប្រុស',f:'ស្រី',party:'មកប៉ុន្មាននាក់',p1:'១ នាក់',p2:'២ នាក់',g2:'ភេទអ្នកទីពីរ',n2:'ឈ្មោះអ្នកទីពីរ (មិនដាក់ក៏បាន)',origin:'មកពីណា',dorm:'អន្តេវាសិកដ្ឋាន',noodle:'រោងចក្រមីសួ',tire:'រោងចក្រកង់ឡាន',car:'បើមិននៅអន្តេវាសិកដ្ឋានទេ នឹងមានឡានមកទទួល កុំបារម្ភ។',send:'✅ ចុះឈ្មោះ',done:'ចុះឈ្មោះរួចរាល់ 🎊',once:'ម្នាក់ចុះឈ្មោះបានតែម្តងគត់ បើចង់កែ សូមប្រាប់អ្នករៀបចំ',need:'សូមជ្រើសរើសកន្លែង ហើយបំពេញព័ត៌មានឱ្យគ្រប់',dup:'ទូរស័ព្ទ ឬឈ្មោះនេះបានចុះឈ្មោះរួចហើយ។ បើឈ្មោះដូចគេ សូមបន្ថែមឈ្មោះហៅក្រៅ',closed:'បិទការចុះឈ្មោះហើយ',err:'ភ្ជាប់មិនបាន សូមពិនិត្យអ៊ីនធឺណិត ហើយសាកម្តងទៀត',trip:'ថ្លៃឡាន/អាហារ',entry:'ថ្លៃចូល',per:'ម្នាក់',total:'សរុប',tba:'នឹងប្រកាសឆាប់ៗ',map:'📍 មើលផែនទី',chosen:'នាក់បានជ្រើស',hot:'🔥 ជ្រើសច្រើនជាងគេ',final:'🏆 កន្លែងដែលបានសម្រេច',date:'ថ្ងៃ',time:'ម៉ោង',meet:'កន្លែងជួបគ្នា',retry:'សាកម្តងទៀត'}};
+
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let lang=store.get('ny_lang')||'my', device=store.get('ny_device');
+if(!device){device=(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2));store.set('ny_device',device)}
+let places=[],settings={},counts={},mine=null,pick=null,fd={name:'',gender:'',party:1,gender2:'',name2:'',origin:''},pass='',admin=null,editing=null;
+const $=s=>document.querySelector(s), app=$('#app'), t=k=>T[lang][k];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tr=o=>(o&&(o[lang]||o.my||o.th||o.km))||'';
+const baht=n=>Number(n).toLocaleString()+' ฿';
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),3500)}
+
+async function api(path,body){
+  const r=await fetch(URL_+'/rest/v1/'+path,{method:body?'POST':'GET',headers:{apikey:KEY,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+  const d=await r.json().catch(()=>null);
+  if(!r.ok) throw new Error(d&&d.message||r.status);
+  return d;
+}
+const rpc=(f,a)=>api('rpc/'+f,a||{});
+
+async function load(){
+  const [p,s,c,m]=await Promise.all([api('ny_places?select=*&order=sort,id'),api('ny_settings?select=*'),rpc('ny_counts'),rpc('ny_mine',{p_device:device})]);
+  places=p;settings=s[0]||{};counts=c||{};mine=m;
+  if(mine){pick=mine.place_id}
+  if(settings.final_place&&!mine&&!pick)pick=settings.final_place;
+}
+async function start(){
+  try{await load();render()}catch(e){app.innerHTML=`<div class="box center" style="margin-top:30vh"><p>${t('err')}</p><button onclick="start()">${t('retry')}</button></div>`}
+}
+function setLang(l){lang=l;store.set('ny_lang',l);document.documentElement.lang=l;render()}
+
+function priceBox(p,party){
+  if(!p)return'';
+  const per=p.trip_fee+p.entry_fee, fee=v=>v?baht(v):t('tba');
+  return `<div class="box center"><b>${esc(tr(p.name))}</b>
+  <div>${t('trip')} (${t('per')}): ${fee(p.trip_fee)}</div>
+  ${p.entry_fee?`<div>${t('entry')} (${t('per')}): ${baht(p.entry_fee)}</div>`:''}
+  <div class="price">${t('total')} × ${party}: ${p.trip_fee?baht(per*party):(p.entry_fee?baht(p.entry_fee*party)+' + '+t('trip')+' ('+t('tba')+')':t('tba'))}</div></div>`;
+}
+function seg(key,opts){return `<div class="row">${opts.map(([v,l])=>`<button type="button" class="${fd[key]===v?'on':''}" onclick="setF('${key}',${typeof v==='number'?v:`'${v}'`})">${l}</button>`).join('')}</div>`}
+function setF(k,v){fd[k]=v;render()}
+function choose(id){if(mine)return;pick=id;render();boom(30)}
+
+function render(){
+  app.classList.toggle('anim',!render.done);render.done=true;
+  if(admin)return renderAdmin();
+  const max=Math.max(1,...places.map(p=>counts[p.id]||0));
+  const fin=places.find(p=>p.id===settings.final_place);
+  const info=[['📅',t('date'),settings.trip_date],['⏰',t('time'),settings.meet_time],['🚩',t('meet'),settings.meet_point]].filter(x=>x[2]);
+  app.innerHTML=`
+  <div class="langs">${[['my','မြန်မာ'],['th','ไทย'],['km','ខ្មែរ']].map(([l,n])=>`<button class="${l===lang?'on':''}" onclick="setLang('${l}')">${n}</button>`).join('')}</div>
+  <h1>${t('title')}</h1><p class="center">${t('sub')}</p>
+  ${settings.announce?`<div class="box center">📣 ${esc(settings.announce)}</div>`:''}
+  ${info.length?`<div class="box">${info.map(x=>`<div>${x[0]} ${x[1]}: <b>${esc(x[2])}</b></div>`).join('')}</div>`:''}
+  ${fin?`<div class="box center" style="border-color:var(--b)">${t('final')}<div class="price">${fin.emoji} ${esc(tr(fin.name))}</div></div>`:''}
+  <h2>${t('pick')}</h2>
+  ${places.map(p=>{const n=counts[p.id]||0;return `<div class="box place ${pick===p.id?'sel':''}" onclick="choose(${p.id})">
+    <div class="art ${['beach','waterfall','mountain'].includes(p.kind)?p.kind:'other'}" ${/^https:\/\/[^"'()\s]+$/.test(p.image_url)?`style="background-image:url('${esc(p.image_url)}')"`:''}><span>${esc(p.emoji)}</span></div>
+    <b>${pick===p.id?'✔️ ':''}${esc(tr(p.name))}</b><div>${esc(tr(p.info))}</div>
+    <span class="tag">👥 ${n} ${t('chosen')}</span>${n===max&&n>0?`<span class="tag hot">${t('hot')}</span>`:''}
+    <span class="tag">💰 ${p.trip_fee?baht(p.trip_fee+p.entry_fee):(p.entry_fee?t('entry')+' '+baht(p.entry_fee):t('tba'))}</span>
+    ${p.lat&&p.lng?`<div><a target="_blank" rel="noopener" onclick="event.stopPropagation()" href="https://www.google.com/maps/search/?api=1&query=${+p.lat},${+p.lng}">${t('map')}</a></div>`:''}
+    <div class="bar"><i style="width:${n/max*100}%"></i></div></div>`}).join('')}
+  ${priceBox(places.find(p=>p.id===pick),mine?mine.party:fd.party)}
+  ${mine?`<div class="box center"><h2>${t('done')}</h2><div><b>${esc(mine.name)}</b> (${t(mine.gender)}) · ${mine.party===2?t('p2'):t('p1')} · ${t(mine.origin)}</div><p>${t('once')}</p></div>
+     ${mine.origin!=='dorm'?carBox():''}`
+  :!settings.is_open?`<div class="box center">🔒 ${t('closed')}</div>`
+  :`<h2>${t('form')}</h2><div class="box">
+    <label>${t('name')}</label><input maxlength="60" value="${esc(fd.name)}" oninput="fd.name=this.value">
+    <label>${t('gender')}</label>${seg('gender',[['m','👨 '+t('m')],['f','👩 '+t('f')]])}
+    <label>${t('party')}</label>${seg('party',[[1,t('p1')],[2,t('p2')]])}
+    ${fd.party===2?`<label>${t('g2')}</label>${seg('gender2',[['m','👨 '+t('m')],['f','👩 '+t('f')]])}<label>${t('n2')}</label><input maxlength="60" value="${esc(fd.name2)}" oninput="fd.name2=this.value">`:''}
+    <label>${t('origin')}</label>${seg('origin',[['dorm','🏠 '+t('dorm')],['noodle','🍜 '+t('noodle')],['tire','🛞 '+t('tire')]])}
+    ${carBox()}
+    <button class="go" id="go" onclick="send()">${t('send')}</button></div>`}
+  <footer><button onclick="adminLogin()">⚙️ Admin</button></footer>`;
+}
+const carBox=()=>`<div class="box car center"><span class="truck">🚐💨</span><div>${t('car')}</div></div>`;
+
+async function send(){
+  const f=fd;
+  if(!pick||!f.name.trim()||!f.gender||!f.origin||(f.party===2&&!f.gender2))return toast(t('need'));
+  $('#go').disabled=true;
+  try{
+    const r=await rpc('ny_signup',{p_device:device,p_name:f.name,p_gender:f.gender,p_party:f.party,p_gender2:f.gender2||null,p_name2:f.name2,p_origin:f.origin,p_place:pick,p_lang:lang});
+    if(r.error){toast(t({duplicate:'dup',closed:'closed'}[r.error]||'need'));$('#go').disabled=false;return}
+    await load();render();boom(220);toast(t('done'));
+  }catch(e){toast(t('err'));$('#go').disabled=false}
+}
+
+/* ---------- Admin ---------- */
+async function adminLogin(){
+  const p=prompt('Admin password');if(!p)return;
+  pass=p;
+  try{await refresh();scrollTo(0,0)}catch(e){pass='';toast(e.message==='bad_password'?'Password မှားနေတယ်':t('err'))}
+}
+async function refresh(){admin=await rpc('ny_admin_data',{p_pass:pass});renderAdmin()}
+async function act(a,d,msg){
+  try{await rpc('ny_admin_action',{p_pass:pass,p_action:a,p_data:d});editing=null;await refresh();toast(msg||'သိမ်းပြီးပြီ ✅');return true}
+  catch(e){toast('မအောင်မြင်ပါ: '+e.message);return false}
+}
+async function leave(){admin=null;pass='';editing=null;await start()}
+const MY={m:'ကျား',f:'မ',dorm:'အဆောင်',noodle:'ကြာဇံရုံ',tire:'တာယာရုံ'};
+const pname=id=>{const p=admin.places.find(x=>x.id===id);return p?(p.name.my||p.name.th||''):'-'};
+function renderAdmin(){
+  const s=admin.signups,set=admin.settings;
+  const sum=f=>s.filter(f).reduce((a,x)=>a+x.party,0);
+  const people=sum(()=>1), male=s.reduce((a,x)=>a+(x.gender==='m')+(x.gender2==='m'),0);
+  const money=s.reduce((a,x)=>{const p=admin.places.find(q=>q.id===(set.final_place||x.place_id));return a+(p?(p.trip_fee+p.entry_fee)*x.party:0)},0);
+  const stat=(n,l)=>`<div class="box stat"><b>${n}</b>${l}</div>`;
+  app.innerHTML=`<h1>⚙️ Admin</h1>
+  <div class="row"><button onclick="refresh().catch(()=>toast(t('err')))">🔄 Refresh</button><button onclick="leave()">⬅️ ထွက်မယ်</button></div>
+  <div class="row">${stat(people,'လူစုစုပေါင်း')}${stat(male,'ကျား')}${stat(people-male,'မ')}</div>
+  <div class="row">${stat(sum(x=>x.origin==='dorm'),'အဆောင်')}${stat(sum(x=>x.origin==='noodle'),'ကြာဇံရုံ')}${stat(sum(x=>x.origin==='tire'),'တာယာရုံ')}</div>
+  <div class="box">🚐 ကားကြိုရမယ့်သူ: <b>${sum(x=>x.origin!=='dorm')}</b> ယောက်<br>💰 ခန့်မှန်း ကောက်ရမယ့်ငွေ: <b>${baht(money)}</b></div>
+  <h2>🗳️ နေရာရွေးချယ်မှု</h2><div class="box">${[...admin.places].sort((a,b)=>sum(x=>x.place_id===b.id)-sum(x=>x.place_id===a.id)).map(p=>`<div>${esc(p.emoji)} ${esc(p.name.my)} — <b>${sum(x=>x.place_id===p.id)}</b></div>`).join('')}</div>
+  <h2>📋 စာရင်း (${s.length})</h2><div class="box scroll"><table><tr><th>နာမည်</th><th>ဦးရေ</th><th>ကဘယ်က</th><th>နေရာ</th><th></th></tr>
+   ${s.map(x=>`<tr><td><b>${esc(x.name)}</b> (${MY[x.gender]})${x.party===2?`<br>+ ${esc(x.name2||'အဖော်')} (${MY[x.gender2]})`:''}</td><td>${x.party}</td><td>${MY[x.origin]}</td><td>${esc(pname(x.place_id))}</td><td><button onclick="delS(${x.id})">🗑️</button></td></tr>`).join('')}</table></div>
+  <button style="width:100%" onclick="csv()">⬇️ Excel (CSV) ထုတ်မယ်</button>
+  <h2>📅 ခရီးစဉ် ပြင်ဆင်ရန်</h2><div class="box">
+   <label>ရက်</label><input id="s_date" value="${esc(set.trip_date)}" placeholder="ဥပမာ 1/1/2027">
+   <label>အချိန်</label><input id="s_time" value="${esc(set.meet_time)}">
+   <label>စုရပ်</label><input id="s_meet" value="${esc(set.meet_point)}">
+   <label>ကြေညာချက်</label><textarea id="s_ann">${esc(set.announce)}</textarea>
+   <label>အတည်ပြုမယ့် နေရာ</label><select id="s_final"><option value="">— မရွေးသေး —</option>${admin.places.filter(p=>p.active).map(p=>`<option value="${p.id}" ${set.final_place===p.id?'selected':''}>${esc(p.name.my)}</option>`).join('')}</select>
+   <label><input type="checkbox" id="s_open" ${set.is_open?'checked':''}> စာရင်းဖွင့်ထားမယ်</label>
+   <button class="go" onclick="saveSettings()">သိမ်းမယ်</button></div>
+  <h2>📍 နေရာနဲ့ ဈေး</h2>
+  ${admin.places.map(p=>editing===p.id?placeForm(p):`<div class="box">${esc(p.emoji)} <b>${esc(p.name.my)}</b> ${p.active?'':'(ဖျောက်ထား)'}<br>ကားခ/စားစရိတ် ${baht(p.trip_fee)} · ဝင်ကြေး ${baht(p.entry_fee)}<div class="row"><button onclick="editing=${p.id};renderAdmin()">✏️ ပြင်</button><button onclick="delP(${p.id})">🗑️ ဖျက်</button></div></div>`).join('')}
+  ${editing===0?placeForm({emoji:'📍',kind:'beach',name:{},info:{},entry_fee:0,trip_fee:0,image_url:'',active:true}):`<button style="width:100%" onclick="editing=0;renderAdmin()">➕ နေရာအသစ်</button>`}
+  <h2>🔑 Password ပြောင်းရန်</h2><div class="box"><input id="np" type="password" placeholder="အနည်းဆုံး ၈ လုံး"><button class="go" onclick="chPass()">ပြောင်းမယ်</button></div>`;
+}
+function placeForm(p){
+  const inp=(id,l,v,type='text')=>`<label>${l}</label><input id="${id}" type="${type}" value="${esc(v)}">`;
+  return `<div class="box">
+  ${inp('e_emoji','Emoji',p.emoji)}
+  <label>အမျိုးအစား</label><select id="e_kind">${[['beach','ကမ်းခြေ'],['waterfall','ရေတံခွန်'],['mountain','တောတောင်'],['other','အခြား']].map(([v,l])=>`<option value="${v}" ${p.kind===v?'selected':''}>${l}</option>`).join('')}</select>
+  ${inp('e_nmy','နာမည် (မြန်မာ)',p.name.my||'')}${inp('e_nth','နာမည် (ထိုင်း)',p.name.th||'')}${inp('e_nkm','နာမည် (ခမာ)',p.name.km||'')}
+  ${inp('e_imy','အကြောင်း (မြန်မာ)',p.info.my||'')}${inp('e_ith','အကြောင်း (ထိုင်း)',p.info.th||'')}${inp('e_ikm','အကြောင်း (ခမာ)',p.info.km||'')}
+  ${inp('e_trip','ကားခ/စားစရိတ် တစ်ယောက် (฿)',p.trip_fee,'number')}${inp('e_entry','ဝင်ကြေး တစ်ယောက် (฿)',p.entry_fee,'number')}
+  ${inp('e_img','ဓာတ်ပုံ link (https://)',p.image_url)}${inp('e_lat','Latitude',p.lat??'')}${inp('e_lng','Longitude',p.lng??'')}
+  <label><input type="checkbox" id="e_on" ${p.active?'checked':''}> User ဘက်မှာ ပြမယ်</label>
+  <button class="go" onclick="savePlace(${p.id||"''"})">သိမ်းမယ်</button><button style="width:100%;margin-top:8px" onclick="editing=null;renderAdmin()">မလုပ်တော့</button></div>`;
+}
+const v=id=>$('#'+id).value.trim();
+function saveSettings(){act('settings',{trip_date:v('s_date'),meet_time:v('s_time'),meet_point:v('s_meet'),announce:v('s_ann'),final_place:v('s_final'),is_open:$('#s_open').checked})}
+function savePlace(id){
+  if(!v('e_nmy'))return toast('မြန်မာနာမည် ထည့်ပါ');
+  const lat=v('e_lat'),lng=v('e_lng');
+  if([lat,lng].some(x=>x&&isNaN(+x)))return toast('Latitude/Longitude က ဂဏန်းဖြစ်ရမယ်');
+  act('save_place',{id,emoji:v('e_emoji'),kind:v('e_kind'),name:{my:v('e_nmy'),th:v('e_nth'),km:v('e_nkm')},info:{my:v('e_imy'),th:v('e_ith'),km:v('e_ikm')},
+    trip_fee:Math.max(0,parseInt(v('e_trip'))||0),entry_fee:Math.max(0,parseInt(v('e_entry'))||0),image_url:v('e_img'),lat,lng,active:$('#e_on').checked});
+}
+function delS(id){if(confirm('ဒီလူကို စာရင်းကဖျက်မလား? (ပြန်စာရင်းပေးလို့ရသွားမယ်)'))act('delete_signup',{id},'ဖျက်ပြီးပြီ')}
+function delP(id){if(confirm('ဒီနေရာကို ဖျက်မလား?'))act('delete_place',{id},'ဖျက်ပြီးပြီ')}
+async function chPass(){const n=$('#np').value;if(n.length<8)return toast('အနည်းဆုံး ၈ လုံး');const old=pass;pass=old;
+  try{await rpc('ny_admin_action',{p_pass:old,p_action:'password',p_data:{new:n}});pass=n;$('#np').value='';toast('Password ပြောင်းပြီးပြီ ✅')}catch(e){toast('မအောင်မြင်ပါ')}}
+function csv(){
+  const q=x=>{let s=String(x??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+  const rows=[['နာမည်','ကျား/မ','ဦးရေ','အဖော်','အဖော် ကျား/မ','ကဘယ်က','နေရာ','အချိန်'],...admin.signups.map(x=>[x.name,MY[x.gender],x.party,x.name2,MY[x.gender2]||'',MY[x.origin],pname(x.place_id),new Date(x.created_at).toLocaleString()])];
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));a.download='new-year-list.csv';a.click();
+}
+
+/* ---------- Fireworks ---------- */
+const cv=$('#fx'),cx=cv.getContext('2d');let ps=[],run=false;
+const size=()=>{cv.width=innerWidth;cv.height=innerHeight};addEventListener('resize',size);size();
+function boom(n){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const x=cv.width*(.2+Math.random()*.6),y=cv.height*(.2+Math.random()*.3);
+  for(let i=0;i<n;i++){const a=Math.random()*7,s=Math.random()*7+1;ps.push({x,y,dx:Math.cos(a)*s,dy:Math.sin(a)*s,l:50+Math.random()*40,c:`hsl(${Math.random()*360},100%,65%)`})}
+  if(!run){run=true;tick()}
+}
+function tick(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  ps=ps.filter(p=>p.l-->0);
+  for(const p of ps){p.x+=p.dx;p.y+=p.dy;p.dy+=.08;p.dx*=.98;cx.fillStyle=p.c;cx.globalAlpha=Math.min(1,p.l/30);cx.fillRect(p.x,p.y,4,4)}
+  if(ps.length)requestAnimationFrame(tick);else run=false;
+}
+start().then(()=>{boom(120);setTimeout(()=>boom(120),500)});
+</script>
+</body>
+</html>
