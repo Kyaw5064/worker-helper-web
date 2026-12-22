@@ -218,7 +218,7 @@ function saveAll() { lsSet(LS_ENTRIES, entries); lsSet(LS_SEL, sel); }
 
 function counts() {
   var c = { total: entries.length, day: 0, night: 0, male: 0, female: 0,
-            dorm: 0, noodle: 0, tire: 0, phaepa: 0, football: 0, fbDay: 0, fbNight: 0, moto: 0, motoDay: 0, motoNight: 0, cross: {} };
+            dorm: 0, noodle: 0, tire: 0, phaepa: 0, football: 0, fbDay: 0, fbNight: 0, moto: 0, motoDay: 0, motoNight: 0, motoPickup: 0, pickup: 0, cross: {} };
   ["day", "night"].forEach(function (s) {
     ["male", "female"].forEach(function (g) {
       ["dorm", "noodle", "tire", "phaepa"].forEach(function (p) { c.cross[s + "|" + g + "|" + p] = 0; });
@@ -237,8 +237,11 @@ function counts() {
     if (e.moto) {
       c.moto++;
       if (e.shift === "day") c.motoDay++; else if (e.shift === "night") c.motoNight++;
+      /* ဆိုင်ကယ်သမားက ကိုယ်တိုင်လာနိုင်လို့ ကားကြိုစာရင်းက နှုတ်တယ် (အဆောင်ကသူဆို မဆိုင်ပါ) */
+      if (e.place === "noodle" || e.place === "tire" || e.place === "phaepa") c.motoPickup++;
     }
   });
+  c.pickup = Math.max(0, c.noodle + c.tire + c.phaepa - c.motoPickup);
   return c;
 }
 
@@ -282,7 +285,7 @@ function render(bump) {
     ["🍜 ကြာဇံရုံ", c.noodle + " ယောက်"],
     ["🛞 တာယာရုံ", c.tire + " ယောက်"],
     ["📍 ဖယ်ပါး", c.phaepa + " ယောက်"],
-    ["🚗 ကားကြိုရမည့်သူ (ကြာဇံ+တာယာ+ဖယ်ပါး)", (c.noodle + c.tire + c.phaepa) + " ယောက်"],
+    ["🚗 ကားကြိုရမည့်သူ (ကြာဇံ+တာယာ+ဖယ်ပါး − ဆိုင်ကယ်သမား " + c.motoPickup + ")", c.pickup + " ယောက်"],
     ["⚽ ဘောလုံးချိန်းထားသူ", c.football + " ယောက် (နေ့ဆိုင်း " + c.fbDay + " · ညဆိုင်း " + c.fbNight + ")"],
     ["🏍️ ဆိုင်ကယ်သမား", c.moto + " ယောက် (နေ့ဆိုင်း " + c.motoDay + " · ညဆိုင်း " + c.motoNight + ")"]
   ];
@@ -434,7 +437,7 @@ function summaryText() {
     "🍜 ကြာဇံရုံ: " + c.noodle + " ယောက်",
     "🛞 တာယာရုံ: " + c.tire + " ယောက်",
     "📍 ဖယ်ပါး: " + c.phaepa + " ယောက်",
-    "🚗 ကားကြိုရမည့်သူ: " + (c.noodle + c.tire + c.phaepa) + " ယောက်",
+    "🚗 ကားကြိုရမည့်သူ: " + c.pickup + " ယောက် (ဆိုင်ကယ်သမား " + c.motoPickup + " ယောက် နှုတ်ပြီး)",
     "⚽ ဘောလုံးချိန်းထားသူ: " + c.football + " ယောက် (နေ့ဆိုင်း " + c.fbDay + " · ညဆိုင်း " + c.fbNight + ")",
     "🏍️ ဆိုင်ကယ်သမား: " + c.moto + " ယောက် (နေ့ဆိုင်း " + c.motoDay + " · ညဆိုင်း " + c.motoNight + ")"
   ].join("\n");
@@ -462,6 +465,7 @@ $("csvBtn").addEventListener("click", function () {
   lines.push(["စုစုပေါင်း", "", c.dorm, c.noodle, c.tire, c.phaepa, c.total].join(","));
   lines.push(["⚽ ဘောလုံးချိန်းထားသူ", "", "နေ့ဆိုင်း " + c.fbDay, "ညဆိုင်း " + c.fbNight, "", "", c.football].join(","));
   lines.push(["🏍️ ဆိုင်ကယ်သမား", "", "နေ့ဆိုင်း " + c.motoDay, "ညဆိုင်း " + c.motoNight, "", "", c.moto].join(","));
+  lines.push(["🚗 ကားကြိုရမည့်သူ (ဆိုင်ကယ်သမား နှုတ်ပြီး)", "", "", "", "", "", c.pickup].join(","));
   var blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
