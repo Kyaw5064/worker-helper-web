@@ -123,6 +123,32 @@ th{color:var(--mut);font-size:12.5px}
 .destedit h4{margin-bottom:12px;color:var(--gold)}
 .msg{font-size:14.5px;font-weight:700;margin-top:10px;line-height:1.6}
 .msg.ok{color:var(--teal)}.msg.bad{color:#ff9db1}
+.organizer{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:linear-gradient(92deg,rgba(255,209,102,.22),rgba(255,107,157,.18));border:1.5px solid rgba(255,209,102,.55);padding:8px 16px;border-radius:999px;font-weight:900;color:var(--gold);animation:rise .8s .15s ease both}
+.catbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 2px 16px}
+.catbar button{background:rgba(255,255,255,.08);border:1.5px solid var(--line);color:var(--ink);padding:9px 15px;border-radius:999px;font-size:14.5px;font-weight:800;cursor:pointer;font-family:inherit;transition:.25s}
+.catbar button.on{background:linear-gradient(90deg,var(--teal),#37b6ff);color:#03231c;border-color:transparent;box-shadow:0 8px 24px rgba(46,230,200,.35)}
+.catbadge{display:inline-block;font-size:12.5px;font-weight:900;padding:4px 11px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid var(--line);color:var(--gold);margin-bottom:8px}
+.rankbadge{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#ff8a5e);color:#2a1200;font-weight:900;font-size:18px;display:none;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(255,160,80,.55);z-index:3;animation:bounce .6s ease}
+.dest.sel .rankbadge{display:flex}
+.slideshow{position:relative;height:210px;overflow:hidden;background:#0a0f2e}
+.slide-track{display:flex;height:100%;transition:transform .65s cubic-bezier(.22,.9,.3,1)}
+.slide-track img{width:100%;height:100%;object-fit:cover;flex:0 0 100%;display:block}
+.slide-dots{position:absolute;bottom:10px;left:0;right:0;display:flex;gap:6px;justify-content:center;z-index:2}
+.slide-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45);transition:.3s}
+.slide-dots i.on{background:var(--gold);transform:scale(1.35)}
+.slide-count{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;z-index:2}
+.maplink{display:inline-block;margin-top:10px;color:var(--teal);font-weight:800;font-size:14px;text-decoration:none}
+.pickbar{position:sticky;bottom:14px;z-index:5;margin:18px 0 4px;padding:13px 16px;border-radius:18px;background:rgba(10,14,40,.88);border:1.5px solid rgba(255,209,102,.5);backdrop-filter:blur(12px);font-weight:800;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+#lightbox{position:fixed;inset:0;background:rgba(2,4,18,.94);z-index:50;display:none;align-items:center;justify-content:center;flex-direction:column}
+#lightbox.show{display:flex}
+#lightbox img{max-width:96vw;max-height:82vh;border-radius:16px;box-shadow:0 24px 70px rgba(0,0,0,.7)}
+.lb-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.14);border:1px solid var(--line);color:#fff;width:46px;height:46px;border-radius:50%;font-size:22px;cursor:pointer}
+.lb-close{top:18px;right:18px;transform:none}
+.lb-cap{color:var(--ink);font-weight:800;margin-top:14px;text-align:center;padding:0 16px}
+.photogrid{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.photogrid .ph{position:relative;width:86px;height:64px}
+.photogrid img{width:86px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.photogrid button{position:absolute;top:-7px;right:-7px;width:24px;height:24px;border-radius:50%;border:none;background:#ff5470;color:#fff;font-weight:900;cursor:pointer}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -137,7 +163,7 @@ th{color:var(--mut);font-size:12.5px}
   <div class="hero">
     <span class="badge" data-i18n="heroBadge"></span>
     <h1 data-i18n="title"></h1>
-    <p class="sub" data-i18n="intro"></p>
+    <p class="sub" data-i18n="intro"></p><div class="organizer" data-i18n="organizer"></div>
   </div>
   <div class="glass info">
     <div class="inforow"><span class="ic">📅</span><div><b data-i18n="dateLabel"></b><span id="infoDate"></span></div></div>
@@ -155,7 +181,7 @@ th{color:var(--mut);font-size:12.5px}
 
   <h2 class="sec" data-i18n="choosePlace"></h2>
   <p class="secsub" data-i18n="choosePlaceSub"></p>
-  <div id="destList"></div>
+  <div class="catbar" id="catBar"></div><div id="destList"></div><div class="pickbar" id="pickBar"></div>
   <p class="pricenote" data-i18n="priceNote"></p>
 
   <div id="doneCard" class="glass panel hidden"></div>
@@ -187,7 +213,7 @@ th{color:var(--mut);font-size:12.5px}
     </div>
     <div class="note pickup" id="pickupNote"></div>
     <div class="note dormn" id="dormNote"></div>
-    <label class="fl" data-i18n="noteLabel"></label>
+    <label class="fl" data-i18n="suggestLabel"></label><textarea id="fSuggest" maxlength="300"></textarea><label class="fl" data-i18n="noteLabel"></label>
     <textarea id="fNote" maxlength="300"></textarea>
     <div class="err" id="formErr"></div>
     <button type="submit" class="btn main" data-i18n="submitBtn"></button>
@@ -201,6 +227,7 @@ th{color:var(--mut);font-size:12.5px}
   </div>
 </div>
 
+<div id="lightbox"><button class="lb-btn lb-close" id="lbClose">✕</button><button class="lb-btn" id="lbPrev" style="left:12px">‹</button><img id="lbImg" alt=""><button class="lb-btn" id="lbNext" style="right:12px">›</button><div class="lb-cap" id="lbCap"></div></div>
 <div class="adminwrap hidden" id="adminWrap">
   <h2>👑 Admin — နှစ်သစ်ခရီး မဲရလဒ်</h2>
   <div class="acard" id="adminLogin">
@@ -228,6 +255,7 @@ th{color:var(--mut);font-size:12.5px}
       <h3>🚗 ကားကြိုပို့ စာရင်း (အဆောင်မဟုတ်သူများ)</h3>
       <div id="aPickup"></div>
     </div>
+    <div class="acard"><h3>💡 သွားချင်တဲ့နေရာ အကြံပြုချက်များ</h3><div id="aSuggest"></div></div>
     <div class="acard">
       <h3>🗳️ မဲပေးသူစာရင်း</h3>
       <div class="tblwrap"><table><thead><tr><th>#</th><th>နာမည်</th><th>ကျား/မ</th><th>လူ</th><th>နေရာ</th><th>လာမည့်နေရာ</th><th>မှတ်ချက်</th><th>အချိန်</th><th></th></tr></thead><tbody id="aTable"></tbody></table></div>
@@ -256,21 +284,23 @@ const reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").
 const TEST=new URLSearchParams(location.search).get("test")==="1";
 
 const I18N={
-my:{heroBadge:"🎆 နှစ်သစ် ၂၀၂၇",title:"နှစ်သစ် ပျော်ပွဲစားခရီး",intro:"သူငယ်ချင်းတို့ရေ ❤️ နှစ်သစ်မှာ အားလုံးအတူတူ ပျော်ပွဲစားထွက်ကြမယ်။ သွားချင်တဲ့နေရာကို မဲပေးပေးပါ — မဲအများဆုံးရတဲ့နေရာကိုပဲ စီစဉ်ပေးမယ်နော်။ နေရာတစ်ခုချင်းရဲ့ ကုန်ကျစရိတ် ခန့်မှန်းခြေလည်း ပြထားတယ်။",dateLabel:"ခရီးရက်",timeLabel:"ထွက်မည့်အချိန်",meetingLabel:"စုရပ်နေရာ",noteInfoLabel:"မှတ်ချက်",dateTBA:"မကြာခင် ကြေညာမယ်",timeTBA:"မကြာခင် ကြေညာမယ်",meetingTBA:"မကြာခင် ကြေညာမယ်",countdownLabel:"⏳ ခရီးနေ့အထိ ကျန်သေးသည်",days:"ရက်",hours:"နာရီ",mins:"မိနစ်",secs:"စက္ကန့်",tripDay:"🎉 ဒီနေ့ ခရီးနေ့ပါ။ ပျော်ရွှင်ပါစေ။",choosePlace:"📍 ဘယ်နေရာ သွားချင်လဲ။",choosePlaceSub:"နေရာကတ်ကို နှိပ်ရွေးပါ — စျေးနှုန်း အသေးစိတ် ပွင့်လာမယ်။ မဲအများဆုံးနေရာကို စီစဉ်ပေးမယ် 🏆",estTotal:"ခန့်မှန်း စုစုပေါင်း",perPerson:"တစ်ယောက်စာ ခန့်မှန်း",entry:"🎟️ ဝင်ကြေး",transport:"🚌 ကားခ (မျှခံ)",food:"🍽️ အစားအသောက်",otherCost:"🧺 အခြား",free:"အခမဲ့",distance:"အကွာအဝေး",travelTime:"ကားမောင်းချိန်",priceNote:"💡 စျေးနှုန်းတွေက ခန့်မှန်းခြေပါ။ အတိအကျ ပမာဏကို နောက်မှ ကြေညာပေးမယ်နော်။",selected:"✅ ရွေးထားသည်",tapToSelect:"နှိပ်ရွေးပါ",voteTitle:"🗳️ မဲပေးရန်",nameLabel:"နာမည် *",namePh:"သင့်နာမည် ရေးပါ",genderLabel:"ကျား / မ *",male:"ကျား",female:"မ",countLabel:"လူဦးရေ *",onePerson:"၁ ယောက်",twoPeople:"၂ ယောက်",originLabel:"ဘယ်ကလာမလဲ *",originDorm:"အဆောင်",originNoodle:"ကြာဇံရုံ",originTire:"တာယာရုံ",originOther:"တခြားနေရာ",originOtherLabel:"နေရာနာမည် ရေးပါ *",originOtherPh:"ဥပမာ — ဈေးနား၊ ရွာနာမည်…",pickupNote:"🚗 စိတ်မပူနဲ့နော် 💛 ကားအကြိုအပို့ စီစဉ်ထားတယ် — လာကြိုပြီး ပြန်ပို့ပေးမယ်။",dormNote:"🏠 အဆောင်ကနီးနီးလေးပဲ၊ စိတ်ချလက်ချ လာခဲ့ပါနော် 💛",noteLabel:"မှတ်ချက် (ရှိရင်)",notePh:"ပြောချင်တာ ရေးပါ…",submitBtn:"မဲပေးမယ် 🎆",valName:"နာမည် ရေးပေးပါနော်။",valGender:"ကျား/မ ရွေးပေးပါနော်။",valCount:"လူဦးရေ ရွေးပေးပါနော်။",valDest:"သွားချင်တဲ့နေရာ အပေါ်မှာ ရွေးပေးပါနော် 📍",valOrigin:"ဘယ်ကလာမလဲ ရွေးပေးပါနော်။",valOriginOther:"နေရာနာမည် ရေးပေးပါနော်။",confirmTitle:"✅ အတည်ပြုပါ",confirmWarn:"⚠️ တစ်ယောက်ကို တစ်ခါပဲ မဲပေးလို့ရပါတယ်။ သေချာမှ အတည်ပြုပါနော်။",sumName:"နာမည်",sumDest:"ရွေးထားတဲ့နေရာ",sumPrice:"ခန့်မှန်း ကုန်ကျစရိတ်",sumCount:"လူဦးရေ",sumOrigin:"လာမည့်နေရာ",backBtn:"⬅️ ပြန်ပြင်မယ်",confirmBtn:"အတည်ပြုပြီး မဲပေးမယ် 🎉",sending:"ပို့နေသည်…",successTitle:"မဲပေးပြီးပါပြီ 🎆",successMsg:"ကျေးဇူးတင်ပါတယ် ❤️ မဲအများဆုံးရတဲ့နေရာကို စီစဉ်ပေးပြီး အသေးစိတ်ကို နောက်မှ ကြေညာပေးမယ်နော်။",alreadyTitle:"မဲပေးပြီးသားပါ ✅",alreadyMsg:"ဒီနာမည်နဲ့ မဲပေးပြီးသားဖြစ်နေပါတယ်။ တစ်ယောက်ကို တစ်ခါပဲ မဲပေးလို့ရပါတယ်နော်။",sameNameHint:"နာမည်တူ တခြားလူဆိုရင် နာမည်နောက်မှာ ခွဲခြားလို့ရတာလေး ထည့်ရေးပြီး ပြန်ပေးပါ။",fixNameBtn:"နာမည်ပြင်ပြီး ပြန်ပေးမယ်",registerOther:"ဒီဖုန်းနဲ့ တခြားလူအတွက် မဲပေးရန်",shareBtn:"🔗 Link မျှဝေရန်",copied:"Link ကူးပြီးပါပြီ ✅",errorMsg:"ပို့လို့မရသေးဘူး။ အင်တာနက်စစ်ပြီး ပြန်ကြိုးစားပါနော်။",footerNote:"မဲအများဆုံးနေရာကိုပဲ စီစဉ်ပေးမယ် 🏆 အားလုံး အတူတူ ပျော်ကြမယ် 🎆"},
-th:{heroBadge:"🎆 ปีใหม่ 2027",title:"ทริปปิกนิกปีใหม่",intro:"เพื่อนๆ ครับ ❤️ ปีใหม่นี้ไปเที่ยวปิกนิกด้วยกัน โหวตสถานที่ที่อยากไปให้หน่อยนะครับ เราจะจัดทริปไปสถานที่ที่ได้คะแนนโหวตมากที่สุด มีราคาประมาณการของแต่ละที่ให้ดูด้วยครับ",dateLabel:"วันเดินทาง",timeLabel:"เวลาออกเดินทาง",meetingLabel:"จุดนัดพบ",noteInfoLabel:"หมายเหตุ",dateTBA:"จะประกาศเร็วๆ นี้",timeTBA:"จะประกาศเร็วๆ นี้",meetingTBA:"จะประกาศเร็วๆ นี้",countdownLabel:"⏳ เหลือเวลาถึงวันเดินทาง",days:"วัน",hours:"ชั่วโมง",mins:"นาที",secs:"วินาที",tripDay:"🎉 วันนี้วันเดินทาง ขอให้สนุกนะครับ",choosePlace:"📍 อยากไปสถานที่ไหน?",choosePlaceSub:"แตะการ์ดเพื่อเลือก รายละเอียดราคาจะเปิดออก เราจะจัดไปสถานที่ที่โหวตมากที่สุด 🏆",estTotal:"รวมโดยประมาณ",perPerson:"ประมาณต่อคน",entry:"🎟️ ค่าเข้า",transport:"🚌 ค่ารถ (หารกัน)",food:"🍽️ อาหาร",otherCost:"🧺 อื่นๆ",free:"ฟรี",distance:"ระยะทาง",travelTime:"เวลาขับรถ",priceNote:"💡 ราคาเป็นเพียงประมาณการ จำนวนที่แน่นอนจะประกาศภายหลังครับ",selected:"✅ เลือกแล้ว",tapToSelect:"แตะเพื่อเลือก",voteTitle:"🗳️ โหวตเลย",nameLabel:"ชื่อ *",namePh:"เขียนชื่อของคุณ",genderLabel:"ชาย / หญิง *",male:"ชาย",female:"หญิง",countLabel:"จำนวนคน *",onePerson:"1 คน",twoPeople:"2 คน",originLabel:"มาจากที่ไหน *",originDorm:"หอพัก",originNoodle:"โรงงานวุ้นเส้น",originTire:"โรงงานยาง",originOther:"ที่อื่น",originOtherLabel:"เขียนชื่อสถานที่ *",originOtherPh:"เช่น ใกล้ตลาด ชื่อหมู่บ้าน…",pickupNote:"🚗 ไม่ต้องห่วงนะครับ 💛 มีรถรับ-ส่งให้ จะไปรับและไปส่งกลับครับ",dormNote:"🏠 หอพักอยู่ใกล้ๆ มาได้อย่างสบายใจครับ 💛",noteLabel:"หมายเหตุ (ถ้ามี)",notePh:"เขียนสิ่งที่อยากบอก…",submitBtn:"โหวตเลย 🎆",valName:"กรุณาเขียนชื่อครับ",valGender:"กรุณาเลือกชาย/หญิงครับ",valCount:"กรุณาเลือกจำนวนคนครับ",valDest:"กรุณาเลือกสถานที่ด้านบนครับ 📍",valOrigin:"กรุณาเลือกว่ามาจากที่ไหนครับ",valOriginOther:"กรุณาเขียนชื่อสถานที่ครับ",confirmTitle:"✅ ยืนยัน",confirmWarn:"⚠️ โหวตได้คนละครั้งเดียว กรุณาตรวจสอบก่อนยืนยันครับ",sumName:"ชื่อ",sumDest:"สถานที่ที่เลือก",sumPrice:"ค่าใช้จ่ายประมาณการ",sumCount:"จำนวนคน",sumOrigin:"มาจาก",backBtn:"⬅️ แก้ไข",confirmBtn:"ยืนยันและโหวต 🎉",sending:"กำลังส่ง…",successTitle:"โหวตเรียบร้อย 🎆",successMsg:"ขอบคุณครับ ❤️ เราจะจัดไปสถานที่ที่ได้โหวตมากที่สุด และประกาศรายละเอียดภายหลังครับ",alreadyTitle:"โหวตไปแล้ว ✅",alreadyMsg:"ชื่อนี้โหวตไปแล้ว โหวตได้คนละครั้งเดียวครับ",sameNameHint:"ถ้าเป็นคนละคนแต่ชื่อเหมือนกัน กรุณาเติมคำแยกแยะหลังชื่อแล้วโหวตใหม่ครับ",fixNameBtn:"แก้ชื่อแล้วโหวตใหม่",registerOther:"โหวตให้คนอื่นด้วยโทรศัพท์เครื่องนี้",shareBtn:"🔗 แชร์ลิงก์",copied:"คัดลอกลิงก์แล้ว ✅",errorMsg:"ส่งไม่สำเร็จ กรุณาตรวจอินเทอร์เน็ตแล้วลองใหม่ครับ",footerNote:"เราจะจัดไปสถานที่ที่โหวตมากที่สุด 🏆 สนุกไปด้วยกัน 🎆"},
-km:{heroBadge:"🎆 ឆ្នាំថ្មី 2027",title:"ដំណើរកម្សាន្តឆ្នាំថ្មី",intro:"មិត្តភក្តិទាំងអស់គ្នា ❤️ ឆ្នាំថ្មីនេះ ទៅកម្សាន្តជាមួយគ្នា។ សូមបោះឆ្នោតជ្រើសរើសកន្លែងដែលចង់ទៅ — យើងនឹងរៀបចំទៅកន្លែងដែលបានសំឡេងច្រើនជាងគេ។ មានតម្លៃប៉ាន់ស្មាននៃកន្លែងនីមួយៗផងដែរ។",dateLabel:"ថ្ងៃធ្វើដំណើរ",timeLabel:"ម៉ោងចេញដំណើរ",meetingLabel:"កន្លែងជួបជុំ",noteInfoLabel:"កំណត់ចំណាំ",dateTBA:"នឹងប្រកាសឆាប់ៗនេះ",timeTBA:"នឹងប្រកាសឆាប់ៗនេះ",meetingTBA:"នឹងប្រកាសឆាប់ៗនេះ",countdownLabel:"⏳ នៅសល់ដល់ថ្ងៃធ្វើដំណើរ",days:"ថ្ងៃ",hours:"ម៉ោង",mins:"នាទី",secs:"វិនាទី",tripDay:"🎉 ថ្ងៃនេះជាថ្ងៃធ្វើដំណើរ សូមសប្បាយរីករាយ",choosePlace:"📍 ចង់ទៅកន្លែងណា?",choosePlaceSub:"ចុចកាតដើម្បីជ្រើសរើស ព័ត៌មានតម្លៃនឹងបើក។ យើងនឹងរៀបចំទៅកន្លែងដែលបានសំឡេងច្រើនជាងគេ 🏆",estTotal:"សរុបប៉ាន់ស្មាន",perPerson:"ប៉ាន់ស្មានក្នុងម្នាក់",entry:"🎟️ ថ្លៃចូល",transport:"🚌 ថ្លៃឡាន (ចែកគ្នា)",food:"🍽️ អាហារ",otherCost:"🧺 ផ្សេងៗ",free:"ឥតគិតថ្លៃ",distance:"ចម្ងាយ",travelTime:"ពេលបើកឡាន",priceNote:"💡 តម្លៃគ្រាន់តែជាការប៉ាន់ស្មាន ចំនួនពិតប្រាកដនឹងប្រកាសពេលក្រោយ។",selected:"✅ បានជ្រើសរើស",tapToSelect:"ចុចដើម្បីជ្រើសរើស",voteTitle:"🗳️ បោះឆ្នោត",nameLabel:"ឈ្មោះ *",namePh:"សរសេរឈ្មោះរបស់អ្នក",genderLabel:"ប្រុស / ស្រី *",male:"ប្រុស",female:"ស្រី",countLabel:"ចំនួនមនុស្ស *",onePerson:"1 នាក់",twoPeople:"2 នាក់",originLabel:"មកពីណា *",originDorm:"អន្តេវាសិកដ្ឋាន",originNoodle:"រោងចក្រមីសួ",originTire:"រោងចក្រកង់ឡាន",originOther:"កន្លែងផ្សេង",originOtherLabel:"សរសេរឈ្មោះកន្លែង *",originOtherPh:"ឧទាហរណ៍ ជិតផ្សារ ឈ្មោះភូមិ…",pickupNote:"🚗 កុំបារម្ភ 💛 មានឡានទទួល-ជូន យើងនឹងទៅទទួល និងជូនត្រឡប់វិញ។",dormNote:"🏠 អន្តេវាសិកដ្ឋាននៅជិតទេ មកដោយសប្បាយចិត្ត 💛",noteLabel:"កំណត់ចំណាំ (បើមាន)",notePh:"សរសេរអ្វីដែលចង់ប្រាប់…",submitBtn:"បោះឆ្នោត 🎆",valName:"សូមសរសេរឈ្មោះ។",valGender:"សូមជ្រើសរើសប្រុស/ស្រី។",valCount:"សូមជ្រើសរើសចំនួនមនុស្ស។",valDest:"សូមជ្រើសរើសកន្លែងនៅខាងលើ 📍",valOrigin:"សូមជ្រើសរើសមកពីណា។",valOriginOther:"សូមសរសេរឈ្មោះកន្លែង។",confirmTitle:"✅ បញ្ជាក់",confirmWarn:"⚠️ បោះឆ្នោតបានតែម្តងក្នុងម្នាក់ សូមពិនិត្យមុនបញ្ជាក់។",sumName:"ឈ្មោះ",sumDest:"កន្លែងដែលបានជ្រើសរើស",sumPrice:"ចំណាយប៉ាន់ស្មាន",sumCount:"ចំនួនមនុស្ស",sumOrigin:"មកពី",backBtn:"⬅️ កែប្រែ",confirmBtn:"បញ្ជាក់ និងបោះឆ្នោត 🎉",sending:"កំពុងផ្ញើ…",successTitle:"បោះឆ្នោតរួចរាល់ 🎆",successMsg:"អរគុណ ❤️ យើងនឹងរៀបចំទៅកន្លែងដែលបានសំឡេងច្រើនជាងគេ ហើយប្រកាសព័ត៌មានលម្អិតពេលក្រោយ។",alreadyTitle:"បានបោះឆ្នោតរួចហើយ ✅",alreadyMsg:"ឈ្មោះនេះបានបោះឆ្នោតរួចហើយ បោះឆ្នោតបានតែម្តងក្នុងម្នាក់។",sameNameHint:"បើជាមនុស្សផ្សេងតែឈ្មោះដូចគ្នា សូមបន្ថែមពាក្យបែងចែកបន្ទាប់ពីឈ្មោះ ហើយបោះឆ្នោតម្តងទៀត។",fixNameBtn:"កែឈ្មោះ ហើយបោះឆ្នោតម្តងទៀត",registerOther:"បោះឆ្នោតឱ្យអ្នកផ្សេងដោយទូរស័ព្ទនេះ",shareBtn:"🔗 ចែករំលែកតំណ",copied:"បានចម្លងតំណ ✅",errorMsg:"ផ្ញើមិនបាន សូមពិនិត្យអ៊ីនធឺណិត ហើយសាកម្តងទៀត។",footerNote:"យើងនឹងរៀបចំទៅកន្លែងដែលបានសំឡេងច្រើនជាងគេ 🏆 សប្បាយជាមួយគ្នា 🎆"}
+my:{heroBadge:"🎆 နှစ်သစ် ၂၀၂၇",title:"နှစ်သစ် ပျော်ပွဲစားခရီး",intro:"သူငယ်ချင်းတို့ရေ ❤️ နှစ်သစ်မှာ အားလုံးအတူတူ ပျော်ပွဲစားထွက်ကြမယ်။ သွားချင်တဲ့နေရာကို မဲပေးပေးပါ — မဲအများဆုံးရတဲ့နေရာကိုပဲ စီစဉ်ပေးမယ်နော်။ နေရာတစ်ခုချင်းရဲ့ ကုန်ကျစရိတ် ခန့်မှန်းခြေလည်း ပြထားတယ်။",dateLabel:"ခရီးရက်",timeLabel:"ထွက်မည့်အချိန်",meetingLabel:"စုရပ်နေရာ",noteInfoLabel:"မှတ်ချက်",dateTBA:"မကြာခင် ကြေညာမယ်",timeTBA:"မကြာခင် ကြေညာမယ်",meetingTBA:"မကြာခင် ကြေညာမယ်",countdownLabel:"⏳ ခရီးနေ့အထိ ကျန်သေးသည်",days:"ရက်",hours:"နာရီ",mins:"မိနစ်",secs:"စက္ကန့်",tripDay:"🎉 ဒီနေ့ ခရီးနေ့ပါ။ ပျော်ရွှင်ပါစေ။",choosePlace:"📍 ဘယ်နေရာ သွားချင်လဲ။",choosePlaceSub:"နေရာ ၆ နေရာထဲက ၂ နေရာအထိ နှိပ်ရွေးပါ — ပုံတွေကို နှိပ်ကြည့်လို့ရတယ်၊ စျေးနှုန်း အသေးစိတ်လည်း ပွင့်လာမယ်။ မဲအများဆုံးနေရာကို စီစဉ်ပေးမယ် 🏆",estTotal:"ခန့်မှန်း စုစုပေါင်း",perPerson:"တစ်ယောက်စာ ခန့်မှန်း",entry:"🎟️ ဝင်ကြေး",transport:"🚌 ကားခ (မျှခံ)",food:"🍽️ အစားအသောက်",otherCost:"🧺 အခြား",free:"အခမဲ့",distance:"အကွာအဝေး",travelTime:"ကားမောင်းချိန်",priceNote:"💡 စျေးနှုန်းတွေက ခန့်မှန်းခြေပါ။ အတိအကျ ပမာဏကို နောက်မှ ကြေညာပေးမယ်နော်။",selected:"✅ ရွေးထားသည်",tapToSelect:"နှိပ်ရွေးပါ",voteTitle:"🗳️ မဲပေးရန်",nameLabel:"နာမည် *",namePh:"သင့်နာမည် ရေးပါ",genderLabel:"ကျား / မ *",male:"ကျား",female:"မ",countLabel:"လူဦးရေ *",onePerson:"၁ ယောက်",twoPeople:"၂ ယောက်",originLabel:"ဘယ်ကလာမလဲ *",originDorm:"အဆောင်",originNoodle:"ကြာဇံရုံ",originTire:"တာယာရုံ",originOther:"တခြားနေရာ",originOtherLabel:"နေရာနာမည် ရေးပါ *",originOtherPh:"ဥပမာ — ဈေးနား၊ ရွာနာမည်…",pickupNote:"🚗 စိတ်မပူနဲ့နော် 💛 ကားအကြိုအပို့ စီစဉ်ထားတယ် — လာကြိုပြီး ပြန်ပို့ပေးမယ်။",dormNote:"🏠 အဆောင်ကနီးနီးလေးပဲ၊ စိတ်ချလက်ချ လာခဲ့ပါနော် 💛",noteLabel:"မှတ်ချက် (ရှိရင်)",notePh:"ပြောချင်တာ ရေးပါ…",submitBtn:"မဲပေးမယ် 🎆",valName:"နာမည် ရေးပေးပါနော်။",valGender:"ကျား/မ ရွေးပေးပါနော်။",valCount:"လူဦးရေ ရွေးပေးပါနော်။",valDest:"သွားချင်တဲ့နေရာ အပေါ်မှာ ရွေးပေးပါနော် 📍",valOrigin:"ဘယ်ကလာမလဲ ရွေးပေးပါနော်။",valOriginOther:"နေရာနာမည် ရေးပေးပါနော်။",confirmTitle:"✅ အတည်ပြုပါ",confirmWarn:"⚠️ တစ်ယောက်ကို တစ်ခါပဲ မဲပေးလို့ရပါတယ်။ သေချာမှ အတည်ပြုပါနော်။",sumName:"နာမည်",sumDest:"ရွေးထားတဲ့နေရာ",sumPrice:"ခန့်မှန်း ကုန်ကျစရိတ်",sumCount:"လူဦးရေ",sumOrigin:"လာမည့်နေရာ",backBtn:"⬅️ ပြန်ပြင်မယ်",confirmBtn:"အတည်ပြုပြီး မဲပေးမယ် 🎉",sending:"ပို့နေသည်…",successTitle:"မဲပေးပြီးပါပြီ 🎆",successMsg:"ကျေးဇူးတင်ပါတယ် ❤️ မဲအများဆုံးရတဲ့နေရာကို စီစဉ်ပေးပြီး အသေးစိတ်ကို နောက်မှ ကြေညာပေးမယ်နော်။",alreadyTitle:"မဲပေးပြီးသားပါ ✅",alreadyMsg:"ဒီနာမည်နဲ့ မဲပေးပြီးသားဖြစ်နေပါတယ်။ တစ်ယောက်ကို တစ်ခါပဲ မဲပေးလို့ရပါတယ်နော်။",sameNameHint:"နာမည်တူ တခြားလူဆိုရင် နာမည်နောက်မှာ ခွဲခြားလို့ရတာလေး ထည့်ရေးပြီး ပြန်ပေးပါ။",fixNameBtn:"နာမည်ပြင်ပြီး ပြန်ပေးမယ်",registerOther:"ဒီဖုန်းနဲ့ တခြားလူအတွက် မဲပေးရန်",shareBtn:"🔗 Link မျှဝေရန်",copied:"Link ကူးပြီးပါပြီ ✅",errorMsg:"ပို့လို့မရသေးဘူး။ အင်တာနက်စစ်ပြီး ပြန်ကြိုးစားပါနော်။",organizer:"🎉 စီစဉ်သူ — ကျော်",choose2:"နေရာ ၂ နေရာအထိ ရွေးလို့ရတယ်",picked:"ရွေးထားသည်",ofTwo:"/ ၂ နေရာ",maxTwo:"၂ နေရာပဲ ရွေးလို့ရပါတယ် — တစ်နေရာ ပြန်နှိပ်ပြီး ဖြုတ်ပါနော်",catAll:"🌟 အားလုံး",catTemple:"🛕 ဘုရား",catBeach:"🏖️ ကမ်းခြေ",catOther:"🎡 တခြားနေရာ",mapView:"🗺️ မြေပုံမှာ ကြည့်ရန်",suggestLabel:"💡 သွားချင်တဲ့ တခြားနေရာ / အကြံပြုချက် (ရှိရင်)",suggestPh:"ဥပမာ — ဘယ်နေရာ သွားချင်တယ်၊ ဘာလုပ်ချင်တယ်…",sumSuggest:"အကြံပြုချက်",footerNote:"စီစဉ်သူ ကျော် · မဲအများဆုံးနေရာကိုပဲ စီစဉ်ပေးမယ် 🏆 အားလုံး အတူတူ ပျော်ကြမယ် 🎆"},
+th:{heroBadge:"🎆 ปีใหม่ 2027",title:"ทริปปิกนิกปีใหม่",intro:"เพื่อนๆ ครับ ❤️ ปีใหม่นี้ไปเที่ยวปิกนิกด้วยกัน โหวตสถานที่ที่อยากไปให้หน่อยนะครับ เราจะจัดทริปไปสถานที่ที่ได้คะแนนโหวตมากที่สุด มีราคาประมาณการของแต่ละที่ให้ดูด้วยครับ",dateLabel:"วันเดินทาง",timeLabel:"เวลาออกเดินทาง",meetingLabel:"จุดนัดพบ",noteInfoLabel:"หมายเหตุ",dateTBA:"จะประกาศเร็วๆ นี้",timeTBA:"จะประกาศเร็วๆ นี้",meetingTBA:"จะประกาศเร็วๆ นี้",countdownLabel:"⏳ เหลือเวลาถึงวันเดินทาง",days:"วัน",hours:"ชั่วโมง",mins:"นาที",secs:"วินาที",tripDay:"🎉 วันนี้วันเดินทาง ขอให้สนุกนะครับ",choosePlace:"📍 อยากไปสถานที่ไหน?",choosePlaceSub:"แตะการ์ดเพื่อเลือก รายละเอียดราคาจะเปิดออก เราจะจัดไปสถานที่ที่โหวตมากที่สุด 🏆",estTotal:"รวมโดยประมาณ",perPerson:"ประมาณต่อคน",entry:"🎟️ ค่าเข้า",transport:"🚌 ค่ารถ (หารกัน)",food:"🍽️ อาหาร",otherCost:"🧺 อื่นๆ",free:"ฟรี",distance:"ระยะทาง",travelTime:"เวลาขับรถ",priceNote:"💡 ราคาเป็นเพียงประมาณการ จำนวนที่แน่นอนจะประกาศภายหลังครับ",selected:"✅ เลือกแล้ว",tapToSelect:"แตะเพื่อเลือก",voteTitle:"🗳️ โหวตเลย",nameLabel:"ชื่อ *",namePh:"เขียนชื่อของคุณ",genderLabel:"ชาย / หญิง *",male:"ชาย",female:"หญิง",countLabel:"จำนวนคน *",onePerson:"1 คน",twoPeople:"2 คน",originLabel:"มาจากที่ไหน *",originDorm:"หอพัก",originNoodle:"โรงงานวุ้นเส้น",originTire:"โรงงานยาง",originOther:"ที่อื่น",originOtherLabel:"เขียนชื่อสถานที่ *",originOtherPh:"เช่น ใกล้ตลาด ชื่อหมู่บ้าน…",pickupNote:"🚗 ไม่ต้องห่วงนะครับ 💛 มีรถรับ-ส่งให้ จะไปรับและไปส่งกลับครับ",dormNote:"🏠 หอพักอยู่ใกล้ๆ มาได้อย่างสบายใจครับ 💛",noteLabel:"หมายเหตุ (ถ้ามี)",notePh:"เขียนสิ่งที่อยากบอก…",submitBtn:"โหวตเลย 🎆",valName:"กรุณาเขียนชื่อครับ",valGender:"กรุณาเลือกชาย/หญิงครับ",valCount:"กรุณาเลือกจำนวนคนครับ",valDest:"กรุณาเลือกสถานที่ด้านบนครับ 📍",valOrigin:"กรุณาเลือกว่ามาจากที่ไหนครับ",valOriginOther:"กรุณาเขียนชื่อสถานที่ครับ",confirmTitle:"✅ ยืนยัน",confirmWarn:"⚠️ โหวตได้คนละครั้งเดียว กรุณาตรวจสอบก่อนยืนยันครับ",sumName:"ชื่อ",sumDest:"สถานที่ที่เลือก",sumPrice:"ค่าใช้จ่ายประมาณการ",sumCount:"จำนวนคน",sumOrigin:"มาจาก",backBtn:"⬅️ แก้ไข",confirmBtn:"ยืนยันและโหวต 🎉",sending:"กำลังส่ง…",successTitle:"โหวตเรียบร้อย 🎆",successMsg:"ขอบคุณครับ ❤️ เราจะจัดไปสถานที่ที่ได้โหวตมากที่สุด และประกาศรายละเอียดภายหลังครับ",alreadyTitle:"โหวตไปแล้ว ✅",alreadyMsg:"ชื่อนี้โหวตไปแล้ว โหวตได้คนละครั้งเดียวครับ",sameNameHint:"ถ้าเป็นคนละคนแต่ชื่อเหมือนกัน กรุณาเติมคำแยกแยะหลังชื่อแล้วโหวตใหม่ครับ",fixNameBtn:"แก้ชื่อแล้วโหวตใหม่",registerOther:"โหวตให้คนอื่นด้วยโทรศัพท์เครื่องนี้",shareBtn:"🔗 แชร์ลิงก์",copied:"คัดลอกลิงก์แล้ว ✅",errorMsg:"ส่งไม่สำเร็จ กรุณาตรวจอินเทอร์เน็ตแล้วลองใหม่ครับ",organizer:"🎉 ผู้จัด — เกียว (Kyaw)",choose2:"เลือกได้สูงสุด 2 สถานที่",picked:"เลือกแล้ว",ofTwo:"/ 2 สถานที่",maxTwo:"เลือกได้แค่ 2 สถานที่ แตะอีกครั้งเพื่อยกเลิก",catAll:"🌟 ทั้งหมด",catTemple:"🛕 วัด",catBeach:"🏖️ ชายหาด",catOther:"🎡 ที่อื่น",mapView:"🗺️ ดูแผนที่",suggestLabel:"💡 สถานที่อื่นที่อยากไป / ข้อเสนอแนะ",suggestPh:"เช่น อยากไปไหน อยากทำอะไร…",sumSuggest:"ข้อเสนอแนะ",footerNote:"ผู้จัด เกียว · เราจะจัดไปสถานที่ที่โหวตมากที่สุด 🏆 สนุกไปด้วยกัน 🎆"},
+km:{heroBadge:"🎆 ឆ្នាំថ្មី 2027",title:"ដំណើរកម្សាន្តឆ្នាំថ្មី",intro:"មិត្តភក្តិទាំងអស់គ្នា ❤️ ឆ្នាំថ្មីនេះ ទៅកម្សាន្តជាមួយគ្នា។ សូមបោះឆ្នោតជ្រើសរើសកន្លែងដែលចង់ទៅ — យើងនឹងរៀបចំទៅកន្លែងដែលបានសំឡេងច្រើនជាងគេ។ មានតម្លៃប៉ាន់ស្មាននៃកន្លែងនីមួយៗផងដែរ។",dateLabel:"ថ្ងៃធ្វើដំណើរ",timeLabel:"ម៉ោងចេញដំណើរ",meetingLabel:"កន្លែងជួបជុំ",noteInfoLabel:"កំណត់ចំណាំ",dateTBA:"នឹងប្រកាសឆាប់ៗនេះ",timeTBA:"នឹងប្រកាសឆាប់ៗនេះ",meetingTBA:"នឹងប្រកាសឆាប់ៗនេះ",countdownLabel:"⏳ នៅសល់ដល់ថ្ងៃធ្វើដំណើរ",days:"ថ្ងៃ",hours:"ម៉ោង",mins:"នាទី",secs:"វិនាទី",tripDay:"🎉 ថ្ងៃនេះជាថ្ងៃធ្វើដំណើរ សូមសប្បាយរីករាយ",choosePlace:"📍 ចង់ទៅកន្លែងណា?",choosePlaceSub:"ចុចកាតដើម្បីជ្រើសរើស ព័ត៌មានតម្លៃនឹងបើក។ យើងនឹងរៀបចំទៅកន្លែងដែលបានសំឡេងច្រើនជាងគេ 🏆",estTotal:"សរុបប៉ាន់ស្មាន",perPerson:"ប៉ាន់ស្មានក្នុងម្នាក់",entry:"🎟️ ថ្លៃចូល",transport:"🚌 ថ្លៃឡាន (ចែកគ្នា)",food:"🍽️ អាហារ",otherCost:"🧺 ផ្សេងៗ",free:"ឥតគិតថ្លៃ",distance:"ចម្ងាយ",travelTime:"ពេលបើកឡាន",priceNote:"💡 តម្លៃគ្រាន់តែជាការប៉ាន់ស្មាន ចំនួនពិតប្រាកដនឹងប្រកាសពេលក្រោយ។",selected:"✅ បានជ្រើសរើស",tapToSelect:"ចុចដើម្បីជ្រើសរើស",voteTitle:"🗳️ បោះឆ្នោត",nameLabel:"ឈ្មោះ *",namePh:"សរសេរឈ្មោះរបស់អ្នក",genderLabel:"ប្រុស / ស្រី *",male:"ប្រុស",female:"ស្រី",countLabel:"ចំនួនមនុស្ស *",onePerson:"1 នាក់",twoPeople:"2 នាក់",originLabel:"មកពីណា *",originDorm:"អន្តេវាសិកដ្ឋាន",originNoodle:"រោងចក្រមីសួ",originTire:"រោងចក្រកង់ឡាន",originOther:"កន្លែងផ្សេង",originOtherLabel:"សរសេរឈ្មោះកន្លែង *",originOtherPh:"ឧទាហរណ៍ ជិតផ្សារ ឈ្មោះភូមិ…",pickupNote:"🚗 កុំបារម្ភ 💛 មានឡានទទួល-ជូន យើងនឹងទៅទទួល និងជូនត្រឡប់វិញ។",dormNote:"🏠 អន្តេវាសិកដ្ឋាននៅជិតទេ មកដោយសប្បាយចិត្ត 💛",noteLabel:"កំណត់ចំណាំ (បើមាន)",notePh:"សរសេរអ្វីដែលចង់ប្រាប់…",submitBtn:"បោះឆ្នោត 🎆",valName:"សូមសរសេរឈ្មោះ។",valGender:"សូមជ្រើសរើសប្រុស/ស្រី។",valCount:"សូមជ្រើសរើសចំនួនមនុស្ស។",valDest:"សូមជ្រើសរើសកន្លែងនៅខាងលើ 📍",valOrigin:"សូមជ្រើសរើសមកពីណា។",valOriginOther:"សូមសរសេរឈ្មោះកន្លែង។",confirmTitle:"✅ បញ្ជាក់",confirmWarn:"⚠️ បោះឆ្នោតបានតែម្តងក្នុងម្នាក់ សូមពិនិត្យមុនបញ្ជាក់។",sumName:"ឈ្មោះ",sumDest:"កន្លែងដែលបានជ្រើសរើស",sumPrice:"ចំណាយប៉ាន់ស្មាន",sumCount:"ចំនួនមនុស្ស",sumOrigin:"មកពី",backBtn:"⬅️ កែប្រែ",confirmBtn:"បញ្ជាក់ និងបោះឆ្នោត 🎉",sending:"កំពុងផ្ញើ…",successTitle:"បោះឆ្នោតរួចរាល់ 🎆",successMsg:"អរគុណ ❤️ យើងនឹងរៀបចំទៅកន្លែងដែលបានសំឡេងច្រើនជាងគេ ហើយប្រកាសព័ត៌មានលម្អិតពេលក្រោយ។",alreadyTitle:"បានបោះឆ្នោតរួចហើយ ✅",alreadyMsg:"ឈ្មោះនេះបានបោះឆ្នោតរួចហើយ បោះឆ្នោតបានតែម្តងក្នុងម្នាក់។",sameNameHint:"បើជាមនុស្សផ្សេងតែឈ្មោះដូចគ្នា សូមបន្ថែមពាក្យបែងចែកបន្ទាប់ពីឈ្មោះ ហើយបោះឆ្នោតម្តងទៀត។",fixNameBtn:"កែឈ្មោះ ហើយបោះឆ្នោតម្តងទៀត",registerOther:"បោះឆ្នោតឱ្យអ្នកផ្សេងដោយទូរស័ព្ទនេះ",shareBtn:"🔗 ចែករំលែកតំណ",copied:"បានចម្លងតំណ ✅",errorMsg:"ផ្ញើមិនបាន សូមពិនិត្យអ៊ីនធឺណិត ហើយសាកម្តងទៀត។",organizer:"🎉 អ្នករៀបចំ — ក្យော (Kyaw)",choose2:"ជ្រើសរើសបានដល់ 2 កន្លែង",picked:"បានជ្រើសរើស",ofTwo:"/ 2 កន្លែង",maxTwo:"ជ្រើសរើសបានតែ 2 កន្លែង ចុចម្តងទៀតដើម្បីដក",catAll:"🌟 ទាំងអស់",catTemple:"🛕 វត្ត",catBeach:"🏖️ ឆ្នេរ",catOther:"🎡 កន្លែងផ្សេង",mapView:"🗺️ មើលផែនទី",suggestLabel:"💡 កន្លែងផ្សេងដែលចង់ទៅ / យោបល់",suggestPh:"ឧទាហរណ៍ ចង់ទៅណា ចង់ធ្វើអ្វី…",sumSuggest:"យោបល់",footerNote:"អ្នករៀបចំ ក្យော · យើងនឹងរៀបចំទៅកន្លែងដែលបានសំឡេងច្រើនជាងគេ 🏆 សប្បាយជាមួយគ្នា 🎆"}
 };
 
 const DEFAULT_DESTS=[
-{id:"bangsaen",emoji:"🏖️",grad:"linear-gradient(135deg,rgba(255,150,80,.35),rgba(46,230,200,.22))",name_my:"ဘန်ဆန်ကမ်းခြေ (Bang Saen)",name_th:"หาดบางแสน (Bang Saen)",name_km:"ឆ្នេរបាងសែន (Bang Saen)",desc_my:"အနီးဆုံး ကမ်းခြေအစစ် — ပင်လယ်စာ၊ ကမ်းခြေခုံတန်းရှည်နဲ့ ရေကစားလို့ကောင်းတယ်။",desc_th:"ชายหาดจริงที่ใกล้ที่สุด อาหารทะเล เตียงผ้าใบ เล่นน้ำสนุก",desc_km:"ឆ្នេរពិតដែលជិតជាងគេ គ្រឿងសមុទ្រ កៅអីឆ្នេរ លេងទឹកសប្បាយ",distance:"~140 km",time:"~2–2.5 နာရီ",entry:0,transport:300,food:300,other:100},
-{id:"chaam",emoji:"🏖️",grad:"linear-gradient(135deg,rgba(80,180,255,.35),rgba(255,107,157,.22))",name_my:"ချာအမ်ကမ်းခြေ (Cha-am)",name_th:"หาดชะอำ (Cha-am)",name_km:"ឆ្នេរឆាអាំ (Cha-am)",desc_my:"တိတ်ဆိတ်ပြီး ရေတိမ်တယ်၊ အရိပ်ရသစ်ပင်တွေနဲ့ မိသားစုဆန်ဆန် အနားယူလို့ကောင်းတယ်။",desc_th:"เงียบสงบ น้ำตื้น มีร่มไม้ บรรยากาศครอบครัว พักผ่อนสบาย",desc_km:"ស្ងប់ស្ងាត់ ទឹករាក់ មានម្លប់ឈើ បរិយាកាសគ្រួសារ សម្រាកស្រួល",distance:"~190 km",time:"~3 နာရီ",entry:0,transport:450,food:350,other:100},
-{id:"erawan",emoji:"💦",grad:"linear-gradient(135deg,rgba(46,230,200,.32),rgba(80,220,120,.22))",name_my:"ဧရာဝဏ်ရေတံခွန် (Erawan)",name_th:"น้ำตกเอราวัณ (Erawan)",name_km:"ទឹកធ្លាក់អេរ៉ាវ៉ាន់ (Erawan)",desc_my:"ကန်ချနဘူရီက အဆင့် ၇ ဆင့် မြစိမ်းရောင်ရေကန်တွေ — ရေကူး၊ သဘာဝထဲ ပျော်ပွဲစားလို့ အရမ်းလှတယ်။ ဖွင့်ချိန် ~08:00–16:30။",desc_th:"กาญจนบุรี น้ำตก 7 ชั้น สระมรกต ว่ายน้ำ ปิกนิกธรรมชาติ เปิด ~08:00–16:30",desc_km:"កាន់ចាណាបុរី ទឹកធ្លាក់ 7 ជាន់ អាងពណ៌មរកត ហែលទឹក កម្សាន្តធម្មជាតិ បើក ~08:00–16:30",distance:"~170 km",time:"~3 နာရီ",entry:300,transport:400,food:300,other:0},
-{id:"dreamworld",emoji:"🎢",grad:"linear-gradient(135deg,rgba(255,107,157,.35),rgba(150,100,255,.28))",name_my:"ဒရင်းဝေါ (Dream World)",name_th:"ดรีมเวิลด์ (Dream World)",name_km:"ដ្រីមវើល (Dream World)",desc_my:"ပထုံဌာနီက အပျော်စီးကစားကွင်း — ရထားလုံး၊ Snow Town နဲ့ စီးစရာအစုံပါတယ်။",desc_th:"สวนสนุกปทุมธานี เครื่องเล่นมากมาย Snow Town",desc_km:"សួនកម្សាន្តប៉ាធុមថានី មានគ្រឿងលេងច្រើន Snow Town",distance:"~60 km",time:"~1–1.5 နာရီ",entry:1200,transport:150,food:250,other:0}
+{id:"watyaichaimongkhon",cat:"temple",emoji:"🛕",grad:"linear-gradient(135deg,rgba(255,209,102,.4),rgba(255,140,80,.25))",location:"Ayutthaya",map:"https://www.google.com/maps/search/?api=1&query=Wat+Yai+Chai+Mongkhon+Ayutthaya",name_my:"ဝပ်ယိုင်ချိုင်မုံခွန် (Wat Yai Chai Mongkhon)",name_th:"วัดใหญ่ชัยมงคล อยุธยา",name_km:"វត្តយ៉ៃឆៃមុងខុន អយុធ្យា",desc_my:"အယုဒ္ဓယက နာမည်ကြီး စေတီတော်ကြီးနဲ့ ဗုဒ္ဓရုပ်ပွားတော်တွေ — ဘုရားဖူး၊ ဓာတ်ပုံရိုက်လို့ အရမ်းလှတယ်။",desc_th:"อยุธยา เจดีย์ใหญ่และพระพุทธรูปมากมาย ไหว้พระ ถ่ายรูปสวยมาก",desc_km:"អយុធ្យា ចេតិយធំ និងព្រះពុទ្ធរូបច្រើន ថ្វាយបង្គំ ថតរូបស្អាត",distance:"~110 km (ခန့်မှန်း)",time:"~2 နာရီ (ခန့်မှန်း)",entry:50,transport:250,food:250,other:100},
+{id:"watsothon",cat:"temple",emoji:"🙏",grad:"linear-gradient(135deg,rgba(255,190,90,.38),rgba(255,107,157,.22))",location:"Chachoengsao",map:"https://www.google.com/maps/search/?api=1&query=Wat+Sothon+Wararam+Chachoengsao",name_my:"ဝပ်ဆိုထွန်း (Wat Sothon)",name_th:"วัดโสธรวราราม ฉะเชิงเทรา",name_km:"វត្តសោធន ឆាឆើងសៅ",desc_my:"ချာချိုင်ဆောင်က ဆုတောင်းပြည့်တယ်လို့ နာမည်ကြီးတဲ့ ဘုရားကြီး — နှစ်သစ်မှာ ကုသိုလ်ယူဖို့ အကောင်းဆုံး။",desc_th:"ฉะเชิงเทรา หลวงพ่อโสธรศักดิ์สิทธิ์ ขอพรปีใหม่ดีมาก",desc_km:"ឆាឆើងសៅ ព្រះសោធនស័ក្តិសិទ្ធិ សុំពរឆ្នាំថ្មីល្អណាស់",distance:"~150 km (ခန့်မှန်း)",time:"~2.5 နာရီ (ခန့်မှန်း)",entry:0,transport:300,food:250,other:100},
+{id:"bangsaen",cat:"beach",emoji:"🏖️",grad:"linear-gradient(135deg,rgba(255,150,80,.35),rgba(46,230,200,.22))",location:"Chonburi",map:"https://www.google.com/maps/search/?api=1&query=Bang+Saen+Beach",name_my:"ဘန်ဆန်ကမ်းခြေ (Bang Saen)",name_th:"หาดบางแสน (Bang Saen)",name_km:"ឆ្នេរបាងសែន (Bang Saen)",desc_my:"အနီးဆုံး ကမ်းခြေအစစ် — ပင်လယ်စာ၊ ကမ်းခြေခုံတန်းရှည်နဲ့ ရေကစားလို့ကောင်းတယ်။",desc_th:"ชายหาดจริงที่ใกล้ที่สุด อาหารทะเล เตียงผ้าใบ เล่นน้ำสนุก",desc_km:"ឆ្នេរពិតដែលជិតជាងគេ គ្រឿងសមុទ្រ កៅអីឆ្នេរ លេងទឹកសប្បាយ",distance:"~140 km",time:"~2–2.5 နာရီ",entry:0,transport:300,food:300,other:100},
+{id:"chaam",cat:"beach",emoji:"🌊",grad:"linear-gradient(135deg,rgba(80,180,255,.35),rgba(255,107,157,.22))",location:"Phetchaburi",map:"https://www.google.com/maps/search/?api=1&query=Cha-am+Beach",name_my:"ချာအမ်ကမ်းခြေ (Cha-am)",name_th:"หาดชะอำ (Cha-am)",name_km:"ឆ្នេរឆាអាំ (Cha-am)",desc_my:"တိတ်ဆိတ်ပြီး ရေတိမ်တယ်၊ အရိပ်ရသစ်ပင်တွေနဲ့ မိသားစုဆန်ဆန် အနားယူလို့ကောင်းတယ်။",desc_th:"เงียบสงบ น้ำตื้น มีร่มไม้ บรรยากาศครอบครัว พักผ่อนสบาย",desc_km:"ស្ងប់ស្ងាត់ ទឹករាក់ មានម្លប់ឈើ បរិយាកាសគ្រួសារ សម្រាកស្រួល",distance:"~190 km",time:"~3 နာရီ",entry:0,transport:450,food:350,other:100},
+{id:"erawan",cat:"other",emoji:"💦",grad:"linear-gradient(135deg,rgba(46,230,200,.32),rgba(80,220,120,.22))",location:"Kanchanaburi",map:"https://www.google.com/maps/search/?api=1&query=Erawan+Waterfall",name_my:"ဧရာဝဏ်ရေတံခွန် (Erawan)",name_th:"น้ำตกเอราวัณ (Erawan)",name_km:"ទឹកធ្លាក់អេរ៉ាវ៉ាន់ (Erawan)",desc_my:"ကန်ချနဘူရီက အဆင့် ၇ ဆင့် မြစိမ်းရောင်ရေကန်တွေ — ရေကူး၊ သဘာဝထဲ ပျော်ပွဲစားလို့ အရမ်းလှတယ်။ ဖွင့်ချိန် ~08:00–16:30။",desc_th:"กาญจนบุรี น้ำตก 7 ชั้น สระมรกต ว่ายน้ำ ปิกนิกธรรมชาติ เปิด ~08:00–16:30",desc_km:"កាន់ចាណាបុរី ទឹកធ្លាក់ 7 ជាន់ អាងពណ៌មរកត ហែលទឹក កម្សាន្តធម្មជាតិ បើក ~08:00–16:30",distance:"~170 km",time:"~3 နာရီ",entry:300,transport:400,food:300,other:0},
+{id:"dreamworld",cat:"other",emoji:"🎢",grad:"linear-gradient(135deg,rgba(255,107,157,.35),rgba(150,100,255,.28))",location:"Pathum Thani",map:"https://www.google.com/maps/search/?api=1&query=Dream+World+Pathum+Thani",name_my:"ဒရင်းဝေါ (Dream World)",name_th:"ดรีมเวิลด์ (Dream World)",name_km:"ដ្រីមវើល (Dream World)",desc_my:"ပထုံဌာနီက အပျော်စီးကစားကွင်း — ရထားလုံး၊ Snow Town နဲ့ စီးစရာအစုံပါတယ်။",desc_th:"สวนสนุกปทุมธานี เครื่องเล่นมากมาย Snow Town",desc_km:"សួនកម្សាន្តប៉ាធុមថានី មានគ្រឿងលេងច្រើន Snow Town",distance:"~60 km",time:"~1–1.5 နာရီ",entry:1200,transport:150,food:250,other:0}
 ];
 let CFG={date:"2027-01-01",time:"",meeting:"",note:"",destinations:JSON.parse(JSON.stringify(DEFAULT_DESTS))};
 let lang=localStorage.getItem("ny_lang")||"my";
 if(!I18N[lang])lang="my";
-let sel={dest:"",gender:"",count:0,origin:""};
+let sel={dests:[],gender:"",count:0,origin:""};let PHOTOS={};let catFilter="all";let slideTimers=[];
 const t=k=>(I18N[lang]&&I18N[lang][k])||I18N.my[k]||k;
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=n=>"฿"+Number(n||0).toLocaleString("en-US");
@@ -301,24 +331,74 @@ function tickCountdown(){
   $("cdD").textContent=d;$("cdH").textContent=h;$("cdM").textContent=m;$("cdS").textContent=s;
 }
 function brow(label,val){return '<div class="brow"><span>'+esc(label)+'</span><span>'+(Number(val)>0?money(val):esc(t("free")))+"</span></div>"}
+function catLabel(c){return c==="temple"?t("catTemple"):c==="beach"?t("catBeach"):t("catOther")}
+function renderCatBar(){
+  const cats=[["all",t("catAll")],["temple",t("catTemple")],["beach",t("catBeach")],["other",t("catOther")]];
+  $("catBar").innerHTML=cats.map(c=>'<button data-cat="'+c[0]+'" class="'+(catFilter===c[0]?"on":"")+'">'+esc(c[1])+"</button>").join("");
+  $("catBar").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{catFilter=b.dataset.cat;renderCatBar();renderDests()}));
+}
+function renderPickBar(){
+  const names=sel.dests.map(id=>{const d=findDest(id);return d?destName(d):id});
+  $("pickBar").innerHTML="🗳️ "+esc(t("picked"))+" "+sel.dests.length+" "+esc(t("ofTwo"))+(names.length?" — "+esc(names.join(" + ")):"")+"<br><small style='color:var(--mut)'>"+esc(t("choose2"))+"</small>";
+}
 function renderDests(){
-  $("destList").innerHTML=CFG.destinations.map((d,i)=>{
-    const tot=destTotal(d),isSel=sel.dest===d.id;
+  slideTimers.forEach(clearInterval);slideTimers=[];
+  const list=CFG.destinations.filter(d=>catFilter==="all"||(d.cat||"other")===catFilter);
+  $("destList").innerHTML=list.map((d,i)=>{
+    const tot=destTotal(d),rank=sel.dests.indexOf(d.id),isSel=rank>=0;
+    const photos=(PHOTOS[d.id]||[]).filter(x=>typeof x==="string"&&x.indexOf("data:image")===0).slice(0,5);
+    const slide=photos.length?'<div class="slideshow" data-slide="'+esc(d.id)+'"><span class="slide-count">📷 1/'+photos.length+'</span><div class="slide-track">'
+      +photos.map(ph=>'<img src="'+ph+'" alt="">').join("")+'</div><div class="slide-dots">'+photos.map((_,pi)=>'<i class="'+(pi===0?"on":"")+'"></i>').join("")+"</div></div>":"";
     return '<div class="dest'+(isSel?" sel":"")+'" data-dest="'+esc(d.id)+'" style="animation-delay:'+(i*0.08)+'s">'
-    +'<div class="top" style="background:'+esc(d.grad||"rgba(255,255,255,.05)")+'"><span class="emo">'+esc(d.emoji||"📍")+'</span>'
+    +slide
+    +'<div class="top" style="background:'+esc(d.grad||"rgba(255,255,255,.05)")+'"><span class="rankbadge">'+(rank+1)+'</span>'
+    +'<span class="catbadge">'+esc(catLabel(d.cat))+(d.location?" · 📍 "+esc(d.location):"")+'</span><br><span class="emo">'+esc(d.emoji||"📍")+'</span>'
     +"<h3>"+esc(destName(d))+"</h3><p class=\"desc\">"+esc(destDesc(d))+"</p>"
-    +'<div class="meta"><span>🛣️ '+esc(t("distance"))+": "+esc(d.distance||"—")+'</span><span>🚗 '+esc(t("travelTime"))+": "+esc(d.time||"—")+"</span></div></div>"
+    +'<div class="meta"><span>🛣️ '+esc(t("distance"))+": "+esc(d.distance||"—")+'</span><span>🚗 '+esc(t("travelTime"))+": "+esc(d.time||"—")+"</span></div>"
+    +(d.map?'<a class="maplink" href="'+esc(d.map)+'" target="_blank" rel="noopener" data-maplink="1">'+esc(t("mapView"))+" ↗</a>":"")
+    +"</div>"
     +'<div class="pricebar"><div><span class="tot">'+money(tot)+'</span><span class="per">'+esc(t("perPerson"))+' · '+esc(t("estTotal"))+'</span></div>'
-    +'<span class="selmark">'+esc(isSel?t("selected"):t("tapToSelect"))+"</span></div>"
+    +'<span class="selmark">'+esc(isSel?t("selected")+" "+(rank+1):t("tapToSelect"))+"</span></div>"
     +'<div class="break"><div class="breakin">'
     +brow(t("entry"),d.entry)+brow(t("transport"),d.transport)+brow(t("food"),d.food)+brow(t("otherCost"),d.other)
     +'<div class="brow tot"><span>'+esc(t("estTotal"))+'</span><span>'+money(tot)+"</span></div>"
     +"</div></div></div>";
   }).join("");
-  document.querySelectorAll(".dest").forEach(el=>el.addEventListener("click",()=>{
-    sel.dest=el.dataset.dest;renderDests();hideErr();
+  document.querySelectorAll(".dest").forEach(el=>el.addEventListener("click",e=>{
+    if(e.target.closest("[data-maplink]")||e.target.closest(".slideshow"))return;
+    const id=el.dataset.dest;const ix=sel.dests.indexOf(id);
+    if(ix>=0)sel.dests.splice(ix,1);
+    else if(sel.dests.length>=2){showErr(t("maxTwo"));return}
+    else sel.dests.push(id);
+    renderDests();hideErr();
   }));
+  document.querySelectorAll(".slideshow").forEach(box=>{
+    const id=box.dataset.slide;const photos=(PHOTOS[id]||[]).slice(0,5);
+    const track=box.querySelector(".slide-track"),dots=box.querySelectorAll(".slide-dots i"),cnt=box.querySelector(".slide-count");
+    let cur=0;const go=n=>{cur=(n+photos.length)%photos.length;track.style.transform="translateX(-"+(cur*100)+"%)";
+      dots.forEach((dt,di)=>dt.classList.toggle("on",di===cur));cnt.textContent="📷 "+(cur+1)+"/"+photos.length};
+    if(photos.length>1&&!reduced)slideTimers.push(setInterval(()=>{if(document.visibilityState==="visible")go(cur+1)},3200+Math.random()*1200));
+    let sx=null;
+    box.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
+    box.addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;
+      if(Math.abs(dx)>40)go(cur+(dx<0?1:-1))},{passive:true});
+    box.addEventListener("click",()=>openLightbox(id,cur));
+  });
+  renderPickBar();
 }
+let lb={id:"",i:0};
+function openLightbox(id,i){lb={id:id,i:i};showLb();$("lightbox").classList.add("show")}
+function showLb(){const photos=(PHOTOS[lb.id]||[]).slice(0,5);if(!photos.length)return;
+  lb.i=(lb.i+photos.length)%photos.length;$("lbImg").src=photos[lb.i];
+  const d=findDest(lb.id);$("lbCap").textContent=(d?destName(d):"")+" · "+(lb.i+1)+"/"+photos.length}
+$("lbClose").addEventListener("click",()=>$("lightbox").classList.remove("show"));
+$("lbPrev").addEventListener("click",e=>{e.stopPropagation();lb.i--;showLb()});
+$("lbNext").addEventListener("click",e=>{e.stopPropagation();lb.i++;showLb()});
+$("lightbox").addEventListener("click",e=>{if(e.target.id==="lightbox")$("lightbox").classList.remove("show")});
+let lbSx=null;
+$("lightbox").addEventListener("touchstart",e=>{lbSx=e.touches[0].clientX},{passive:true});
+$("lightbox").addEventListener("touchend",e=>{if(lbSx===null)return;const dx=e.changedTouches[0].clientX-lbSx;lbSx=null;
+  if(Math.abs(dx)>40){lb.i+=(dx<0?1:-1);showLb()}},{passive:true});
 function originLabel(v,other){
   const map={dorm:t("originDorm"),noodle:t("originNoodle"),tire:t("originTire"),other:t("originOther")};
   let s=map[v]||v||"—";if(v==="other"&&other)s+=" ("+other+")";return s;
@@ -335,7 +415,7 @@ function applyLang(){
   document.documentElement.lang=lang;
   document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n)});
   document.querySelectorAll(".langbar button").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
-  $("fName").placeholder=t("namePh");$("fOriginOther").placeholder=t("originOtherPh");$("fNote").placeholder=t("notePh");
+  $("fName").placeholder=t("namePh");$("fOriginOther").placeholder=t("originOtherPh");$("fNote").placeholder=t("notePh");$("fSuggest").placeholder=t("suggestPh");renderCatBar();
   renderInfo();renderDests();refreshOriginNotes();
   if(!$("confirmCard").classList.contains("hidden"))showConfirm();
   const done=loadDone();if(done&&!$("doneCard").classList.contains("hidden"))showDone(done,false);
@@ -354,11 +434,11 @@ wireOpts("genderBox","gender",false);wireOpts("countBox2","count",true);wireOpts
 function showErr(m){const e=$("formErr");e.textContent=m;e.classList.add("show");e.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"})}
 function hideErr(){$("formErr").classList.remove("show")}
 function gather(){
-  return{name:$("fName").value.trim(),gender:sel.gender,count:sel.count,dest:sel.dest,origin:sel.origin,origin_other:$("fOriginOther").value.trim(),note:$("fNote").value.trim()};
+  return{name:$("fName").value.trim(),gender:sel.gender,count:sel.count,dests:sel.dests.slice(),dest:sel.dests[0]||"",origin:sel.origin,origin_other:$("fOriginOther").value.trim(),suggestion:$("fSuggest").value.trim(),note:$("fNote").value.trim()};
 }
 function validate(g){
   if(!g.name)return t("valName");
-  if(!g.dest)return t("valDest");
+  if(!g.dests||!g.dests.length)return t("valDest");
   if(!g.gender)return t("valGender");
   if(!g.count)return t("valCount");
   if(!g.origin)return t("valOrigin");
@@ -367,15 +447,18 @@ function validate(g){
 }
 $("voteForm").addEventListener("submit",e=>{
   e.preventDefault();const g=gather();const err=validate(g);
-  if(err){showErr(err);if(!g.dest)$("destList").scrollIntoView({behavior:reduced?"auto":"smooth"});return}
+  if(err){showErr(err);if(!g.dests.length)$("destList").scrollIntoView({behavior:reduced?"auto":"smooth"});return}
   hideErr();showConfirm();
 });
+function voteDests(v){return (Array.isArray(v.dests)&&v.dests.length?v.dests:(v.dest?[v.dest]:[]))}
 function sumRows(g){
-  const d=findDest(g.dest);
-  const rows=[[t("sumName"),g.name],[t("sumDest"),d?(d.emoji+" "+destName(d)):g.dest],
-    [t("sumPrice"),d?money(destTotal(d))+" × "+g.count+" = "+money(destTotal(d)*g.count):"—"],
+  const ds=voteDests(g).map(findDest).filter(Boolean);
+  const totEach=ds.reduce((s2,d)=>s2+destTotal(d),0);
+  const rows=[[t("sumName"),g.name],[t("sumDest"),ds.map(d=>d.emoji+" "+destName(d)).join(" + ")||"—"],
+    [t("sumPrice"),ds.map(d=>money(destTotal(d))).join(" / ")+" ("+t("perPerson")+")"],
     [t("sumCount"),g.count+" "+(lang==="my"?"ယောက်":lang==="th"?"คน":"នាក់")],
     [t("sumOrigin"),originLabel(g.origin,g.origin_other)]];
+  if(g.suggestion)rows.push([t("sumSuggest"),g.suggestion]);
   if(g.note)rows.push([t("noteLabel"),g.note]);
   return rows.map(r=>'<div class="sumrow"><b>'+esc(r[0])+"</b><span>"+esc(r[1])+"</span></div>").join("");
 }
@@ -407,7 +490,7 @@ async function submitVote(){
   const g=gather();const btn=$("confirmBtn");btn.disabled=true;btn.textContent=t("sending");
   try{
     const id=await deterministicId(g.name);
-    const payload={name:g.name,gender:g.gender,count:g.count,dest:g.dest,origin:g.origin,origin_other:g.origin==="other"?g.origin_other:"",note:g.note,lang:lang,ts:new Date().toISOString()};
+    const payload={name:g.name,gender:g.gender,count:g.count,dests:g.dests,dest:g.dests[0]||"",origin:g.origin,origin_other:g.origin==="other"?g.origin_other:"",suggestion:g.suggestion,note:g.note,lang:lang,ts:new Date().toISOString()};
     if(TEST)payload.test=true;
     const res=await fetch(SB_URL+"/rest/v1/app_events",{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},
       body:JSON.stringify({id:id,device_id:deviceId(),event:"newyear_vote_2027:"+JSON.stringify(payload),app_version:"newyear-web-v1"})});
@@ -429,17 +512,17 @@ function showAlready(g){
   $("fixNameBtn").addEventListener("click",()=>{c.classList.add("hidden");$("voteForm").classList.remove("hidden");$("fName").focus()});
 }
 function showDone(p,scroll){
-  const d=findDest(p.dest);const c=$("doneCard");
+  const ds=voteDests(p).map(findDest).filter(Boolean);const c=$("doneCard");
   c.innerHTML='<span class="bigemo">🎆</span><h2 class="center" style="font-size:23px">'+esc(t("successTitle"))+'</h2>'
-    +(d?'<p class="center" style="font-size:19px;font-weight:800;margin-top:8px">'+esc(d.emoji+" "+destName(d))+'</p><div class="doneprice">'+money(destTotal(d))+'</div><p class="center" style="color:var(--mut);font-size:13px">'+esc(t("perPerson"))+" · "+esc(t("estTotal"))+"</p>":"")
+    +(ds.length?'<p class="center" style="font-size:19px;font-weight:800;margin-top:8px">'+esc(ds.map(d=>d.emoji+" "+destName(d)).join(" + "))+'</p><div class="doneprice">'+esc(ds.map(d=>money(destTotal(d))).join(" / "))+'</div><p class="center" style="color:var(--mut);font-size:13px">'+esc(t("perPerson"))+" · "+esc(t("estTotal"))+"</p>":"")
     +'<p class="center" style="color:#d6dcf5;line-height:1.75;margin:14px 0">'+esc(t("successMsg"))+"</p>"
-    +sumRows({name:p.name,dest:p.dest,count:p.count,origin:p.origin,origin_other:p.origin_other,note:p.note})
+    +sumRows({name:p.name,dests:voteDests(p),count:p.count,origin:p.origin,origin_other:p.origin_other,suggestion:p.suggestion,note:p.note})
     +'<div class="center"><button class="linkbtn" id="regOtherBtn">'+esc(t("registerOther"))+"</button></div>";
   c.classList.remove("hidden");$("voteForm").classList.add("hidden");$("confirmCard").classList.add("hidden");
   if(scroll)c.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
   $("regOtherBtn").addEventListener("click",()=>{
     localStorage.removeItem("ny_done");c.classList.add("hidden");
-    $("fName").value="";$("fNote").value="";$("fOriginOther").value="";
+    $("fName").value="";$("fNote").value="";$("fSuggest").value="";$("fOriginOther").value="";sel.dests=[];renderDests();
     $("voteForm").classList.remove("hidden");$("voteForm").scrollIntoView({behavior:reduced?"auto":"smooth"});
   });
 }
@@ -448,13 +531,22 @@ $("shareBtn").addEventListener("click",async()=>{
   if(navigator.share){try{await navigator.share({title:document.title,url:url});return}catch(e){}}
   try{await navigator.clipboard.writeText(url);$("shareBtn").textContent=t("copied")}catch(e){prompt("Link:",url)}
 });
+function mergeDests(saved){
+  if(!Array.isArray(saved)||!saved.length)return JSON.parse(JSON.stringify(DEFAULT_DESTS));
+  const byId={};saved.forEach(d=>{if(d&&d.id)byId[d.id]=d});
+  const merged=DEFAULT_DESTS.map(def=>Object.assign({},def,byId[def.id]||{}));
+  saved.forEach(d=>{if(d&&d.id&&!DEFAULT_DESTS.some(x=>x.id===d.id))merged.push(d)});
+  return merged;
+}
 async function loadConfig(){
   try{
-    const res=await fetch(SB_URL+"/rest/v1/app_config?select=key,value&key=eq.newyear_trip",{headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY}});
+    const res=await fetch(SB_URL+"/rest/v1/app_config?select=key,value&key=in.(newyear_trip,newyear_photos)",{headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY}});
     if(res.ok){const rows=await res.json();
-      if(rows.length){const v=JSON.parse(rows[0].value);
-        if(v&&typeof v==="object"){CFG.date=v.date||CFG.date;CFG.time=v.time||"";CFG.meeting=v.meeting||"";CFG.note=v.note||"";
-          if(Array.isArray(v.destinations)&&v.destinations.length)CFG.destinations=v.destinations;}}}
+      rows.forEach(row=>{try{const v=JSON.parse(row.value);
+        if(row.key==="newyear_trip"&&v&&typeof v==="object"){CFG.date=v.date||CFG.date;CFG.time=v.time||"";CFG.meeting=v.meeting||"";CFG.note=v.note||"";
+          CFG.destinations=mergeDests(v.destinations);}
+        if(row.key==="newyear_photos"&&v&&typeof v==="object")PHOTOS=v;
+      }catch(e){}});}
   }catch(e){}
   applyLang();tickCountdown();
   const done=loadDone();if(done)showDone(done,false);
@@ -513,10 +605,12 @@ $("aLoginBtn").addEventListener("click",async()=>{
 });
 async function aLoadAll(){
   await loadConfigAdmin();
-  const [vr,er]=await Promise.all([
+  const [vr,er,pr]=await Promise.all([
     aFetch("/rest/v1/app_events?select=id,device_id,event,created_at&event=like.newyear_vote_2027:*&order=created_at.asc"),
-    aFetch("/rest/v1/app_config?select=key,value&key=eq.newyear_excluded")
+    aFetch("/rest/v1/app_config?select=key,value&key=eq.newyear_excluded"),
+    aFetch("/rest/v1/app_config?select=key,value&key=eq.newyear_photos")
   ]);
+  if(pr.ok){const prows=await pr.json();if(prows.length){try{PHOTOS=JSON.parse(prows[0].value)||{}}catch(e){}}}
   const rows=vr.ok?await vr.json():[];
   const seen=new Set();aVotes=[];
   rows.forEach(r=>{if(seen.has(r.id))return;seen.add(r.id);
@@ -531,7 +625,7 @@ async function loadConfigAdmin(){
     if(res.ok){const rows=await res.json();
       if(rows.length){const v=JSON.parse(rows[0].value);
         if(v&&typeof v==="object"){CFG.date=v.date||CFG.date;CFG.time=v.time||"";CFG.meeting=v.meeting||"";CFG.note=v.note||"";
-          if(Array.isArray(v.destinations)&&v.destinations.length)CFG.destinations=v.destinations;}}}
+          CFG.destinations=mergeDests(v.destinations);}}}
   }catch(e){if(e.message==="auth")throw e}
   fillSettings();
 }
@@ -551,17 +645,19 @@ function aRender(){
     +'<div class="stat"><b>🙋‍♂️ '+male+' / 🙋‍♀️ '+female+'</b><small>ကျား / မ</small></div>'
     +'<div class="stat"><b>'+pickupPeople+'</b><small>🚗 ကြိုရမည့်လူ</small></div>';
   const byDest=CFG.destinations.map(d=>{
-    const dv=vs.filter(v=>v.dest===d.id);
+    const dv=vs.filter(v=>voteDests(v).includes(d.id));
     return{d:d,regs:dv.length,people:dv.reduce((s,v)=>s+Number(v.count||1),0)};
   });
   const maxP=Math.max(1,...byDest.map(x=>x.people));
   const winP=Math.max(0,...byDest.map(x=>x.people));
   $("aChart").innerHTML=byDest.map(x=>{
-    const pct=people?Math.round(x.people/people*100):0;
+    const pct=vs.length?Math.round(x.regs/vs.length*100):0;
     const win=x.people===winP&&winP>0;
     return '<div class="bar-row'+(win?" win":"")+'"><div class="bl"><span>'+esc(destLabelMy(x.d.id))+(win?" 🏆":"")+'</span><span>'+x.regs+" စာရင်း · "+x.people+" ယောက် ("+pct+"%)</span></div>"
       +'<div class="bar"><i style="width:'+Math.round(x.people/maxP*100)+'%"></i></div></div>';
   }).join("");
+  const sugs=vs.filter(v=>v.suggestion);
+  $("aSuggest").innerHTML=sugs.length?sugs.map(v=>'<div class="sumrow"><b>'+esc(v.name)+"</b><span>"+esc(v.suggestion)+"</span></div>").join(""):'<p style="color:var(--mut)">အကြံပြုချက် မရှိသေးပါ။</p>';
   $("aPickup").innerHTML=pickup.length
     ?pickup.map(v=>'<div class="sumrow"><b>'+esc(originLabelMy(v))+"</b><span>"+esc(v.name)+" × "+Number(v.count||1)+"</span></div>").join("")
       +'<div class="sumrow"><b>စုစုပေါင်း</b><span>'+pickup.length+" စာရင်း · "+pickupPeople+" ယောက်</span></div>"
@@ -569,7 +665,7 @@ function aRender(){
   $("aTable").innerHTML=vs.map((v,i)=>{
     const tag=(v.test?" 🧪test":"")+(aExcluded.includes(v._id)?" 🗑️ဖျက်ထား":"");
     return "<tr><td>"+(i+1)+"</td><td>"+esc(v.name)+esc(tag)+"</td><td>"+(v.gender==="male"?"ကျား":v.gender==="female"?"မ":"—")+"</td><td>"+Number(v.count||1)+"</td><td>"
-      +esc(destLabelMy(v.dest))+"</td><td>"+esc(originLabelMy(v))+"</td><td>"+esc(v.note||"")+"</td><td>"
+      +esc(voteDests(v).map(destLabelMy).join(" + "))+"</td><td>"+esc(originLabelMy(v))+"</td><td>"+esc([v.suggestion,v.note].filter(Boolean).join(" · "))+"</td><td>"
       +esc(v._at?new Date(v._at).toLocaleString():"")+'</td><td><button class="abtn danger" data-del="'+esc(v._id)+'">ဖျက်</button></td></tr>';
   }).join("")||'<tr><td colspan="9" style="color:var(--mut)">မဲစာရင်း မရှိသေးပါ။</td></tr>';
   document.querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click",()=>aDelete(b.dataset.del)));
@@ -591,9 +687,9 @@ function csvCell(s){return '"'+String(s==null?"":s).replace(/"/g,'""')+'"'}
 $("aCsv").addEventListener("click",()=>{
   const vs=visibleVotes();
   let out="﻿နာမည်,ကျား/မ,လူဦးရေ,နေရာ,လာမည့်နေရာ,မှတ်ချက်,အချိန်\n";
-  vs.forEach(v=>{out+=[v.name,v.gender==="male"?"ကျား":"မ",v.count||1,destLabelMy(v.dest),originLabelMy(v),v.note||"",v._at||""].map(csvCell).join(",")+"\n"});
+  vs.forEach(v=>{out+=[v.name,v.gender==="male"?"ကျား":"မ",v.count||1,voteDests(v).map(destLabelMy).join(" + "),originLabelMy(v),[v.suggestion,v.note].filter(Boolean).join(" · "),v._at||""].map(csvCell).join(",")+"\n"});
   out+="\nမဲရလဒ်\n";
-  CFG.destinations.forEach(d=>{const dv=vs.filter(v=>v.dest===d.id);
+  CFG.destinations.forEach(d=>{const dv=vs.filter(v=>voteDests(v).includes(d.id));
     out+=[destLabelMy(d.id),dv.length+" စာရင်း",dv.reduce((s,v)=>s+Number(v.count||1),0)+" ယောက်"].map(csvCell).join(",")+"\n"});
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([out],{type:"text/csv;charset=utf-8"}));
   a.download="newyear-votes.csv";a.click();URL.revokeObjectURL(a.href);
@@ -601,24 +697,52 @@ $("aCsv").addEventListener("click",()=>{
 $("aCopy").addEventListener("click",async()=>{
   const vs=visibleVotes();const people=vs.reduce((s,v)=>s+Number(v.count||1),0);
   let txt="🎆 နှစ်သစ်ခရီး မဲရလဒ်\nမဲပေးသူ "+vs.length+" စာရင်း · လူ "+people+" ယောက်\n";
-  CFG.destinations.forEach(d=>{const dv=vs.filter(v=>v.dest===d.id);
+  CFG.destinations.forEach(d=>{const dv=vs.filter(v=>voteDests(v).includes(d.id));
     txt+=destLabelMy(d.id)+" — "+dv.length+" စာရင်း · "+dv.reduce((s,v)=>s+Number(v.count||1),0)+" ယောက်\n"});
   txt+="\n🗳️ စာရင်း\n";
-  vs.forEach((v,i)=>{txt+=(i+1)+". "+v.name+" ("+(v.gender==="male"?"ကျား":"မ")+" ×"+(v.count||1)+") → "+destLabelMy(v.dest)+" · "+originLabelMy(v)+(v.note?" · "+v.note:"")+"\n"});
+  vs.forEach((v,i)=>{txt+=(i+1)+". "+v.name+" ("+(v.gender==="male"?"ကျား":"မ")+" ×"+(v.count||1)+") → "+voteDests(v).map(destLabelMy).join(" + ")+" · "+originLabelMy(v)+((v.suggestion||v.note)?" · "+[v.suggestion,v.note].filter(Boolean).join(" · "):"")+"\n"});
   const pickup=vs.filter(v=>v.origin&&v.origin!=="dorm");
   if(pickup.length){txt+="\n🚗 ကားကြိုပို့\n";pickup.forEach(v=>{txt+="- "+v.name+" ×"+(v.count||1)+" · "+originLabelMy(v)+"\n"})}
   try{await navigator.clipboard.writeText(txt);$("aMsg").textContent="✅ စာရင်း ကူးပြီးပါပြီ။"}
   catch(e){prompt("ကူးယူပါ:",txt)}
 });
 /* settings editor */
-const DEST_FIELDS=[["emoji","Emoji","text"],["name_my","နာမည် (မြန်မာ)","text"],["name_th","နာမည် (ထိုင်း)","text"],["name_km","နာမည် (ကမ္ဘောဒီးယား)","text"],
+const DEST_FIELDS=[["emoji","Emoji","text"],["cat","အမျိုးအစား (temple/beach/other)","text"],["location","နေရာ/မြို့ (location)","text"],["map","🗺️ Map link","text"],["name_my","နာမည် (မြန်မာ)","text"],["name_th","နာမည် (ထိုင်း)","text"],["name_km","နာမည် (ကမ္ဘောဒီးယား)","text"],
 ["desc_my","ဖော်ပြချက် (မြန်မာ)","area"],["desc_th","ဖော်ပြချက် (ထိုင်း)","area"],["desc_km","ဖော်ပြချက် (ကမ္ဘောဒီးယား)","area"],
 ["distance","အကွာအဝေး","text"],["time","ကားမောင်းချိန်","text"],
 ["entry","🎟️ ဝင်ကြေး ฿","num"],["transport","🚌 ကားခ ฿","num"],["food","🍽️ အစားအသောက် ฿","num"],["other","🧺 အခြား ฿","num"]];
+function compressPhoto(file){
+  return new Promise((resolve,reject)=>{
+    const url=URL.createObjectURL(file);const img=new Image();
+    img.onload=()=>{URL.revokeObjectURL(url);let scale=Math.min(1,900/img.naturalWidth);let dataUrl="";
+      for(let a=0;a<8;a++){const w=Math.max(1,Math.round(img.naturalWidth*scale)),h=Math.max(1,Math.round(img.naturalHeight*scale));
+        const cv2=document.createElement("canvas");cv2.width=w;cv2.height=h;cv2.getContext("2d").drawImage(img,0,0,w,h);
+        let q=0.82;dataUrl=cv2.toDataURL("image/jpeg",q);
+        while(dataUrl.length>120*1024&&q>0.3){q-=0.12;dataUrl=cv2.toDataURL("image/jpeg",q)}
+        if(dataUrl.length<=120*1024)break;scale*=0.75}
+      resolve(dataUrl)};
+    img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("image"))};
+    img.src=url;
+  });
+}
+function renderPhotoGrid(di){
+  const d=CFG.destinations[di];const grid=$("phgrid"+di);if(!grid)return;
+  const photos=PHOTOS[d.id]||[];
+  $("phcnt"+di).textContent=photos.length;
+  grid.innerHTML=photos.map((ph,pi)=>'<div class="ph"><img src="'+ph+'" alt=""><button data-phdel="'+di+":"+pi+'" title="ဖျက်">✕</button></div>').join("")
+    ||'<small style="color:var(--mut)">ပုံ မရှိသေးပါ</small>';
+  grid.querySelectorAll("[data-phdel]").forEach(b=>b.addEventListener("click",()=>{
+    const parts=b.dataset.phdel.split(":");PHOTOS[d.id].splice(Number(parts[1]),1);renderPhotoGrid(di);renderDests();
+  }));
+}
 function fillSettings(){
   $("sDate").value=CFG.date||"";$("sTime").value=CFG.time||"";$("sMeeting").value=CFG.meeting||"";$("sNote").value=CFG.note||"";
   $("sDests").innerHTML=CFG.destinations.map((d,di)=>
     '<div class="destedit"><h4>'+esc(d.emoji||"📍")+" "+esc(d.name_my||d.id)+' <small style="color:var(--mut)">(id: '+esc(d.id)+')</small> · စုစုပေါင်း <span id="stot'+di+'">'+money(destTotal(d))+"</span></h4>"
+    +'<div class="frow"><label>📷 ပုံများ (အများဆုံး ၅ ပုံ) — <span id="phcnt'+di+'">'+((PHOTOS[d.id]||[]).length)+'</span>/5</label>'
+    +'<div class="photogrid" id="phgrid'+di+'"></div>'
+    +'<input type="file" accept="image/*" multiple id="phfile'+di+'" style="width:100%;color:var(--ink)">'
+    +'<small style="color:var(--mut)">ပုံရွေးပြီး အောက်က Save နှိပ်မှ user တွေ မြင်ရမယ်။ ပုံတစ်ပုံ ~120KB ထိ အလိုအလျောက် ချုံ့ပေးတယ်။</small></div>'
     +'<div class="fgrid">'+DEST_FIELDS.map(f=>{
       const id="sf_"+di+"_"+f[0];
       const input=f[2]==="area"
@@ -627,6 +751,14 @@ function fillSettings(){
       return '<div class="frow"><label>'+esc(f[1])+"</label>"+input+"</div>";
     }).join("")+"</div></div>"
   ).join("");
+  CFG.destinations.forEach((d,di)=>{renderPhotoGrid(di);
+    $("phfile"+di).addEventListener("change",async e=>{
+      const files=[...e.target.files];e.target.value="";
+      PHOTOS[d.id]=PHOTOS[d.id]||[];
+      for(const f of files){if(PHOTOS[d.id].length>=5){alert("ပုံ ၅ ပုံပဲ ထည့်လို့ရပါတယ်");break}
+        try{PHOTOS[d.id].push(await compressPhoto(f))}catch(err){alert("ပုံဖတ်မရပါ")}}
+      renderPhotoGrid(di);renderDests();
+    });});
   document.querySelectorAll(".snum").forEach(inp=>inp.addEventListener("input",()=>{
     const di=inp.dataset.di;let tot=0;
     ["entry","transport","food","other"].forEach(k=>{tot+=Number($("sf_"+di+"_"+k).value||0)});
@@ -643,10 +775,16 @@ $("sSave").addEventListener("click",async()=>{
       return nd;
     });
     const cfg={date:$("sDate").value,time:$("sTime").value.trim(),meeting:$("sMeeting").value.trim(),note:$("sNote").value.trim(),destinations:dests};
+    const photoJson=JSON.stringify(PHOTOS);
+    if(photoJson.length>2600*1024)throw new Error("ပုံတွေ စုစုပေါင်း ကြီးလွန်းတယ် ("+Math.round(photoJson.length/1024)+"KB) — ပုံအချို့ ဖျက်ပါ");
     const res=await aFetch("/rest/v1/app_config?on_conflict=key",{method:"POST",
       headers:Object.assign(aHeaders(true),{Prefer:"resolution=merge-duplicates"}),
       body:JSON.stringify({key:"newyear_trip",value:JSON.stringify(cfg)})});
     if(!res.ok)throw new Error("http "+res.status);
+    const res2=await aFetch("/rest/v1/app_config?on_conflict=key",{method:"POST",
+      headers:Object.assign(aHeaders(true),{Prefer:"resolution=merge-duplicates"}),
+      body:JSON.stringify({key:"newyear_photos",value:photoJson})});
+    if(!res2.ok)throw new Error("photo http "+res2.status);
     CFG=cfg;applyLang();fillSettings();
     $("sMsg").className="msg ok";$("sMsg").textContent="✅ သိမ်းပြီးပါပြီ။ ဧည့်သည်တွေ အသစ်မြင်ရပါမယ်။";
   }catch(e){$("sMsg").className="msg bad";$("sMsg").textContent="❌ သိမ်းမရပါ ("+e.message+")"}
