@@ -322,6 +322,79 @@ function matchJob(text){
  for(const k of Object.keys(JOBS)){for(const n of JOBS[k]){if(n&&s.includes(n.toLowerCase()))return k}}
  return "unassigned";
 }
+/* csv-import-v2: proper CSV roster parser (quoted fields, BOM, header mapping) */
+function parseCsvRows(text){
+ const src=String(text||"").replace(/^\uFEFF/,"");
+ const firstLine=(src.split(/\r?\n/).find(l=>l.trim())||"");
+ let delim=",",best=-1;
+ for(const d of [",",";","\t"]){const n=firstLine.split(d).length-1;if(n>best){best=n;delim=d}}
+ const rows=[];let row=[],field="",inQ=false;
+ for(let i=0;i<src.length;i++){
+  const c=src[i];
+  if(inQ){
+   if(c==='"'){if(src[i+1]==='"'){field+='"';i++}else inQ=false}
+   else field+=c;
+  }else if(c==='"'&&field===""){inQ=true}
+  else if(c===delim){row.push(field);field=""}
+  else if(c==="\n"||c==="\r"){
+   if(c==="\r"&&src[i+1]==="\n")i++;
+   row.push(field);field="";
+   if(row.some(x=>x.trim()!==""))rows.push(row);
+   row=[];
+  }else field+=c;
+ }
+ row.push(field);
+ if(row.some(x=>x.trim()!==""))rows.push(row);
+ return rows;
+}
+function parseCsvRoster(text){
+ const rows=parseCsvRows(text);
+ if(rows.length<2)return null;
+ const norm=s=>String(s||"").trim().toLowerCase().replace(/[\s_\-./()]+/g,"");
+ const SYN={id:["id","employeeid","empid","code","รหัส","รหัสพนักงาน","ဝန်ထမ်းနံပါတ်"],
+  th:["thainame","thai","th","namethai","ชื่อ","ชื่อไทย"],
+  mm:["myanmarname","myanmar","burmesename","burmese","mm","namemyanmar","နာမည်","မြန်မာနာမည်"],
+  en:["englishname","english","en","nameenglish"],
+  name:["name","fullname","ชื่อนามสกุล"],
+  shift:["shift","กะ","ဆိုင်း"],
+  time:["time","worktime","workhours","hours","เวลา","အလုပ်ချိန်"],
+  job:["jobcode","job","position","จุดงาน","တာဝန်"],
+  bus:["bus","busroute","route","สายรถ","ကားလိုင်း"],
+  note:["note","notes","remark","status","หมายเหตุ","မှတ်ချက်"]};
+ let headIdx=-1,col={};
+ for(let i=0;i<Math.min(rows.length,5);i++){
+  const cells=rows[i].map(norm);const m={};
+  for(const key of Object.keys(SYN)){const j=cells.findIndex(c=>SYN[key].map(norm).includes(c));if(j>=0)m[key]=j}
+  if(m.id!==undefined&&(m.shift!==undefined||m.th!==undefined||m.mm!==undefined||m.en!==undefined||m.name!==undefined)){headIdx=i;col=m;break}
+ }
+ if(headIdx<0)return null;
+ const get=(r,k)=>col[k]!==undefined?String(r[col[k]]||"").trim():"";
+ const out=[];
+ for(let i=headIdx+1;i<rows.length;i++){
+  const r=rows[i];
+  const id=get(r,"id"),th=get(r,"th"),mm=get(r,"mm"),en=get(r,"en"),nm=get(r,"name");
+  if(!id&&!th&&!mm&&!en&&!nm)continue;
+  const shTxt=get(r,"shift");
+  const sh=/(^|[^0-9])2([^0-9]|$)|၂|night|กลางคืน|กะ\s*2|ည/i.test(shTxt)?2:1;
+  const busTxt=get(r,"bus").trim();
+  let bus="";
+  if(/^r$/i.test(busTxt)||/โรงยาง|rubber|ရာဘာ/i.test(busTxt))bus="R";
+  else if(/^p$/i.test(busTxt)||/แพปลา|fish|ငါးဆိပ်/i.test(busTxt))bus="P";
+  const jobTxt=get(r,"job");
+  const job=JOBS[jobTxt]?jobTxt:matchJob(jobTxt);
+  out.push({id:id||("TMP"+(out.length+1)),
+   th:th||(nm&&/[\u0E00-\u0E7F]/.test(nm)?nm:""),
+   mm:mm||(nm&&/[\u1000-\u109F]/.test(nm)?nm:""),
+   en:en||(nm&&!/[\u0E00-\u0E7F\u1000-\u109F]/.test(nm)?nm:""),
+   job,time:get(r,"time")||(sh===1?"06:00-15:00":"16:00-01:00"),
+   bus,shift:sh,note:get(r,"note")});
+ }
+ return out.length?out:null;
+}
+function parseAnyText(text){
+ const csv=parseCsvRoster(text);
+ return (csv&&csv.length)?csv:parseLines(text);
+}
 function parseLines(text){
  const out=[];
  for(let line of text.split(/\r?\n/)){
@@ -345,7 +418,7 @@ function parseLines(text){
 }
 function previewImport(rows,rawText){
  const L=t();pendingImport=rows;
- if(!rows.length){openModal(`<h2>⚠️ ${L.ocrFail}</h2>${rawText?`<label>OCR text</label><textarea rows="8" id="rawTxt">${esc(rawText)}</textarea><div class="row"><button class="btn" onclick="previewImport(parseLines($('rawTxt').value))">${L.parse}</button></div>`:""}<div class="row"><button class="btn2" onclick="closeModal()">${L.cancel}</button></div>`);return}
+ if(!rows.length){openModal(`<h2>⚠️ ${L.ocrFail}</h2>${rawText?`<label>OCR text</label><textarea rows="8" id="rawTxt">${esc(rawText)}</textarea><div class="row"><button class="btn" onclick="previewImport(parseAnyText($('rawTxt').value))">${L.parse}</button></div>`:""}<div class="row"><button class="btn2" onclick="closeModal()">${L.cancel}</button></div>`);return}
  const exist=new Set(DB.workers.map(w=>w.id));
  const rowsHtml=rows.map((w,i)=>`<tr>
   <td><input value="${esc(w.id)}" onchange="pendingImport[${i}].id=this.value" style="width:76px">${exist.has(w.id)?'<span class="badge">↻</span>':'<span class="badge" style="color:var(--green)">＋</span>'}</td>
@@ -353,14 +426,18 @@ function previewImport(rows,rawText){
   <td><select onchange="pendingImport[${i}].job=this.value">${jobOptions(w.job)}</select></td>
   <td><select onchange="pendingImport[${i}].shift=+this.value"><option value="1" ${w.shift===1?"selected":""}>1</option><option value="2" ${w.shift===2?"selected":""}>2</option></select></td>
   <td><button class="btn2" onclick="pendingImport.splice(${i},1);previewImport(pendingImport)">✕</button></td></tr>`).join("");
+ const s1=rows.filter(w=>w.shift===1).length,s2=rows.filter(w=>w.shift===2).length;
+ const bR=rows.filter(w=>w.bus==="R").length,bP=rows.filter(w=>w.bus==="P").length;
+ const upd=rows.filter(w=>exist.has(w.id)).length;
  openModal(`<h2>👀 ${L.preview} (${rows.length})</h2>
+ <div class="warn">☀️ ${L.s1}: <b>${s1}</b> • 🌙 ${L.s2}: <b>${s2}</b> • 🚌 R: <b>${bR}</b> • ⛵ P: <b>${bP}</b> • ↻ ${upd} / ＋ ${rows.length-upd}</div>
  <div class="warn">${L.applyHint}</div>
  <div style="overflow:auto"><table><tr><th>ID</th><th>Name</th><th>${L.job}</th><th>Shift</th><th></th></tr>${rowsHtml}</table></div>
  <label><input type="checkbox" id="rmMissing" style="width:auto"> ${L.removeMissing} / ${L.keepMissing}</label>
  <div class="row"><button class="btn" onclick="applyImport()">${L.apply}</button>
  <button class="btn2" onclick="closeModal()">${L.cancel}</button></div>`);
 }
-function setImpName(i,v){const w=pendingImport[i];w.th=/[\u0E00-\u0E7F]/.test(v)?v:"";w.mm=/[\u1000-\u109F]/.test(v)?v:"";w.en=(!w.th&&!w.mm)?v:""}
+function setImpName(i,v){const w=pendingImport[i];if(/[\u0E00-\u0E7F]/.test(v))w.th=v;else if(/[\u1000-\u109F]/.test(v))w.mm=v;else w.en=v}
 function applyImport(){
  const rows=pendingImport||[];const rm=$("rmMissing")&&$("rmMissing").checked;
  const ids=new Set(rows.map(w=>w.id));
@@ -375,7 +452,7 @@ function applyImport(){
 function pasteModal(){
  const L=t();
  openModal(`<h2>📋 ${L.pasteImport}</h2><textarea id="pasteTxt" rows="10" placeholder="${esc(L.pastePh)}"></textarea>
- <div class="row"><button class="btn" onclick="previewImport(parseLines($('pasteTxt').value))">${L.parse}</button>
+ <div class="row"><button class="btn" onclick="previewImport(parseAnyText($('pasteTxt').value))">${L.parse}</button>
  <button class="btn2" onclick="$('jsonFile').click()">⬆️ JSON/CSV</button>
  <button class="btn2" onclick="closeModal()">${L.cancel}</button></div>`);
 }
@@ -480,7 +557,7 @@ $("jsonFile").onchange=async e=>{
   if(d.workers&&d.att){DB={workers:d.workers,att:d.att,pin:DB.pin||d.pin||"1234"};save();closeModal();render();toast(t().saved);return}
   if(Array.isArray(d)){previewImport(d.map((w,i)=>({id:String(w.id||("TMP"+(i+1))),th:w.th||"",mm:w.mm||"",en:w.en||w.name||"",job:JOBS[w.job]?w.job:matchJob(w.job||""),time:w.time||"",bus:w.bus||"",shift:w.shift===2?2:1,note:w.note||""})));return}
   throw 0;
- }catch(_){previewImport(parseLines(txt),txt)}
+ }catch(_){previewImport(parseAnyText(txt),txt)}
 };
 render();
 </script>
