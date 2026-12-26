@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="my"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>အလုပ်သမားစာရင်း — Betagro Roster</title>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0A0A12;--card:#151522;--card2:#1D1D2E;--line:#2A2A40;--text:#F5F5FA;--muted:#9A9AB5;--amber:#FFB020;--violet:#A78BFA;--pink:#FF5C8A;--green:#34D399;--cyan:#22D3EE;--red:#F87171}
+body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#2a1a4a 0,transparent 60%),radial-gradient(700px 400px at 0 0,#0a2a33 0,transparent 55%),var(--bg);color:var(--text);font-family:system-ui,'Noto Sans Myanmar',sans-serif;min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 110px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.92)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+.hero{background:linear-gradient(135deg,#3b1d6e,#7c2d5e 55%,#b45309);border-radius:22px;padding:20px;animation:fadeUp .5s both;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.hero h1{margin:0;font-size:26px}.hero p{margin:6px 0 0;color:#ffe9c9;font-size:14px}
+.langs{display:flex;gap:6px;margin-top:14px}
+.langs button,.chip{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer}
+.langs button.on{background:#fff;color:#3b1d6e;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center;animation:fadeUp .5s both}
+.stat b{font-size:24px;display:block}.stat span{color:var(--muted);font-size:12px}
+.tabs{display:flex;gap:8px;margin:10px 0}
+.tabs button{flex:1;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:16px;font-weight:700;cursor:pointer;transition:.2s}
+.tabs button.on{background:linear-gradient(135deg,var(--amber),var(--pink));color:#1a0f00;border:none;animation:pop .3s}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+input,select,textarea{background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px;font-size:15px;width:100%}
+.search{flex:1;min-width:160px}.date{width:auto}
+.chip{background:var(--card);color:var(--muted);border:1px solid var(--line)}
+.chip.on{background:var(--violet);color:#160b2e;font-weight:700;border:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0;animation:fadeUp .35s both}
+.wname{font-size:17px;font-weight:700}.wsub{color:var(--muted);font-size:13px;margin-top:2px}
+.badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;margin-left:6px;background:var(--card2);color:var(--amber)}
+.stbtns{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.stbtns button{flex:1;min-width:56px;padding:10px 2px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--muted);font-size:13px;cursor:pointer;transition:.15s}
+.stbtns button.on{color:#0b0b14;font-weight:800;animation:pop .25s;border:none}
+.btn{background:linear-gradient(135deg,var(--amber),var(--pink));color:#1a0f00;border:none;border-radius:14px;padding:13px 18px;font-size:15px;font-weight:800;cursor:pointer}
+.btn2{background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:14px;cursor:pointer}
+.btn:disabled{opacity:.5}
+.fab{position:fixed;right:16px;bottom:18px;z-index:30;display:flex;flex-direction:column;gap:10px}
+.fab button{width:60px;height:60px;border-radius:50%;border:none;font-size:26px;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;z-index:50;overflow:auto;padding:16px}
+.modal.open{display:block}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:22px;max-width:640px;margin:24px auto;padding:20px;animation:fadeUp .3s both}
+.sheet h2{margin:0 0 12px}.sheet label{font-size:13px;color:var(--muted);display:block;margin:12px 0 5px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:7px 5px;text-align:left;vertical-align:top}
+td input,td select{padding:7px;font-size:13px;border-radius:8px}
+.progress{height:10px;background:var(--card2);border-radius:99px;overflow:hidden;margin:10px 0}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .3s}
+.note{color:var(--muted);font-size:13px;line-height:1.55}
+.warn{background:#3a2410;border:1px solid #7c4a12;color:#ffd9a0;border-radius:14px;padding:12px;font-size:13px;line-height:1.55;margin:10px 0}
+.ok{background:#0d2b21;border:1px solid #14532d;color:#a7f3d0;border-radius:14px;padding:12px;font-size:13px;margin:10px 0}
+img.preview{width:100%;border-radius:14px;margin:10px 0}
+.empty{text-align:center;color:var(--muted);padding:44px 16px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#fff;color:#111;padding:12px 20px;border-radius:999px;font-weight:700;display:none;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:22px}}
+</style></head><body>
+<div class="wrap">
+ <div class="hero">
+  <h1 id="hTitle">👷 အလုပ်သမားစာရင်း</h1>
+  <p id="hSub">Betagro • နခွန်ပထုံ ဝက်သတ်ရုံ</p>
+  <div class="langs">
+   <button data-lang="mm" class="on">မြန်မာ</button><button data-lang="th">ไทย</button><button data-lang="en">English</button>
+   <span style="flex:1"></span><button id="adminBtn">🔐 Admin</button>
+  </div>
+ </div>
+ <div class="stats" id="stats"></div>
+ <div class="tabs">
+  <button id="tab1" class="on"></button><button id="tab2"></button>
+ </div>
+ <div class="row">
+  <input class="search" id="search" type="search">
+  <input class="date" id="datePick" type="date">
+ </div>
+ <div class="row" id="filters"></div>
+ <div class="row">
+  <button class="btn" id="photoBtn">📸 <span data-i="photoImport"></span></button>
+  <button class="btn2" id="pasteBtn">📋 <span data-i="pasteImport"></span></button>
+  <button class="btn2" id="busBtn">🚌 <span data-i="busList"></span></button>
+  <button class="btn2" id="reportBtn">📊 <span data-i="report"></span></button>
+  <button class="btn2" id="shareBtn">📤 <span data-i="share"></span></button>
+ </div>
+ <div id="list"></div>
+ <p class="note" id="footNote"></p>
+</div>
+<div class="fab"><button id="addBtn" style="background:linear-gradient(135deg,#FFB020,#FF5C8A)">＋</button></div>
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<input type="file" id="photoFile" accept="image/*" hidden>
+<input type="file" id="jsonFile" accept=".json,.csv,.txt" hidden>
+
+<script>
+const SB_URL="https://mrsawemgwhxituvomapj.supabase.co";
+const SB_KEY="sb_publishable_xg9RuyiXv8QjPRwh9EHMhQ_Xr0PN8Te";
+const LS="betagro_roster_web_v1";
+const STATUS={present:{c:"#34D399",i:"✅"},absent:{c:"#F87171",i:"❌"},leave:{c:"#FB923C",i:"📄"},off:{c:"#60A5FA",i:"🛏️"},late:{c:"#E879F9",i:"⏰"}};
+const LTYPES=["sick","personal","annual","maternity","other"];
+const JOBS = {
+  lead: ['หัวหน้า', 'ခေါင်းဆောင်', 'Supervisor'],
+  recv: ['รับหมู', 'ဝက်လက်ခံ', 'Pig Receiving'],
+  hangPierce: ['แขวนขา เจาะเอ็น', 'ခြေချိတ် / အရွတ်ဖောက်', 'Leg Hanging & Tendon Piercing'],
+  hang: ['แขวนขา', 'ခြေချိတ်', 'Leg Hanging'],
+  pierce: ['เจาะเอ็น', 'အရွတ်ဖောက်', 'Tendon Piercing'],
+  stick: ['แทงคอ', 'လည်ပင်းထိုး', 'Neck Sticking'],
+  drive: ['ไล่หมู', 'ဝက်မောင်း', 'Pig Driving'],
+  open: ['ผ่าห้อง', 'ဝမ်းခွဲ', 'Belly Opening'],
+  openWhite: ['ผ่าห้องขาว', 'ဝမ်းခွဲ (အဖြူခန်း)', 'Belly Opening (White Room)'],
+  openRed: ['ผ่าห้องแดง', 'ဝမ်းခွဲ (အနီခန်း)', 'Belly Opening (Red Room)'],
+  split: ['ผ่าซาก', 'ကောင်ခွဲ', 'Carcass Splitting'],
+  weight: ['Weight', 'အလေးချိန်', 'Weighing'],
+  scrape: ['ขูดขน', 'အမွေးခြစ်', 'Hair Scraping'],
+  scrapeBody: ['ขูดขนตัว', 'ကိုယ်အမွေးခြစ်', 'Body Hair Scraping'],
+  scrapeHead: ['ขูดขนหัว', 'ခေါင်းအမွေးခြစ်', 'Head Hair Scraping'],
+  scrapeNeck: ['ขูดขนคอ', 'လည်ပင်းအမွေးခြစ်', 'Neck Hair Scraping'],
+  scrapeHeadNeck: ['ขูดขนหัว คอ', 'ခေါင်း/လည်ပင်း အမွေးခြစ်', 'Head & Neck Hair Scraping'],
+  scrapeLegNeck: ['ขูดขนขา คอ', 'ခြေ/လည်ပင်း အမွေးခြစ်', 'Leg & Neck Hair Scraping'],
+  spine: ['ขูดไขสันหลัง', 'ကျောရိုးချဉ်ခြစ်', 'Spinal Cord Scraping'],
+  boilBlood: ['ต้มเลือด', 'သွေးပြုတ်', 'Blood Boiling'],
+  scoop: ['ตักเลือด', 'သွေးခပ်', 'Blood Scooping'],
+  scoopBoiled: ['ตักเลือดต้ม', 'သွေးပြုတ်ခပ်', 'Boiled Blood Scooping'],
+  sepInt: ['แยกไส้', 'အူခွဲ', 'Intestine Separating'],
+  sepRed: ['แยกเครื่องในแดง', 'ကလီစာနီခွဲ', 'Red Offal Separating'],
+  sepSmall: ['แยกไส้อ่อน/ขม', 'အူသိမ် / သည်းခြေ ခွဲ', 'Small Intestine / Bile Separating'],
+  washLarge: ['ล้างไส้ใหญ่', 'အူမကြီးဆေး', 'Large Intestine Washing'],
+  washStomach: ['ล้างกระเพาะ', 'အစာအိမ်ဆေး', 'Stomach Washing'],
+  tearLarge: ['ฉีกไส้ใหญ่', 'အူမကြီးဖြဲ', 'Large Intestine Tearing'],
+  turn: ['กลับไส้', 'အူလှန်', 'Intestine Turning'],
+  strip: ['รีดไส้', 'အူညှစ်', 'Intestine Stripping'],
+  scald: ['ลวกไส้', 'အူရေနွေးဆွတ်', 'Intestine Scalding'],
+  boilInt: ['ต้มไส้', 'အူပြုတ်', 'Intestine Boiling'],
+  cutHead: ['ตัดหัว', 'ခေါင်းဖြတ်', 'Head Cutting'],
+  putHead: ['ใส่หัว', 'ခေါင်းတင်', 'Head Loading'],
+  headCollect: ['เก็บหัวหมู', 'ဝက်ခေါင်းသိမ်း', 'Pig Head Collecting'],
+  pullFat: ['ดึงมันเปลว', 'အဆီဆွဲ', 'Leaf Fat Pulling'],
+  weighFat: ['ชั่งมันเปลว', 'အဆီချိန်', 'Leaf Fat Weighing'],
+  gall: ['ดึงถุงน้ำดี', 'သည်းခြေအိတ်ဆွဲ', 'Gallbladder Removal'],
+  seal: ['ซีล', 'ဆီးလ်ပိတ်', 'Sealing'],
+  offalSet: ['เครื่องในชุด', 'ကလီစာအစုံ', 'Offal Set'],
+  liftRed: ['ยกเครื่องในแดง', 'ကလီစာနီ မ', 'Red Offal Lifting'],
+  packRed: ['บรรจุเครื่องในแดง', 'ကလီစာနီ ထုပ်ပိုး', 'Red Offal Packing'],
+  weighWhite: ['ชั่งของห้องขาว', 'အဖြူခန်း ပစ္စည်းချိန်', 'White Room Weighing'],
+  weighWhiteSeal: ['ชั่งของห้องขาว/ซีล', 'အဖြူခန်းချိန် / ဆီးလ်', 'White Room Weighing / Sealing'],
+  weighRed: ['ชั่งของฝั่งแดง', 'အနီဘက် ပစ္စည်းချိန်', 'Red Side Weighing'],
+  preg: ['ตั้งครรภ์', 'ကိုယ်ဝန်ဆောင် (အလုပ်ပေါ့)', 'Pregnant (Light Duty)'],
+  recvSwap: ['สลับรับหมู', 'ဝက်လက်ခံ (အလှည့်ကျ)', 'Pig Receiving (Rotating)'],
+  packWhite: ['บรรจุเครื่องในขาว', 'ကလီစာဖြူ ထုပ်ပိုး', 'White Offal Packing'],
+  offalHelp: ['ช่วยเครื่องในชุด เคลียร์ของในอ่าง', 'ကလီစာအစုံ အကူ / ပုံးထဲက ပစ္စည်းရှင်း', 'Offal Set Helper / Tub Clearing'],
+  unassigned: ['ยังไม่กำหนดจุดงาน', 'တာဝန် မသတ်မှတ်ရသေး', 'Not yet assigned'],
+};
+const T={
+mm:{title:"👷 အလုပ်သမားစာရင်း",sub:"Betagro • နခွန်ပထုံ ဝက်သတ်ရုံ",s1:"☀️ ဆိုင်း ၁ (မနက်)",s2:"🌙 ဆိုင်း ၂ (ည)",search:"နာမည် သို့ ID ဖြင့်ရှာပါ...",all:"အားလုံး",total:"စုစုပေါင်း",marked:"မှတ်ပြီး",present:"အလုပ်လာ",absent:"အလုပ်ပျက်",leave:"ခွင့်ယူ",off:"နား",late:"နောက်ကျ",photoImport:"ပုံကနေ စာရင်းသွင်း",pasteImport:"စာသား/CSV သွင်း",busList:"ကားလိုင်း",report:"လချုပ် Report",share:"ပို့မည်",busR:"ရာဘာစက်ရုံကား",busP:"ငါးဆိပ်ကား",noBus:"ကိုယ်တိုင်လာ",empty:"ဝန်ထမ်းစာရင်း မရှိသေးပါ — 📸 ပုံကနေ သွင်းပါ၊ ဒါမှမဟုတ် ＋ နှိပ်ပြီး ထည့်ပါ",pin:"Admin PIN ထည့်ပါ",pinWrong:"PIN မှားနေသည်",enter:"ဝင်မည်",cancel:"မလုပ်တော့",save:"သိမ်းမည်",del:"ဖျက်မည်",move:"ဆိုင်းပြောင်း",add:"ဝန်ထမ်းအသစ်",edit:"ပြင်မည်",job:"တာဝန်",time:"အလုပ်ချိန်",bus:"ကားလိုင်း",note:"မှတ်ချက်",ot:"OT",otIn:"OT ဝင်",otOut:"OT ထွက်",leaveType:"ခွင့်အမျိုးအစား",lt:{sick:"ဖျားနာခွင့်",personal:"ကိစ္စခွင့်",annual:"နှစ်ပတ်လည်ခွင့်",maternity:"မီးဖွားခွင့်",other:"အခြား"},preview:"စစ်ဆေးအတည်ပြုရန်",apply:"✅ ဒီစာရင်း အသုံးပြုမည်",applyHint:"ID တူသူက အချက်အလက် အသစ်ဖြစ်မယ်၊ တက်ရောက်မှုမှတ်တမ်း မပျက်ဘူး။ စာရင်းအသစ်ထဲ မပါသူတွေကို ဖျက်မလား ရွေးပါ။",removeMissing:"မပါသူတွေ ဖျက်မည်",keepMissing:"မပါသူတွေ ထားမည်",ocrWait:"ပုံကို ဖတ်နေသည်...",ocrFail:"ပုံကနေ စာဖတ်မရပါ — ပုံကြည်လင်အောင် ပြန်ရိုက်ပါ၊ ဒါမှမဟုတ် Gemini key ထည့်ပြီး စမ်းပါ",geminiKey:"Gemini API key (ဒီဖုန်းထဲမှာပဲ သိမ်း)",geminiHint:"Key ထည့်ထားရင် ပုံကို AI နဲ့ ပိုတိကျစွာ ဖတ်မယ်။ Key ကို ဘယ်သူ့ဆီမှ မပို့ပါနဲ့။",useGemini:"AI နဲ့ ဖတ်မည်",useOcr:"OCR နဲ့ ဖတ်မည်",pastePh:"စာရင်းစာသား paste လုပ်ပါ — တစ်ကြောင်း တစ်ယောက်: ID နာမည် တာဝန် ဆိုင်း\nဥပမာ: 1001 Somchai รับหมู 1",parse:"ဖတ်မည်",backup:"Backup ထုတ်",restore:"Backup/JSON/CSV သွင်း",cloudSave:"☁️ Cloud သိမ်း (Owner login)",cloudLoad:"☁️ Cloud ကနေ ယူ",email:"Owner Gmail",password:"Password",login:"Login",saved:"သိမ်းပြီးပါပြီ ✅",foot:"ဒေတာက ဒီဖုန်း/browser ထဲမှာ သိမ်းထားတယ်။ ဖုန်းအများကြီး မျှသုံးချင်ရင် Admin → Cloud သိမ်း/ယူ သုံးပါ။",allPresent:"ကျန်သူအားလုံး လာ",csv:"Excel (CSV) ထုတ်",month:"ဒီလ",workDays:"လုပ်ရက်",otHours:"OT နာရီ",riders:"လိုက်မည့်သူ",settings:"Admin ဆက်တင်",newPin:"PIN အသစ်",adminOnly:"Admin သာ လုပ်နိုင်သည် — 🔐 Admin ဝင်ပါ"},
+th:{title:"👷 รายชื่อพนักงาน",sub:"เบทาโกร • โรงฆ่าสุกรนครปฐม",s1:"☀️ กะ 1 (เช้า)",s2:"🌙 กะ 2 (ดึก)",search:"ค้นหาชื่อหรือรหัส...",all:"ทั้งหมด",total:"ทั้งหมด",marked:"เช็คแล้ว",present:"มาทำงาน",absent:"ขาดงาน",leave:"ลา",off:"หยุด",late:"มาสาย",photoImport:"นำเข้าจากรูป",pasteImport:"วางข้อความ/CSV",busList:"สายรถ",report:"รายงานเดือน",share:"ส่ง",busR:"สายรถโรงยาง",busP:"สายรถแพปลา",noBus:"มาเอง",empty:"ยังไม่มีรายชื่อ — นำเข้าจากรูป 📸 หรือกด ＋",pin:"ใส่ PIN แอดมิน",pinWrong:"PIN ไม่ถูกต้อง",enter:"เข้า",cancel:"ยกเลิก",save:"บันทึก",del:"ลบ",move:"ย้ายกะ",add:"เพิ่มพนักงาน",edit:"แก้ไข",job:"จุดงาน",time:"เวลา",bus:"สายรถ",note:"หมายเหตุ",ot:"OT",otIn:"OT เข้า",otOut:"OT ออก",leaveType:"ประเภทลา",lt:{sick:"ลาป่วย",personal:"ลากิจ",annual:"ลาพักร้อน",maternity:"ลาคลอด",other:"อื่นๆ"},preview:"ตรวจสอบก่อนใช้",apply:"✅ ใช้รายชื่อนี้",applyHint:"รหัสเดิมจะอัปเดต ประวัติการเช็คชื่อไม่หาย เลือกว่าจะลบคนที่ไม่อยู่ในรายชื่อใหม่หรือไม่",removeMissing:"ลบคนที่ไม่มี",keepMissing:"เก็บคนที่ไม่มีไว้",ocrWait:"กำลังอ่านรูป...",ocrFail:"อ่านรูปไม่ได้ — ถ่ายให้ชัด หรือใส่ Gemini key",geminiKey:"Gemini API key (เก็บในเครื่องนี้เท่านั้น)",geminiHint:"มี key จะอ่านรูปด้วย AI แม่นกว่า อย่าส่ง key ให้ใคร",useGemini:"อ่านด้วย AI",useOcr:"อ่านด้วย OCR",pastePh:"วางรายชื่อ บรรทัดละคน: รหัส ชื่อ จุดงาน กะ",parse:"อ่าน",backup:"สำรองข้อมูล",restore:"นำเข้าไฟล์",cloudSave:"☁️ บันทึก Cloud",cloudLoad:"☁️ โหลดจาก Cloud",email:"อีเมลเจ้าของ",password:"รหัสผ่าน",login:"เข้าสู่ระบบ",saved:"บันทึกแล้ว ✅",foot:"ข้อมูลเก็บในเครื่องนี้ ใช้ Cloud เพื่อแชร์หลายเครื่อง",allPresent:"ที่เหลือมาทั้งหมด",csv:"ส่งออก CSV",month:"เดือนนี้",workDays:"วันทำงาน",otHours:"ชม. OT",riders:"คนขึ้นรถ",settings:"ตั้งค่าแอดมิน",newPin:"PIN ใหม่",adminOnly:"เฉพาะแอดมิน — กด 🔐"},
+en:{title:"👷 Worker List",sub:"Betagro • Nakhon Pathom Swine Slaughterhouse",s1:"☀️ Shift 1 (Day)",s2:"🌙 Shift 2 (Night)",search:"Search name or ID...",all:"All",total:"Total",marked:"Marked",present:"Present",absent:"Absent",leave:"Leave",off:"Day off",late:"Late",photoImport:"Import from photo",pasteImport:"Paste text/CSV",busList:"Bus routes",report:"Monthly report",share:"Send",busR:"Rubber Factory Bus",busP:"Fish Pier Bus",noBus:"Own transport",empty:"No workers yet — import from a photo 📸 or tap ＋",pin:"Enter Admin PIN",pinWrong:"Wrong PIN",enter:"Login",cancel:"Cancel",save:"Save",del:"Delete",move:"Move shift",add:"Add worker",edit:"Edit",job:"Job",time:"Hours",bus:"Bus",note:"Note",ot:"OT",otIn:"OT start",otOut:"OT end",leaveType:"Leave type",lt:{sick:"Sick",personal:"Personal",annual:"Annual",maternity:"Maternity",other:"Other"},preview:"Review before applying",apply:"✅ Apply this roster",applyHint:"Matching IDs update in place; attendance history is kept. Choose what happens to people missing from the new list.",removeMissing:"Remove missing",keepMissing:"Keep missing",ocrWait:"Reading photo...",ocrFail:"Could not read photo — retake clearly or add a Gemini key",geminiKey:"Gemini API key (this device only)",geminiHint:"With a key, AI reads photos more accurately. Never share your key.",useGemini:"Read with AI",useOcr:"Read with OCR",pastePh:"Paste roster, one per line: ID Name Job Shift",parse:"Parse",backup:"Backup",restore:"Import file",cloudSave:"☁️ Save to Cloud",cloudLoad:"☁️ Load from Cloud",email:"Owner Gmail",password:"Password",login:"Login",saved:"Saved ✅",foot:"Data is stored on this device. Use Cloud to share across phones.",allPresent:"Rest all present",csv:"Export CSV",month:"This month",workDays:"Work days",otHours:"OT hours",riders:"Riders",settings:"Admin settings",newPin:"New PIN",adminOnly:"Admin only — tap 🔐"}};
+let lang=localStorage.getItem(LS+"_lang")||"mm";
+let shift=1, filter="all", admin=false, aToken=null;
+let DB=load();
+function load(){try{return JSON.parse(localStorage.getItem(LS))||{workers:[],att:{},pin:"1234"}}catch(e){return{workers:[],att:{},pin:"1234"}}}
+function save(){localStorage.setItem(LS,JSON.stringify(DB))}
+const $=id=>document.getElementById(id);
+const t=()=>T[lang];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+let date=today();
+function jobName(k){const j=JOBS[k]||JOBS.unassigned;return lang==="th"?j[0]:lang==="en"?j[2]:j[1]}
+function wName(w){return (lang==="th"?w.th:lang==="en"?w.en:w.mm)||w.th||w.mm||w.en||w.id}
+function rec(w){return (DB.att[date]||{})[w.id]||{}}
+function toast(m){const e=$("toast");e.textContent=m;e.style.display="block";setTimeout(()=>e.style.display="none",2200)}
+function openModal(html){$("sheet").innerHTML=html;$("modal").classList.add("open")}
+function closeModal(){$("modal").classList.remove("open")}
+$("modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
+
+function render(){
+ const L=t();
+ document.querySelectorAll(".langs button[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
+ $("hTitle").textContent=L.title;$("hSub").textContent=L.sub;
+ $("tab1").textContent=L.s1;$("tab2").textContent=L.s2;
+ $("tab1").classList.toggle("on",shift===1);$("tab2").classList.toggle("on",shift===2);
+ $("search").placeholder=L.search;$("datePick").value=date;$("footNote").textContent=L.foot;
+ document.querySelectorAll("[data-i]").forEach(e=>e.textContent=L[e.dataset.i]||"");
+ const ws=DB.workers.filter(w=>w.shift===shift);
+ const cnt=s=>ws.filter(w=>rec(w).st===s).length;
+ const marked=ws.filter(w=>rec(w).st).length;
+ $("stats").innerHTML=[[L.total,ws.length,"#FFB020"],[L.marked,marked+"/"+ws.length,"#22D3EE"],[L.present,cnt("present")+cnt("late"),"#34D399"],[L.absent,cnt("absent"),"#F87171"]]
+  .map(x=>`<div class="stat"><b style="color:${x[2]}">${x[1]}</b><span>${x[0]}</span></div>`).join("");
+ const filters=[["all",L.all],["R","🚌 "+L.busR],["P","⛵ "+L.busP],["none","⚪ "+L.all.replace(L.all,"")+"—"]];
+ $("filters").innerHTML=[["all",L.all],["R","🚌 "+L.busR],["P","⛵ "+L.busP],["unmarked","⬜ "+L.marked+" ✗"]]
+  .map(f=>`<button class="chip ${filter===f[0]?"on":""}" onclick="setFilter('${f[0]}')">${f[1]}</button>`).join("")
+  +`<button class="chip" onclick="allPresent()">✅ ${L.allPresent}</button>`;
+ const q=$("search").value.trim().toLowerCase();
+ let list=ws.filter(w=>{
+   if(filter==="R"||filter==="P")return w.bus===filter;
+   if(filter==="unmarked")return !rec(w).st;
+   return true;
+ }).filter(w=>!q||[w.id,w.th,w.mm,w.en].join(" ").toLowerCase().includes(q));
+ if(!DB.workers.length){$("list").innerHTML=`<div class="empty">📋<br><br>${L.empty}</div>`;return}
+ $("list").innerHTML=list.map((w,i)=>{
+  const r=rec(w);
+  const badge=w.bus==="R"?`<span class="badge">🚌 ${L.busR}</span>`:w.bus==="P"?`<span class="badge">⛵ ${L.busP}</span>`:"";
+  const btns=Object.keys(STATUS).map(s=>`<button class="${r.st===s?"on":""}" style="${r.st===s?`background:${STATUS[s].c}`:""}" onclick="mark('${esc(w.id)}','${s}')">${STATUS[s].i} ${L[s]}</button>`).join("");
+  return `<div class="card" style="animation-delay:${Math.min(i*30,300)}ms">
+   <div onclick="detail('${esc(w.id)}')" style="cursor:pointer">
+    <span class="wname">${esc(wName(w))}</span>${badge}
+    <div class="wsub">#${esc(w.id)} • ${esc(jobName(w.job))} • ${esc(w.time||"")}${r.note?" • 📝 "+esc(r.note):""}${r.otIn?" • OT "+esc(r.otIn)+"-"+esc(r.otOut||""):""}</div>
+   </div><div class="stbtns">${btns}</div></div>`;
+ }).join("")||`<div class="empty">—</div>`;
+}
+function setFilter(f){filter=f;render()}
+function mark(id,st){
+ DB.att[date]=DB.att[date]||{};
+ const r=DB.att[date][id]||{};
+ if(r.st===st)delete r.st;else r.st=st;
+ DB.att[date][id]=r;save();render();
+}
+function allPresent(){
+ DB.att[date]=DB.att[date]||{};
+ DB.workers.filter(w=>w.shift===shift).forEach(w=>{const r=DB.att[date][w.id]||{};if(!r.st)r.st="present";DB.att[date][w.id]=r});
+ save();render();toast(t().saved);
+}
+function needAdmin(){if(admin)return true;pinModal();return false}
+function pinModal(){
+ const L=t();
+ openModal(`<h2>🔐 ${L.pin}</h2><input id="pinIn" type="password" inputmode="numeric" placeholder="PIN">
+ <div class="row"><button class="btn" onclick="checkPin()">${L.enter}</button><button class="btn2" onclick="closeModal()">${L.cancel}</button></div>
+ <p class="note">Default PIN: 1234 — ${L.settings} မှာ ပြောင်းပါ</p>`);
+ setTimeout(()=>$("pinIn").focus(),100);
+}
+function checkPin(){
+ if($("pinIn").value===(DB.pin||"1234")){admin=true;$("adminBtn").textContent="👑 Admin ✓";adminModal()}
+ else toast(t().pinWrong);
+}
+function jobOptions(sel){return Object.keys(JOBS).map(k=>`<option value="${k}" ${k===sel?"selected":""}>${esc(jobName(k))}</option>`).join("")}
+function detail(id){
+ const w=DB.workers.find(x=>x.id===id);if(!w)return;const L=t();const r=rec(w);
+ openModal(`<h2>${esc(wName(w))}</h2>
+ <p class="note">#${esc(w.id)} • ${esc(w.th||"")} • ${esc(w.mm||"")} • ${esc(w.en||"")}<br>${esc(jobName(w.job))} • ${esc(w.time||"")}</p>
+ <label>${L.leaveType}</label><select id="dLt">${LTYPES.map(x=>`<option value="${x}" ${r.lt===x?"selected":""}>${L.lt[x]}</option>`).join("")}</select>
+ <label>${L.note}</label><input id="dNote" value="${esc(r.note||"")}">
+ <label>${L.otIn} / ${L.otOut}</label><div class="row"><input id="dOtIn" type="time" value="${esc(r.otIn||"")}"><input id="dOtOut" type="time" value="${esc(r.otOut||"")}"></div>
+ <div class="row"><button class="btn" onclick="saveDetail('${esc(id)}')">${L.save}</button>
+ <button class="btn2" onclick="editWorker('${esc(id)}')">✏️ ${L.edit}</button>
+ <button class="btn2" onclick="moveWorker('${esc(id)}')">🔀 ${L.move}</button>
+ <button class="btn2" onclick="closeModal()">${L.cancel}</button></div>`);
+}
+function saveDetail(id){
+ DB.att[date]=DB.att[date]||{};const r=DB.att[date][id]||{};
+ r.lt=$("dLt").value;r.note=$("dNote").value.trim();r.otIn=$("dOtIn").value;r.otOut=$("dOtOut").value;
+ DB.att[date][id]=r;save();closeModal();render();toast(t().saved);
+}
+function moveWorker(id){if(!needAdmin())return;const w=DB.workers.find(x=>x.id===id);w.shift=w.shift===1?2:1;w.time=w.shift===1?"06:00-15:00":"16:00-01:00";save();closeModal();render();toast(t().saved)}
+function editWorker(id){
+ if(!needAdmin())return;const L=t();const w=id?DB.workers.find(x=>x.id===id):{id:"",th:"",mm:"",en:"",job:"unassigned",time:shift===1?"06:00-15:00":"16:00-01:00",bus:"",shift};
+ openModal(`<h2>${id?"✏️ "+L.edit:"➕ "+L.add}</h2>
+ <label>ID</label><input id="fId" value="${esc(w.id)}" ${id?"readonly":""}>
+ <label>ชื่อ (ไทย)</label><input id="fTh" value="${esc(w.th||"")}">
+ <label>နာမည် (မြန်မာ)</label><input id="fMm" value="${esc(w.mm||"")}">
+ <label>Name (English)</label><input id="fEn" value="${esc(w.en||"")}">
+ <label>${L.job}</label><select id="fJob">${jobOptions(w.job)}</select>
+ <label>${L.time}</label><input id="fTime" value="${esc(w.time||"")}">
+ <label>${L.bus}</label><select id="fBus"><option value="" ${!w.bus?"selected":""}>${L.noBus}</option><option value="R" ${w.bus==="R"?"selected":""}>🚌 ${L.busR}</option><option value="P" ${w.bus==="P"?"selected":""}>⛵ ${L.busP}</option></select>
+ <label>${L.s1} / ${L.s2}</label><select id="fShift"><option value="1" ${w.shift===1?"selected":""}>${L.s1}</option><option value="2" ${w.shift===2?"selected":""}>${L.s2}</option></select>
+ <div class="row"><button class="btn" onclick="saveWorker('${esc(id||"")}')">${L.save}</button>
+ ${id?`<button class="btn2" style="color:var(--red)" onclick="delWorker('${esc(id)}')">🗑️ ${L.del}</button>`:""}
+ <button class="btn2" onclick="closeModal()">${L.cancel}</button></div>`);
+}
+function saveWorker(id){
+ const nw={id:$("fId").value.trim(),th:$("fTh").value.trim(),mm:$("fMm").value.trim(),en:$("fEn").value.trim(),job:$("fJob").value,time:$("fTime").value.trim(),bus:$("fBus").value,shift:+$("fShift").value,note:""};
+ if(!nw.id||!(nw.th||nw.mm||nw.en)){toast("ID + name");return}
+ if(!id&&DB.workers.some(w=>w.id===nw.id)){toast("ID exists");return}
+ if(id){const i=DB.workers.findIndex(w=>w.id===id);DB.workers[i]={...DB.workers[i],...nw}}
+ else DB.workers.push(nw);
+ save();closeModal();render();toast(t().saved);
+}
+function delWorker(id){if(!confirm(t().del+"?"))return;DB.workers=DB.workers.filter(w=>w.id!==id);save();closeModal();render()}
+
+function adminModal(){
+ const L=t();
+ openModal(`<h2>👑 ${L.settings}</h2>
+ <div class="row"><button class="btn" onclick="closeModal();$('photoFile').click()">📸 ${L.photoImport}</button>
+ <button class="btn2" onclick="pasteModal()">📋 ${L.pasteImport}</button></div>
+ <div class="row"><button class="btn2" onclick="exportBackup()">⬇️ ${L.backup}</button>
+ <button class="btn2" onclick="$('jsonFile').click()">⬆️ ${L.restore}</button></div>
+ <label>${L.geminiKey}</label><input id="gKey" type="password" value="${esc(localStorage.getItem(LS+"_gkey")||"")}" placeholder="AIza... / AQ....">
+ <p class="note">${L.geminiHint}</p>
+ <button class="btn2" onclick="localStorage.setItem('${LS}_gkey',$('gKey').value.trim());toast('${L.saved}')">🔑 ${L.save}</button>
+ <label>${L.newPin}</label><div class="row"><input id="newPin" inputmode="numeric" style="flex:1"><button class="btn2" onclick="if($('newPin').value.trim()){DB.pin=$('newPin').value.trim();save();toast('${L.saved}')}">${L.save}</button></div>
+ <hr style="border-color:var(--line)">
+ <label>${L.email}</label><input id="cEmail" type="email" autocomplete="username">
+ <label>${L.password}</label><input id="cPass" type="password" autocomplete="current-password">
+ <div class="row"><button class="btn2" onclick="cloudAuth('save')">${L.cloudSave}</button>
+ <button class="btn2" onclick="cloudAuth('load')">${L.cloudLoad}</button></div>
+ <p class="note" id="cloudMsg"></p>
+ <div class="row"><button class="btn2" onclick="closeModal()">${L.cancel}</button></div>`);
+}
+function exportBackup(){
+ const blob=new Blob([JSON.stringify(DB,null,1)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="betagro-roster-backup.json";a.click();
+}
+async function cloudAuth(mode){
+ const msg=$("cloudMsg");msg.textContent="...";
+ try{
+  const r=await fetch(SB_URL+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({email:$("cEmail").value.trim(),password:$("cPass").value})});
+  const d=await r.json();if(!r.ok)throw new Error(d.error_description||d.msg||r.status);
+  aToken=d.access_token;
+  if(mode==="save"){
+   const r2=await fetch(SB_URL+"/rest/v1/app_config?on_conflict=key",{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+aToken,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates"},body:JSON.stringify({key:"betagro_roster",value:DB})});
+   if(!r2.ok)throw new Error("save "+r2.status);
+   msg.textContent="☁️ "+t().saved;
+  }else{
+   const r2=await fetch(SB_URL+"/rest/v1/app_config?select=value&key=eq.betagro_roster",{headers:{apikey:SB_KEY,Authorization:"Bearer "+aToken}});
+   const rows=await r2.json();if(!rows.length)throw new Error("no cloud data");
+   DB=rows[0].value;save();render();msg.textContent="☁️ "+t().saved;
+  }
+ }catch(e){msg.textContent="⚠️ "+e.message}
+}
+
+/* ===== Import: parse text/photo -> preview -> apply ===== */
+let pendingImport=null;
+function matchJob(text){
+ const s=(text||"").toLowerCase();
+ for(const k of Object.keys(JOBS)){for(const n of JOBS[k]){if(n&&s.includes(n.toLowerCase()))return k}}
+ return "unassigned";
+}
+function parseLines(text){
+ const out=[];
+ for(let line of text.split(/\r?\n/)){
+  line=line.trim();if(!line)continue;
+  if(/^(id|รหัส|ဝန်ထမ်း|no\.?|ลำดับ)/i.test(line)&&!/^\d/.test(line))continue;
+  const parts=line.split(/[,;\t|]+/).map(x=>x.trim()).filter(Boolean);
+  let id="",name="",jobTxt="",sh=shift,bus="";
+  const idM=line.match(/\b(\d{3,8})\b/);if(idM)id=idM[1];
+  if(parts.length>=2){name=parts.find(p=>p!==id&&!/^\d+$/.test(p))||"";jobTxt=parts.join(" ")}
+  else{name=line.replace(id,"").replace(/^\d+[.)]\s*/,"").trim();jobTxt=line}
+  if(/(กะ\s*2|shift\s*2|ဆိုင်း\s*၂|ဆိုင်း\s*2|night|กลางคืน|ည)/i.test(line))sh=2;
+  if(/(กะ\s*1|shift\s*1|ဆိုင်း\s*၁|ဆိုင်း\s*1|day|เช้า|မနက်)/i.test(line))sh=1;
+  if(/(โรงยาง|rubber|ရာဘာ)/i.test(line))bus="R";
+  if(/(แพปลา|fish|ငါးဆိပ်)/i.test(line))bus="P";
+  name=name.replace(/(กะ\s*[12]|shift\s*[12]|ဆိုင်း\s*[၁၂12])/gi,"").trim();
+  if(!name&&!id)continue;
+  const isThai=/[\u0E00-\u0E7F]/.test(name),isMm=/[\u1000-\u109F]/.test(name);
+  out.push({id:id||("TMP"+(out.length+1)),th:isThai?name:"",mm:isMm?name:"",en:(!isThai&&!isMm)?name:"",job:matchJob(jobTxt),time:sh===1?"06:00-15:00":"16:00-01:00",bus,shift:sh,note:""});
+ }
+ return out;
+}
+function previewImport(rows,rawText){
+ const L=t();pendingImport=rows;
+ if(!rows.length){openModal(`<h2>⚠️ ${L.ocrFail}</h2>${rawText?`<label>OCR text</label><textarea rows="8" id="rawTxt">${esc(rawText)}</textarea><div class="row"><button class="btn" onclick="previewImport(parseLines($('rawTxt').value))">${L.parse}</button></div>`:""}<div class="row"><button class="btn2" onclick="closeModal()">${L.cancel}</button></div>`);return}
+ const exist=new Set(DB.workers.map(w=>w.id));
+ const rowsHtml=rows.map((w,i)=>`<tr>
+  <td><input value="${esc(w.id)}" onchange="pendingImport[${i}].id=this.value" style="width:76px">${exist.has(w.id)?'<span class="badge">↻</span>':'<span class="badge" style="color:var(--green)">＋</span>'}</td>
+  <td><input value="${esc(w.th||w.mm||w.en)}" onchange="setImpName(${i},this.value)"></td>
+  <td><select onchange="pendingImport[${i}].job=this.value">${jobOptions(w.job)}</select></td>
+  <td><select onchange="pendingImport[${i}].shift=+this.value"><option value="1" ${w.shift===1?"selected":""}>1</option><option value="2" ${w.shift===2?"selected":""}>2</option></select></td>
+  <td><button class="btn2" onclick="pendingImport.splice(${i},1);previewImport(pendingImport)">✕</button></td></tr>`).join("");
+ openModal(`<h2>👀 ${L.preview} (${rows.length})</h2>
+ <div class="warn">${L.applyHint}</div>
+ <div style="overflow:auto"><table><tr><th>ID</th><th>Name</th><th>${L.job}</th><th>Shift</th><th></th></tr>${rowsHtml}</table></div>
+ <label><input type="checkbox" id="rmMissing" style="width:auto"> ${L.removeMissing} / ${L.keepMissing}</label>
+ <div class="row"><button class="btn" onclick="applyImport()">${L.apply}</button>
+ <button class="btn2" onclick="closeModal()">${L.cancel}</button></div>`);
+}
+function setImpName(i,v){const w=pendingImport[i];w.th=/[\u0E00-\u0E7F]/.test(v)?v:"";w.mm=/[\u1000-\u109F]/.test(v)?v:"";w.en=(!w.th&&!w.mm)?v:""}
+function applyImport(){
+ const rows=pendingImport||[];const rm=$("rmMissing")&&$("rmMissing").checked;
+ const ids=new Set(rows.map(w=>w.id));
+ rows.forEach(nw=>{
+  const i=DB.workers.findIndex(w=>w.id===nw.id);
+  if(i>=0)DB.workers[i]={...DB.workers[i],...nw,th:nw.th||DB.workers[i].th,mm:nw.mm||DB.workers[i].mm,en:nw.en||DB.workers[i].en};
+  else DB.workers.push(nw);
+ });
+ if(rm)DB.workers=DB.workers.filter(w=>ids.has(w.id));
+ save();closeModal();render();toast(t().saved+" ("+rows.length+")");
+}
+function pasteModal(){
+ const L=t();
+ openModal(`<h2>📋 ${L.pasteImport}</h2><textarea id="pasteTxt" rows="10" placeholder="${esc(L.pastePh)}"></textarea>
+ <div class="row"><button class="btn" onclick="previewImport(parseLines($('pasteTxt').value))">${L.parse}</button>
+ <button class="btn2" onclick="$('jsonFile').click()">⬆️ JSON/CSV</button>
+ <button class="btn2" onclick="closeModal()">${L.cancel}</button></div>`);
+}
+async function handlePhoto(file){
+ const L=t();const url=URL.createObjectURL(file);
+ const hasKey=!!localStorage.getItem(LS+"_gkey");
+ openModal(`<h2>📸 ${L.photoImport}</h2><img class="preview" src="${url}">
+ <div class="progress"><i id="ocrBar"></i></div><p class="note" id="ocrMsg">${L.ocrWait}</p>
+ <div class="row">
+ ${hasKey?`<button class="btn" id="aiBtn">${L.useGemini}</button>`:""}
+ <button class="btn2" id="ocrBtn">${L.useOcr}</button>
+ <button class="btn2" onclick="closeModal()">${L.cancel}</button></div>
+ ${hasKey?"":`<div class="warn">💡 ${L.geminiHint} (Admin → ${L.geminiKey})</div>`}`);
+ const runOcr=async()=>{
+  $("ocrBtn").disabled=true;const bar=$("ocrBar");
+  try{
+   const res=await Tesseract.recognize(file,"tha+eng",{logger:m=>{if(m.status==="recognizing text")bar.style.width=Math.round(m.progress*100)+"%"}});
+   previewImport(parseLines(res.data.text),res.data.text);
+  }catch(e){$("ocrMsg").textContent="⚠️ "+L.ocrFail}
+ };
+ const runAi=async()=>{
+  $("aiBtn").disabled=true;$("ocrBar").style.width="40%";
+  try{
+   const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(",")[1]);r.onerror=rej;r.readAsDataURL(file)});
+   const key=localStorage.getItem(LS+"_gkey");
+   const prompt="Read this worker roster photo. Return ONLY a JSON array, no markdown. Each item: {\"id\":\"employee id or empty\",\"th\":\"Thai name\",\"mm\":\"Myanmar name\",\"en\":\"English name\",\"job\":\"job text as shown\",\"shift\":1 or 2,\"bus\":\"R or P or empty\"}. Shift 1=day/morning, 2=night. Bus R=rubber factory, P=fish pier. If shift not shown use "+shift+".";
+   const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{parts:[{text:prompt},{inline_data:{mime_type:file.type||"image/jpeg",data:b64}}]}]})});
+   const d=await r.json();if(!r.ok)throw new Error((d.error&&d.error.message)||r.status);
+   $("ocrBar").style.width="100%";
+   let txt=d.candidates[0].content.parts.map(p=>p.text||"").join("").replace(/```json|```/g,"").trim();
+   const arr=JSON.parse(txt);
+   previewImport(arr.map((w,i)=>({id:String(w.id||("TMP"+(i+1))),th:w.th||"",mm:w.mm||"",en:w.en||"",job:matchJob(w.job||""),time:(+w.shift===2)?"16:00-01:00":"06:00-15:00",bus:w.bus||"",shift:+w.shift===2?2:1,note:""})),txt);
+  }catch(e){$("ocrMsg").textContent="⚠️ AI: "+e.message;$("aiBtn").disabled=false}
+ };
+ $("ocrBtn").onclick=runOcr;
+ if(hasKey)$("aiBtn").onclick=runAi; else runOcr();
+}
+function busModal(){
+ const L=t();
+ const sec=(bus,label)=>{const ws=DB.workers.filter(w=>w.bus===bus);
+  return `<h3>${label} (${ws.length} ${L.riders})</h3>`+(ws.map(w=>`<div class="wsub" style="font-size:15px;color:var(--text)">• ${esc(wName(w))} <span style="color:var(--muted)">#${esc(w.id)} • ${w.shift===1?L.s1:L.s2}</span></div>`).join("")||`<p class="note">—</p>`)};
+ openModal(`<h2>🚌 ${L.busList}</h2>${sec("R","🚌 "+L.busR)}${sec("P","⛵ "+L.busP)}
+ <div class="row"><button class="btn2" onclick="closeModal()">${L.cancel}</button></div>`);
+}
+function otHours(r){
+ if(!r.otIn||!r.otOut)return 0;
+ const[a,b]=r.otIn.split(":").map(Number),[c,d]=r.otOut.split(":").map(Number);
+ let m=(c*60+d)-(a*60+b);if(m<0)m+=1440;return m/60;
+}
+function monthStats(){
+ const ym=date.slice(0,7);const out={};
+ DB.workers.forEach(w=>out[w.id]={w,present:0,absent:0,leave:0,off:0,late:0,ot:0});
+ Object.keys(DB.att).filter(d=>d.startsWith(ym)).forEach(d=>{
+  Object.entries(DB.att[d]).forEach(([id,r])=>{if(!out[id])return;if(r.st)out[id][r.st]++;out[id].ot+=otHours(r)});
+ });
+ return Object.values(out);
+}
+function reportModal(){
+ const L=t();const rows=monthStats();
+ openModal(`<h2>📊 ${L.report} — ${date.slice(0,7)}</h2>
+ <div style="overflow:auto"><table><tr><th>ID</th><th>Name</th><th>${L.workDays}</th><th>${L.absent}</th><th>${L.leave}</th><th>${L.late}</th><th>${L.otHours}</th></tr>
+ ${rows.map(x=>`<tr><td>${esc(x.w.id)}</td><td>${esc(wName(x.w))}</td><td>${x.present+x.late}</td><td>${x.absent}</td><td>${x.leave}</td><td>${x.late}</td><td>${x.ot.toFixed(1)}</td></tr>`).join("")}
+ </table></div>
+ <div class="row"><button class="btn" onclick="exportCsv()">⬇️ ${L.csv}</button>
+ <button class="btn2" onclick="closeModal()">${L.cancel}</button></div>`);
+}
+function exportCsv(){
+ const rows=monthStats();
+ const csv="﻿ID,Name,Shift,Job,WorkDays,Absent,Leave,Off,Late,OT_Hours\n"+rows.map(x=>[x.w.id,JSON.stringify(wName(x.w)),x.w.shift,x.w.job,x.present+x.late,x.absent,x.leave,x.off,x.late,x.ot.toFixed(1)].join(",")).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="roster-"+date.slice(0,7)+".csv";a.click();
+}
+function shareReport(){
+ const L=t();const ws=DB.workers.filter(w=>w.shift===shift);
+ const lines=[`👷 ${L.title} — ${shift===1?L.s1:L.s2} • ${date}`];
+ Object.keys(STATUS).forEach(s=>{
+  const p=ws.filter(w=>rec(w).st===s);
+  lines.push(`${STATUS[s].i} ${L[s]} (${p.length}): ${p.map(w=>wName(w)).join(", ")||"-"}`);
+ });
+ const un=ws.filter(w=>!rec(w).st);
+ lines.push(`⬜ ${L.marked} ✗ (${un.length}): ${un.map(w=>wName(w)).join(", ")||"-"}`);
+ const txt=lines.join("\n");
+ if(navigator.share)navigator.share({text:txt}).catch(()=>{});
+ else{navigator.clipboard&&navigator.clipboard.writeText(txt);toast("📋 Copied")}
+}
+
+/* ===== events ===== */
+document.querySelectorAll(".langs button[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem(LS+"_lang",lang);render()});
+$("tab1").onclick=()=>{shift=1;render()};$("tab2").onclick=()=>{shift=2;render()};
+$("search").oninput=render;
+$("datePick").onchange=e=>{date=e.target.value||today();render()};
+$("adminBtn").onclick=()=>admin?adminModal():pinModal();
+$("addBtn").onclick=()=>editWorker(null);
+$("photoBtn").onclick=()=>{if(needAdmin())$("photoFile").click()};
+$("photoFile").onchange=e=>{if(e.target.files[0])handlePhoto(e.target.files[0]);e.target.value=""};
+$("pasteBtn").onclick=()=>{if(needAdmin())pasteModal()};
+$("busBtn").onclick=busModal;$("reportBtn").onclick=reportModal;$("shareBtn").onclick=shareReport;
+$("jsonFile").onchange=async e=>{
+ const f=e.target.files[0];e.target.value="";if(!f)return;
+ const txt=await f.text();
+ try{
+  const d=JSON.parse(txt);
+  if(d.workers&&d.att){DB={workers:d.workers,att:d.att,pin:DB.pin||d.pin||"1234"};save();closeModal();render();toast(t().saved);return}
+  if(Array.isArray(d)){previewImport(d.map((w,i)=>({id:String(w.id||("TMP"+(i+1))),th:w.th||"",mm:w.mm||"",en:w.en||w.name||"",job:JOBS[w.job]?w.job:matchJob(w.job||""),time:w.time||"",bus:w.bus||"",shift:w.shift===2?2:1,note:w.note||""})));return}
+  throw 0;
+ }catch(_){previewImport(parseLines(txt),txt)}
+};
+render();
+</script>
+</body></html>
