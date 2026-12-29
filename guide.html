@@ -4,6 +4,8 @@
 <title>မြန်မာလမ်းညွှန် — ထိုင်းရောက် မြန်မာများအတွက်</title>
 <meta name="description" content="Visa, Work Permit, MOU, 90-day report, pink card, hospital, emergency — plain Burmese guide for Myanmar workers in Thailand.">
 <meta name="theme-color" content="#160f0d">
+<link rel="manifest" href="guide-manifest.json">
+<link rel="icon" href="guide-icon.svg">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#160f0d;--card:#241a16;--card2:#2c201a;--line:#453128;--txt:#fff6ef;--mut:#c9a893;--org:#ff7a2f;--org2:#ffb03a;--red:#ff5a5a;--yel:#ffc53d;--grn:#3ddc84;--r:20px}
@@ -102,6 +104,21 @@ nav button.on{background:linear-gradient(135deg,var(--org),#e84e1b);color:#fff;b
 footer{color:#8f7261;font-size:12.5px;text-align:center;padding:22px 8px 4px;line-height:1.7}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#fff;color:#241a16;font-weight:800;padding:11px 20px;border-radius:99px;opacity:0;pointer-events:none;transition:.35s;z-index:50;font-size:14px;box-shadow:0 12px 30px #000a;max-width:92vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%)}
+
+.dash{background:linear-gradient(150deg,#3a2113,#241a16);border:1.5px solid var(--org);border-radius:24px;padding:18px;margin-bottom:14px;animation:fadeUp .5s both}
+.dash h3{margin:0 0 4px;font-size:18px}.dash .dt{color:var(--mut);font-size:13px}
+.dashgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.dstat{background:#1a120e;border:1px solid var(--line);border-radius:15px;padding:11px 12px}
+.dstat b{font-size:17px;display:block;line-height:1.4}.dstat span{color:var(--mut);font-size:12px}
+.todo{margin:12px 0 0;padding-left:20px}.todo li{margin-bottom:6px;font-size:14.5px}
+.chiprow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--mut);border-radius:99px;padding:8px 15px;font-weight:800;cursor:pointer;font-family:inherit;font-size:13.5px;transition:.2s}
+.chip.on{background:linear-gradient(135deg,var(--org),#e84e1b);color:#fff;border-color:transparent}
+.catbtn{flex:1}
+.sosbtn{background:linear-gradient(135deg,#e03232,#9c1414)!important;box-shadow:0 8px 24px #e0323255!important}
+.numgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.scanprev{max-width:100%;border-radius:14px;margin-top:10px;display:none}
+.v2tag{font-size:11px;background:linear-gradient(135deg,var(--org),#e84e1b);color:#fff;padding:2px 9px;border-radius:99px;font-weight:900;vertical-align:2px}
 @media print{nav,.search,.lang,.btn,.btnrow{display:none!important}body{background:#fff;color:#000}.wrap{padding-bottom:20px}.page{display:block!important}.topic .tbody{max-height:none!important}}
 </style></head><body><div class="wrap">
 <header><div class="logo">🧭</div><div><h1 data-my="မြန်မာလမ်းညွှန်" data-en="Myanmar Guide">မြန်မာလမ်းညွှန်</h1><div class="tag" data-my="ထိုင်းရောက် မြန်မာများအတွက် • အကုန်ရှင်းပြ" data-en="For Myanmar people in Thailand • Everything explained">ထိုင်းရောက် မြန်မာများအတွက် • အကုန်ရှင်းပြ</div></div>
@@ -116,6 +133,7 @@ footer{color:#8f7261;font-size:12.5px;text-align:center;padding:22px 8px 4px;lin
 <p data-my="Visa • Work Permit • MOU • ပန်းရောင်ကတ် • ရက် ၉၀ • ဆေးရုံ • လစာ • ရဲ — မြန်မာလို ရိုးရိုးရှင်းရှင်း ဖတ်ပါ။" data-en="Visa • Work Permit • MOU • Pink Card • 90-day • Hospital • Salary • Police — in plain language.">Visa • Work Permit • MOU • ပန်းရောင်ကတ် • ရက် ၉၀ • ဆေးရုံ • လစာ • ရဲ — မြန်မာလို ရိုးရိုးရှင်းရှင်း ဖတ်ပါ။</p></div>
 <div class="warnbox" data-my="⚠️ ဒါက အထွေထွေ လမ်းညွှန်ပါ။ စည်းမျဉ်း/အခကြေးငွေ ပြောင်းနိုင်လို့ လုပ်ခါနီး သူဌေး၊ သံရုံး၊ Immigration (ตม.) မှာ အတည်ပြုပါ။ အခကြေးငွေကို ဒီမှာ မခန့်မှန်းထားပါ — “အတည်ပြုပါ” လို့ မှတ်ထားတဲ့နေရာ သေချာမေးပါ။" data-en="⚠️ General guidance only. Rules/fees can change — confirm with your employer, the Embassy, or Immigration (ตม.) before acting. Fees are not guessed here; ask where marked “verify”.">⚠️ ဒါက အထွေထွေ လမ်းညွှန်ပါ။ စည်းမျဉ်း/အခကြေးငွေ ပြောင်းနိုင်လို့ လုပ်ခါနီး သူဌေး၊ သံရုံး၊ Immigration (ตม.) မှာ အတည်ပြုပါ။</div>
 
+<div id="dashBox"></div>
 <h3 class="sec" data-my="🚨 အရေးပေါ် ဖုန်းနံပါတ် (နှိပ်ပြီး ခေါ်ပါ)" data-en="🚨 Emergency numbers (tap to call)">🚨 အရေးပေါ် ဖုန်းနံပါတ် (နှိပ်ပြီး ခေါ်ပါ)</h3>
 <div class="emg" id="emgRow"></div>
 
@@ -149,6 +167,7 @@ footer{color:#8f7261;font-size:12.5px;text-align:center;padding:22px 8px 4px;lin
 <button class="btn sm ghost" onclick="exportDocs()" data-my="⬇️ ဖိုင်ထုတ်မယ်" data-en="⬇️ Export file">⬇️ ဖိုင်ထုတ်မယ်</button>
 <button class="btn sm ghost" onclick="removeSamples()" data-my="🧹 နမူနာတွေ ဖျက်" data-en="🧹 Remove samples">🧹 နမူနာတွေ ဖျက်</button>
 </div>
+<div id="docsV2"></div>
 <p style="color:var(--mut);font-size:13px" data-my="🟢 ရက် ၉၀+ ကျန် = အေးဆေး • 🟡 ရက် ၉၀ အတွင်း = ပြင်ဆင်ပါ • 🔴 ရက် ၃၀ အတွင်း/ကုန်ပြီ = အခုချက်ချင်း လုပ်ပါ" data-en="🟢 90+ days = fine • 🟡 within 90 = prepare • 🔴 within 30 / expired = act now">🟢 ရက် ၉၀+ ကျန် = အေးဆေး • 🟡 ရက် ၉၀ အတွင်း = ပြင်ဆင်ပါ • 🔴 ရက် ၃၀ အတွင်း/ကုန်ပြီ = အခုချက်ချင်း လုပ်ပါ</p>
 </section>
 
@@ -186,14 +205,16 @@ footer{color:#8f7261;font-size:12.5px;text-align:center;padding:22px 8px 4px;lin
 <div class="btnrow"><button class="btn sm ghost" onclick="shareChecklist()" data-my="📤 မျှဝေ/ကူးယူ" data-en="📤 Share / copy">📤 မျှဝေ/ကူးယူ</button>
 <button class="btn sm ghost" onclick="window.print()" data-my="🖨️ ပုံနှိပ်မယ်" data-en="🖨️ Print">🖨️ ပုံနှိပ်မယ်</button></div></div>
 
+<div id="toolsV2"></div>
 <h3 class="sec" data-my="🗣️ ထိုင်းစကား အရေးကြီးတာတွေ (🔊 နှိပ်နားထောင်)" data-en="🗣️ Essential Thai phrases (tap 🔊)">🗣️ ထိုင်းစကား အရေးကြီးတာတွေ (🔊 နှိပ်နားထောင်)</h3>
 <div id="phraseList"></div>
+<div id="phraseV2"></div>
 
 <h3 class="sec" data-my="❓ မေးလေ့ရှိတာတွေ (FAQ)" data-en="❓ Frequently asked">❓ မေးလေ့ရှိတာတွေ (FAQ)</h3>
 <div id="faqList"></div>
 </section>
 
-<footer data-my="မြန်မာလမ်းညွှန် • အထွေထွေ အချက်အလက်သာ ဖြစ်ပါတယ် — တရားဝင် စည်းမျဉ်းအတွက် Immigration (ตม.)၊ အလုပ်သမားဌာန၊ မြန်မာသံရုံး၊ ကိုယ့်သူဌေးဆီ အတည်ပြုပါ။" data-en="Myanmar Guide • General information only — for official rules confirm with Immigration (ตม.), Labour office, Myanmar Embassy, or your employer.">မြန်မာလမ်းညွှန် • အထွေထွေ အချက်အလက်သာ ဖြစ်ပါတယ် — တရားဝင် စည်းမျဉ်းအတွက် Immigration (ตม.)၊ အလုပ်သမားဌာန၊ မြန်မာသံရုံး၊ ကိုယ့်သူဌေးဆီ အတည်ပြုပါ။</footer>
+<footer data-my="မြန်မာလမ်းညွှန် v2 • အထွေထွေ အချက်အလက်သာ ဖြစ်ပါတယ် — တရားဝင် စည်းမျဉ်းအတွက် Immigration (ตม.)၊ အလုပ်သမားဌာန၊ မြန်မာသံရုံး၊ ကိုယ့်သူဌေးဆီ အတည်ပြုပါ။" data-en="Myanmar Guide • General information only — for official rules confirm with Immigration (ตม.), Labour office, Myanmar Embassy, or your employer.">မြန်မာလမ်းညွှန် • အထွေထွေ အချက်အလက်သာ ဖြစ်ပါတယ် — တရားဝင် စည်းမျဉ်းအတွက် Immigration (ตม.)၊ အလုပ်သမားဌာန၊ မြန်မာသံရုံး၊ ကိုယ့်သူဌေးဆီ အတည်ပြုပါ။</footer>
 </div>
 
 <nav id="bottomNav"></nav>
@@ -420,11 +441,12 @@ function doSearch(q){
   faqs.map((o,i)=>topicCard({id:'sfaq'+o.i,ic:'❓',myT:o.f.myQ,enT:o.f.enQ,myS:'FAQ',enS:'FAQ',my:[o.f.myA],en:[o.f.enA]},i)).join('');
 }
 function speak(i){
- const p=PHRASES[i];try{const u=new SpeechSynthesisUtterance(p[2].replace('ครับ/ค่ะ','ครับ'));u.lang='th-TH';u.rate=0.85;speechSynthesis.cancel();speechSynthesis.speak(u)}
+ const p=PHRASES[i];if(window.AndroidGuide&&AndroidGuide.speak){AndroidGuide.speak(p[2].replace('ครับ/ค่ะ','ครับ'));return}try{const u=new SpeechSynthesisUtterance(p[2].replace('ครับ/ค่ะ','ครับ'));u.lang='th-TH';u.rate=0.85;speechSynthesis.cancel();speechSynthesis.speak(u)}
  catch(e){toast(t('အသံ မရပါ — စာကို ပြပြီး မေးပါ','Voice unavailable — show the text'))}
 }
 function toggleChk(i,v){const chk=JSON.parse(localStorage.getItem('guide_chk')||'[]');chk[i]=v;localStorage.setItem('guide_chk',JSON.stringify(chk));renderStatic();go('tools')}
 function shareText(txt){
+ if(window.AndroidGuide&&AndroidGuide.share){AndroidGuide.share(txt);return}
  if(navigator.share){navigator.share({text:txt}).catch(()=>{})}
  else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>toast(t('📋 ကူးယူပြီးပြီ — paste လုပ်ပို့ပါ','📋 Copied — paste to send')))}
  else toast(txt.slice(0,80));
@@ -510,5 +532,264 @@ function exportDocs(){
 loadDocs();renderStatic();renderTopics();renderDocs();
 $('langMy').classList.toggle('on',LANG==='my');$('langEn').classList.toggle('on',LANG==='en');
 go('home');
+
+/* ===== v2 ===== */
+const guideV2=true;
+function remSettings(){try{return JSON.parse(localStorage.getItem('guide_remind')||'[90,30,7]')}catch(e){return[90,30,7]}}
+function renderDash(){
+ const sorted=[...docs].sort((a,b)=>a.date<b.date?-1:1);
+ const near=sorted[0];const alerts=sorted.filter(d=>daysLeft(d.date)<=90);
+ const chk=JSON.parse(localStorage.getItem('guide_chk')||'[]');
+ const undone=CHECKS.filter((c,i)=>!chk[i]).slice(0,3);
+ const today=new Date().toLocaleDateString(LANG==='my'?'my-MM':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const todos=[...alerts.slice(0,3).map(d=>`🔔 ${esc(d.name||dtypeLabel(d.type))} — ${daysLabel(daysLeft(d.date))} (${fmtDate(d.date)})`),
+   ...undone.map(c=>'☐ '+esc(t(c[0],c[1])))];
+ $('dashBox').innerHTML=`<div class="dash"><h3>🌅 ${t('ဒီနေ့ အခြေအနေ','Today at a glance')} <span class="v2tag">v2</span></h3><div class="dt">${today}</div>
+ <div class="dashgrid">
+ <div class="dstat"><span>${t('အနီးဆုံး သက်တမ်းကုန်','Nearest expiry')}</span><b>${near?esc(near.name||dtypeLabel(near.type)):'—'}</b><span>${near?fmtDate(near.date)+' • '+daysLabel(daysLeft(near.date)):t('စာရွက် ထည့်ပါ','Add a document')}</span></div>
+ <div class="dstat"><span>${t('သတိပေးချက် (ရက် ၉၀ အတွင်း)','Alerts (within 90 days)')}</span><b>${alerts.length} ${t('ခု','items')}</b><span>${alerts.length?t('အောက်မှာ ကြည့်ပါ','See below'):t('အေးဆေးပါ ✅','All clear ✅')}</span></div>
+ </div>
+ ${todos.length?`<h4 style="margin:14px 0 2px">✅ ${t('ဒီနေ့ လုပ်ရမှာ','To do')}</h4><ul class="todo">${todos.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
+ <div class="btnrow"><button class="btn sm" onclick="go('docs')">🪪 ${t('စာရွက်ကြည့်မယ်','My documents')}</button>
+ <button class="btn sm ghost" onclick="familyShare()">👨‍👩‍👧 ${t('မိသားစုကို ပို့မယ်','Share with family')}</button></div></div>`;
+}
+function renderDocsV2(){
+ const rem=remSettings();
+ $('docsV2').innerHTML=`
+ <div class="card"><h4>📸 ${t('စာရွက် ဓာတ်ပုံရိုက် — ရက်စွဲ ဖတ်ပေးမယ်','Scan document photo — read the date')}</h4>
+ <p style="color:var(--mut);font-size:13.5px;margin:4px 0">${t('Visa / Work Permit / ကတ် ပုံရွေးပါ — ရက်စွဲ တွေ့ရင် အပေါ်က ကုန်ရက်မှာ ဖြည့်ပေးမယ်။ မှားနိုင်လို့ သေချာ စစ်ပြီးမှ သိမ်းပါ။ ပုံကို ဘယ်မှ မပို့ပါ၊ ဒီဖုန်းထဲမှာပဲ ဖတ်ပါတယ်။','Pick a Visa / Work Permit / card photo — a found date fills the expiry field above. Always check it before saving. The photo is read on this phone only, never uploaded.')}</p>
+ <input type="file" id="scanFile" accept="image/*" capture="environment" onchange="scanDoc(this)">
+ <img class="scanprev" id="scanPrev" alt="">
+ <div class="bigout" id="scanOut" style="font-size:15px"></div></div>
+ <div class="card"><h4>⏰ ${t('သက်တမ်း သတိပေးချက်','Expiry reminders')}</h4>
+ <p style="color:var(--mut);font-size:13.5px;margin:4px 0">${t('ကုန်ခါနီး ဘယ်နှရက် အလိုမှာ သတိပေးရမလဲ ရွေးပါ။','Choose how many days before expiry to remind you.')}</p>
+ <div class="chiprow">${[90,30,7].map(n=>`<button class="chip ${rem.includes(n)?'on':''}" onclick="toggleRem(${n})">${t('ရက်','')} ${n} ${t('အလို','days before')}</button>`).join('')}</div>
+ <button class="btn full" onclick="enableNotify()">🔔 ${t('သတိပေးချက် ဖွင့်မယ်','Turn on notifications')}</button>
+ <p style="color:var(--mut);font-size:12.5px">${window.AndroidGuide?t('📱 APK ထဲမှာ app ပိတ်ထားလည်း သတိပေးချက် ပေါ်ပါမယ်။','📱 In the APK, reminders appear even when the app is closed.'):t('🌐 Website မှာ page ဖွင့်ထားချိန်ပဲ သတိပေးနိုင်ပါတယ် — app ပိတ်ထားလည်း ရချင်ရင် APK သုံးပါ။','🌐 On the website, reminders show while the page is open — use the APK for closed-app reminders.')}</p></div>
+ <div class="card"><h4>👨‍👩‍👧 ${t('မိသားစုကို မျှဝေမယ်','Share with family')}</h4>
+ <p style="color:var(--mut);font-size:13.5px;margin:4px 0">${t('စာရွက်သက်တမ်း အနှစ်ချုပ်ကို အိမ်ကို ပို့ထားပါ — ကိုယ် မေ့ရင်တောင် အိမ်က သတိပေးနိုင်တယ်။','Send your expiry summary home — family can remind you even if you forget.')}</p>
+ <div class="btnrow"><button class="btn sm" onclick="familyShare()">📤 ${t('မျှဝေမယ်','Share')}</button>
+ <button class="btn sm ghost" onclick="lineShare(docsText())">💚 LINE</button></div></div>`;
+}
+function toggleRem(n){let r=remSettings();r=r.includes(n)?r.filter(x=>x!==n):[...r,n].sort((a,b)=>b-a);
+ localStorage.setItem('guide_remind',JSON.stringify(r));renderDocsV2();scheduleReminders();toast(t('✅ သိမ်းပြီးပြီ','✅ Saved'))}
+function enableNotify(){
+ if(window.AndroidGuide){scheduleReminders();toast(t('🔔 APK သတိပေးချက် ချိတ်ပြီးပြီ — permission တောင်းရင် ခွင့်ပြုပါ','🔔 APK reminders set — allow permission if asked'));return}
+ if(!('Notification' in window)){toast(t('ဒီ browser မှာ notification မရပါ','Notifications not supported here'));return}
+ Notification.requestPermission().then(p=>{toast(p==='granted'?t('🔔 ဖွင့်ပြီးပြီ','🔔 Turned on'):t('⚠️ ခွင့်မပြုထားပါ — browser ဆက်တင်မှာ ဖွင့်ပါ','⚠️ Blocked — enable in browser settings'));checkNotify()});
+}
+function reminderItems(){
+ const rem=remSettings();const out=[];
+ docs.forEach(d=>{rem.forEach(n=>{const dt=new Date(d.date+'T09:00:00');dt.setDate(dt.getDate()-n);
+  if(dt>new Date())out.push({title:'🪪 '+(d.name||dtypeLabel(d.type)),body:t(`သက်တမ်းကုန်ဖို့ ရက် ${n} ကျန်ပါပြီ (${fmtDate(d.date)})`,`Expires in ${n} days (${fmtDate(d.date)})`),time:dt.getTime()})})});
+ return out.sort((a,b)=>a.time-b.time);
+}
+function scheduleReminders(){
+ const items=reminderItems();
+ try{if(window.AndroidGuide&&AndroidGuide.scheduleReminders)AndroidGuide.scheduleReminders(JSON.stringify(items))}catch(e){}
+}
+function checkNotify(){
+ if(!('Notification' in window)||Notification.permission!=='granted')return;
+ const today=new Date().toDateString();const key='guide_notified_'+today;
+ if(localStorage.getItem(key))return;
+ const due=docs.filter(d=>remSettings().some(n=>daysLeft(d.date)===n)||daysLeft(d.date)<0);
+ if(due.length){try{new Notification('🧭 '+t('မြန်မာလမ်းညွှန် သတိပေးချက်','Myanmar Guide reminder'),
+  {body:due.map(d=>`${d.name||dtypeLabel(d.type)} — ${daysLabel(daysLeft(d.date))}`).join('\n')})}catch(e){}
+  localStorage.setItem(key,'1')}
+}
+function lineShare(txt){if(window.AndroidGuide&&AndroidGuide.openUrl){AndroidGuide.openUrl('https://line.me/R/msg/text/?'+encodeURIComponent(txt));return}window.open('https://line.me/R/msg/text/?'+encodeURIComponent(txt),'_blank')}
+function familyShare(){shareText('👨‍👩‍👧 '+t('မိသားစုအတွက် — ကျွန်တော့် စာရွက်သက်တမ်းများ','For family — my document expiry dates')+'\n'+docsText()+'\n🧭 '+location.href.split('?')[0])}
+async function scanDoc(input){
+ const f=input.files&&input.files[0];if(!f)return;
+ const prev=$('scanPrev');prev.src=URL.createObjectURL(f);prev.style.display='block';
+ const out=$('scanOut');out.textContent=t('🔍 ဖတ်နေပါတယ်… ခဏစောင့်ပါ','🔍 Reading… please wait');
+ try{
+  if(!window.Tesseract){await new Promise((res,rej)=>{const sc=document.createElement('script');
+   sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)})}
+  const r=await Tesseract.recognize(f,'eng');
+  const txt=r.data.text||'';
+  const dates=[...txt.matchAll(/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/g)].map(m=>{
+   let[,d,mo,y]=m;d=+d;mo=+mo;y=+y;if(y<100)y+=2000;if(y>2400)y-=543;
+   if(d>12&&mo<=12){}else if(mo>12&&d<=12){const tmp=d;d=mo;mo=tmp}
+   const dt=new Date(y,mo-1,d);return isNaN(dt)?null:dt.toISOString().slice(0,10)}).filter(Boolean);
+  const future=dates.filter(d=>daysLeft(d)>=-365).sort();
+  if(future.length){const pick=future[future.length-1];$('dDate').value=pick;
+   out.innerHTML=t(`✅ ရက်စွဲ တွေ့တယ်: <b>${fmtDate(pick)}</b> — အပေါ်မှာ ဖြည့်ထားပြီ၊ စာရွက်နဲ့ တိုက်စစ်ပြီး သိမ်းပါ။`,`✅ Date found: <b>${fmtDate(pick)}</b> — filled above; check against the document, then save.`);
+   $('dDate').scrollIntoView({behavior:'smooth',block:'center'})}
+  else out.textContent=t('⚠️ ရက်စွဲ မတွေ့ပါ — ပုံကြည်ကြည် ပြန်ရိုက်ပါ၊ ဒါမှမဟုတ် ကိုယ်တိုင် ရိုက်ထည့်ပါ။','⚠️ No date found — retake a clearer photo, or type it manually.');
+ }catch(e){out.textContent=t('⚠️ ဖတ်မရပါ (internet လိုပါတယ်) — ရက်စွဲကို ကိုယ်တိုင် ရိုက်ထည့်ပါ။','⚠️ Could not read (needs internet) — type the date manually.')}
+}
+/* phrases v2 */
+const PHRASE_CATS=[
+['work','🏭','အလုပ်','Work',[
+ ['ဒီနေ့ အလုပ်ဆင်းရမလား','Do I work today?','วันนี้ต้องทำงานไหมครับ/ค่ะ','wan ni tong tham-ngan mai'],
+ ['အချိန်ပို (OT) ရှိလား','Is there overtime?','มีโอทีไหมครับ/ค่ะ','mi OT mai'],
+ ['လစာ ဘယ်တော့ ထွက်မလဲ','When is payday?','เงินเดือนออกเมื่อไหร่ครับ/ค่ะ','ngoen duean ok muea rai'],
+ ['နေမကောင်းလို့ နားချင်ပါတယ်','I am sick, need rest','ไม่สบาย ขอพักครับ/ค่ะ','mai sa-bai, kho phak'],
+ ['ဒါ ဘယ်လို လုပ်ရမလဲ','How do I do this?','อันนี้ทำยังไงครับ/ค่ะ','an ni tham yang-ngai'],
+ ['ဖြည်းဖြည်း ပြောပေးပါ','Please speak slowly','พูดช้าๆ หน่อยครับ/ค่ะ','phut cha cha noi'],
+ ['မနက်ဖြန် ဘယ်ချိန် လာရမလဲ','What time tomorrow?','พรุ่งนี้มากี่โมงครับ/ค่ะ','phrung ni ma ki mong'],
+ ['စာရွက်စာတမ်း မေးချင်ပါတယ်','I want to ask about documents','อยากถามเรื่องเอกสารครับ/ค่ะ','yak tham rueang ek-ka-san']]],
+['clinic','🏥','ဆေးခန်း','Clinic',[
+ ['ဖျားနေတယ်','I have a fever','เป็นไข้ครับ/ค่ะ','pen khai'],
+ ['ခေါင်းကိုက်တယ်','Headache','ปวดหัวครับ/ค่ะ','puat hua'],
+ ['ဗိုက်နာတယ်','Stomach ache','ปวดท้องครับ/ค่ะ','puat thong'],
+ ['ချောင်းဆိုးတယ်','I have a cough','ไอครับ/ค่ะ','ai'],
+ ['ဆေး ဘယ်လို သောက်ရမလဲ','How do I take this medicine?','ยานี้กินยังไงครับ/ค่ะ','ya ni kin yang-ngai'],
+ ['လူမှုဖူလုံရေး သုံးလို့ရလား','Can I use Social Security?','ใช้ประกันสังคมได้ไหมครับ/ค่ะ','chai pra-kan sang-khom dai mai'],
+ ['အရေးပေါ် ကူညီပါ','Emergency, please help','ฉุกเฉิน ช่วยด้วยครับ/ค่ะ','chuk-choen, chuai duai'],
+ ['ဘယ်လောက် ကျမလဲ','How much will it cost?','เท่าไหร่ครับ/ค่ะ','thao rai']]],
+['police','👮','ရဲ/ရုံး','Police/Office',[
+ ['ကျွန်တော် မြန်မာလူမျိုးပါ','I am from Myanmar','ผม/ดิฉันมาจากเมียนมาครับ/ค่ะ','ma chak Myanmar'],
+ ['ထိုင်းလို သိပ်မပြောတတ်ပါဘူး','I speak little Thai','พูดไทยไม่ค่อยได้ครับ/ค่ะ','phut thai mai khoi dai'],
+ ['သူဌေးကို ဖုန်းဆက်ချင်ပါတယ်','I want to call my employer','อยากโทรหานายจ้างครับ/ค่ะ','yak tho ha nai-jang'],
+ ['စာရွက်တွေ ဒီမှာပါ','Here are my documents','เอกสารอยู่ที่นี่ครับ/ค่ะ','ek-ka-san yu thi ni'],
+ ['ပြေစာ ပေးပါ','Please give a receipt','ขอใบเสร็จครับ/ค่ะ','kho bai-set'],
+ ['ဘာကြောင့်လဲ ရှင်းပြပေးပါ','Please explain why','ช่วยอธิบายหน่อยครับ/ค่ะ','chuai a-thi-bai noi'],
+ ['ပစ္စည်း ပျောက်သွားတယ်','I lost my things','ของหายครับ/ค่ะ','khong hai'],
+ ['ကူညီပေးပါ','Please help me','ช่วยด้วยครับ/ค่ะ','chuai duai']]],
+['market','🛒','ဈေး/နေ့စဉ်','Market/Daily',[
+ ['ဒါ ဘယ်လောက်လဲ','How much is this?','อันนี้เท่าไหร่ครับ/ค่ะ','an ni thao rai'],
+ ['ဈေးလျှော့ပေးပါ','Please discount','ลดหน่อยได้ไหมครับ/ค่ะ','lot noi dai mai'],
+ ['ဒါပဲ ယူမယ်','I will take this','เอาอันนี้ครับ/ค่ะ','ao an ni'],
+ ['အိတ်ထည့် ပေးပါ','Bag please','ขอถุงครับ/ค่ะ','kho thung'],
+ ['ဒီနေရာ ဘယ်မှာလဲ','Where is this?','ที่นี่อยู่ที่ไหนครับ/ค่ะ','thi ni yu thi nai'],
+ ['ဘယ်လောက် ကြာမလဲ','How long will it take?','นานไหมครับ/ค่ะ','nan mai'],
+ ['မနက်ဖြန် လာမယ်','I will come tomorrow','พรุ่งนี้มาครับ/ค่ะ','phrung ni ma'],
+ ['ကျေးဇူးတင်ပါတယ်','Thank you','ขอบคุณครับ/ค่ะ','khop khun']]]];
+let phraseCat='work';
+function speakThai(txt){if(window.AndroidGuide&&AndroidGuide.speak){AndroidGuide.speak(txt.replace('ครับ/ค่ะ','ครับ'));return}try{const u=new SpeechSynthesisUtterance(txt.replace('ครับ/ค่ะ','ครับ'));u.lang='th-TH';u.rate=0.85;speechSynthesis.cancel();speechSynthesis.speak(u)}
+ catch(e){toast(t('အသံ မရပါ — စာကို ပြပြီး မေးပါ','Voice unavailable — show the text'))}}
+function renderPhrasesV2(){
+ const cat=PHRASE_CATS.find(c=>c[0]===phraseCat);
+ $('phraseV2').innerHTML=`<h3 class="sec">🗣️ ${t('ထိုင်းစကား အမျိုးအစားလိုက်','Thai phrases by category')}</h3>
+ <div class="chiprow">${PHRASE_CATS.map(c=>`<button class="chip catbtn ${c[0]===phraseCat?'on':''}" onclick="phraseCat='${c[0]}';renderPhrasesV2()">${c[1]} ${esc(t(c[2],c[3]))}</button>`).join('')}</div>
+ ${cat[4].map((p,i)=>`<div class="phrase"><div><b>${esc(t(p[0],p[1]))}</b><span class="th">${esc(p[2])}</span><span>${esc(p[3])}</span></div>
+ <button class="spk" onclick="speakThai(PHRASE_CATS.find(c=>c[0]===phraseCat)[4][${i}][2])">🔊</button></div>`).join('')}
+ <div class="card"><h4>⌨️ ${t('မြန်မာလို ရိုက်ပါ — ထိုင်းလို ပြောပေးမယ်','Type Burmese — hear Thai')}</h4>
+ <p style="color:var(--mut);font-size:13px;margin:4px 0">${t('အသုံးများတဲ့ စကားတွေပဲ ပါတဲ့ အဘိဓာန်ပါ — စာကြောင်းအကုန် ဘာသာပြန်တာ မဟုတ်ပါ။ ဥပမာ: ဆေးရုံ၊ လစာ၊ ဈေး၊ ကူညီ၊ ဖျား','Built-in dictionary of common phrases only — not a full translator. Try: ဆေးရုံ, လစာ, ဈေး, ကူညီ, ဖျား')}</p>
+ <input id="dictIn" placeholder="${t('ဥပမာ — ဆေးရုံ သွားချင်တယ်','e.g. ဆေးရုံ သွားချင်တယ်')}">
+ <button class="btn full" onclick="dictSay()">🔊 ${t('ထိုင်းလို ပြောမယ်','Say in Thai')}</button>
+ <div class="bigout" id="dictOut" style="font-size:16px"></div></div>`;
+}
+const DICT=[['ဆေးရုံ','อยากไปโรงพยาบาลครับ/ค่ะ'],['ဆေးခန်း','อยากไปคลินิกครับ/ค่ะ'],['လစာ','เงินเดือนออกเมื่อไหร่ครับ/ค่ะ'],
+['ကူညီ','ช่วยด้วยครับ/ค่ะ'],['ဖျား','เป็นไข้ครับ/ค่ะ'],['ဗိုက်နာ','ปวดท้องครับ/ค่ะ'],['ခေါင်းကိုက်','ปวดหัวครับ/ค่ะ'],
+['ဈေး','อันนี้เท่าไหร่ครับ/ค่ะ'],['ဘယ်လောက်','เท่าไหร่ครับ/ค่ะ'],['ကျေးဇူး','ขอบคุณครับ/ค่ะ'],['နား','วันนี้ขอลาหยุดครับ/ค่ะ'],
+['အလုပ်','วันนี้ต้องทำงานไหมครับ/ค่ะ'],['သူဌေး','อยากโทรหานายจ้างครับ/ค่ะ'],['ရဲ','ช่วยด้วยครับ/ค่ะ โทรหาตำรวจให้หน่อย'],
+['ပျောက်','ของหายครับ/ค่ะ'],['ရေ','ขอน้ำหน่อยครับ/ค่ะ'],['ထမင်း','ขอข้าวหน่อยครับ/ค่ะ'],['အိမ်','อยากกลับบ้านครับ/ค่ะ'],
+['မနက်ဖြန်','พรุ่งนี้ครับ/ค่ะ'],['အရေးပေါ်','ฉุกเฉินครับ/ค่ะ'],['နားမလည်','ไม่เข้าใจครับ/ค่ะ พูดช้าๆ หน่อย'],
+['စာရွက်','อยากถามเรื่องเอกสารครับ/ค่ะ'],['ပိုက်ဆံ','เงินครับ/ค่ะ'],['ဖုန်း','ขอใช้โทรศัพท์หน่อยครับ/ค่ะ']];
+function dictSay(){
+ const v=($('dictIn').value||'').trim();if(!v){toast(t('အရင် ရိုက်ပါ','Type something first'));return}
+ const hit=DICT.find(d=>v.includes(d[0]));
+ if(hit){$('dictOut').textContent=hit[1];speakThai(hit[1])}
+ else $('dictOut').textContent=t('⚠️ ဒီစကား အဘိဓာန်ထဲ မရှိသေးပါ — အပေါ်က စကားစာရင်းထဲ ရှာပါ။','⚠️ Not in the dictionary yet — check the phrase lists above.');
+}
+/* tools v2 */
+const SCAM=[['အလုပ်ခေါ်စာ — လစာ အရမ်းများပြီး အတွေ့အကြုံ မလိုဘူးဆိုရင် သတိထား','Job ad: very high pay, no experience = warning sign'],
+['ပိုက်ဆံ အရင်တောင်းရင် မပေးပါနဲ့ (စာရွက်/အလုပ်/အဆောင်)','Never pay upfront (documents/job/room)'],
+['ရုံးလိပ်စာ အစစ် ရှိလား ကိုယ်တိုင် သွားကြည့်ပါ','Check the office really exists — go and see'],
+['စာချုပ် မဖတ်ဘဲ လက်မှတ် မထိုးပါနဲ့','Never sign a contract you have not read'],
+['Passport မူရင်း ပေးမထားပါနဲ့','Never hand over your original Passport'],
+['အဆောင်ပုံကြည့်ပြီး စပေါ် အရင် မလွှဲပါနဲ့ — အခန်း အရင် ကြည့်ပါ','Do not transfer deposit from photos — see the room first'],
+['ပြေစာ အမြဲ တောင်းပါ','Always ask for a receipt'],
+['မိသားစု/သူငယ်ချင်းကို လိပ်စာ+ဖုန်း ပြောထားပါ','Tell family/friends the address and phone']];
+function renderToolsV2(){
+ const scam=JSON.parse(localStorage.getItem('guide_scam')||'[]');
+ $('toolsV2').innerHTML=`
+ <div class="card"><h4>💰 ${t('လစာ + OT တွက်စက် / Payslip စစ်','Salary + OT calculator / payslip check')}</h4>
+ <div class="numgrid"><div><label>${t('နေ့စားခ (฿)','Daily wage (฿)')}</label><input type="number" id="salDay" inputmode="decimal" placeholder="350"></div>
+ <div><label>${t('အလုပ်ရက်','Work days')}</label><input type="number" id="salDays" inputmode="decimal" placeholder="26"></div>
+ <div><label>${t('OT နာရီ','OT hours')}</label><input type="number" id="salOtH" inputmode="decimal" placeholder="20"></div>
+ <div><label>${t('OT ဆ (ဥပမာ 1.5)','OT multiplier (e.g. 1.5)')}</label><input type="number" id="salOtX" inputmode="decimal" step="0.1" placeholder="1.5"></div>
+ <div><label>${t('ဖြတ်ငွေ စုစုပေါင်း (฿)','Total deductions (฿)')}</label><input type="number" id="salDed" inputmode="decimal" placeholder="0"></div>
+ <div><label>${t('တကယ်ရတာ (payslip) (฿)','Actually received (payslip) (฿)')}</label><input type="number" id="salGot" inputmode="decimal" placeholder=""></div></div>
+ <button class="btn full" onclick="calcSalary()">${t('တွက်မယ်','Calculate')}</button>
+ <div class="bigout" id="salOut" style="font-size:16px"></div>
+ <p style="color:var(--mut);font-size:12.5px">${t('OT တစ်နာရီ = နေ့စားခ ÷ ၈ × ဆ လို့ တွက်ပါတယ် — ကိုယ့်စာချုပ်နဲ့ တိုက်စစ်ပါ။','OT hour = daily wage ÷ 8 × multiplier — check against your contract.')}</p></div>
+ <div class="card"><h4>💱 ${t('အိမ်ပို့ ငွေတွက်စက် (฿ → ကျပ်)','Remittance calculator (฿ → MMK)')}</h4>
+ <div class="numgrid"><div><label>${t('ပို့မယ့် ဘတ် (฿)','Baht to send (฿)')}</label><input type="number" id="remThb" inputmode="decimal" placeholder="5000"></div>
+ <div><label>${t('နှုန်း — ၁ ဘတ် = ? ကျပ်','Rate — 1 ฿ = ? MMK')}</label><input type="number" id="remRate" inputmode="decimal" placeholder="${t('ဆိုင်နှုန်း ရိုက်ပါ','type shop rate')}"></div>
+ <div><label>${t('အခကြေးငွေ (฿)','Fee (฿)')}</label><input type="number" id="remFee" inputmode="decimal" placeholder="0"></div></div>
+ <button class="btn full" onclick="calcRemit()">${t('တွက်မယ်','Calculate')}</button>
+ <div class="bigout" id="remOut" style="font-size:16px"></div>
+ <p style="color:var(--mut);font-size:12.5px">${t('နှုန်းက နေ့တိုင်း ပြောင်းပါတယ် — ပို့ခါနီး ဆိုင်နှုန်းအစစ်ကို ရိုက်ထည့်ပါ၊ ဒီမှာ မခန့်မှန်းပါ။','Rates change daily — type the shop’s real rate; not guessed here.')}</p></div>
+ <div class="card"><h4>🏥 ${t('နေမကောင်းရင် ဘယ်သွားရမလဲ','Sick? Where to go')}</h4>
+ <label>${t('လက္ခဏာ ရွေးပါ','Pick a symptom')}</label>
+ <select id="symSel" onchange="clinicGuide()">
+ <option value="">— ${t('ရွေးပါ','choose')} —</option>
+ <option value="fever">${t('ဖျား / ချောင်းဆိုး','Fever / cough')}</option>
+ <option value="stomach">${t('ဗိုက်နာ / ဝမ်းလျှော','Stomach ache / diarrhoea')}</option>
+ <option value="injury">${t('အလုပ်မှာ ထိခိုက် / သွေးထွက်','Work injury / bleeding')}</option>
+ <option value="chest">${t('ရင်ဘတ်အောင့် / အသက်ရှူကြပ်','Chest pain / hard to breathe')}</option>
+ <option value="tooth">${t('သွားနာ','Toothache')}</option>
+ <option value="skin">${t('အရေပြား ယား/အနာ','Skin itch / sores')}</option></select>
+ <div id="clinicOut" style="margin-top:10px;font-size:14.5px"></div>
+ <p style="color:var(--mut);font-size:12.5px">${t('ဒါက ရောဂါရှာဖွေတာ မဟုတ်ပါ — ဘယ်သွားသင့်လဲ လမ်းညွှန်ရုံပါ။','This is not a diagnosis — only guidance on where to go.')}</p></div>
+ <div class="card"><h4>🚨 SOS — ${t('အရေးပေါ် အကူအညီ တောင်းမယ်','Send emergency help request')}</h4>
+ <p style="color:var(--mut);font-size:13.5px;margin:4px 0">${t('နှိပ်ရင် ကိုယ့်တည်နေရာပါတဲ့ စာကို ပြင်ပေးမယ် — LINE/မိသားစုဆီ ကိုယ်တိုင် ပို့ရပါမယ်။ တည်နေရာကို ခွင့်ပြုမှသာ ယူပါတယ်။','Builds a message with your location — you send it via LINE/family yourself. Location is taken only with your permission.')}</p>
+ <button class="btn full sosbtn" onclick="sosBuild()">🚨 SOS ${t('စာ ပြင်မယ်','build message')}</button>
+ <div id="sosOut" style="margin-top:10px;font-size:14px;white-space:pre-wrap"></div></div>
+ <div class="card"><h4>🛡️ ${t('အလုပ်ရှာ / အဆောင်ရှာ — လိမ်မခံရအောင် စစ်ပါ','Job / room hunting — scam checklist')}</h4>
+ ${SCAM.map((c,i)=>`<label class="chk ${scam[i]?'done':''}"><input type="checkbox" ${scam[i]?'checked':''} onchange="toggleScam(${i},this.checked)"><span>${esc(t(c[0],c[1]))}</span></label>`).join('')}</div>`;
+}
+function num(id){return parseFloat(($(id)||{}).value)||0}
+function money(n){return Math.round(n).toLocaleString('en-US')}
+function calcSalary(){
+ const day=num('salDay'),days=num('salDays'),oth=num('salOtH'),otx=num('salOtX')||1.5,ded=num('salDed'),got=num('salGot');
+ if(!day||!days){toast(t('နေ့စားခနဲ့ အလုပ်ရက် ရိုက်ပါ','Enter daily wage and work days'));return}
+ const base=day*days,ot=oth*(day/8)*otx,net=base+ot-ded;
+ let h=t(`အခြေခံ ${money(base)} ฿ + OT ${money(ot)} ฿ − ဖြတ် ${money(ded)} ฿<br>ရသင့်တာ ≈ <b>${money(net)} ฿</b>`,
+         `Base ${money(base)} ฿ + OT ${money(ot)} ฿ − deductions ${money(ded)} ฿<br>Should receive ≈ <b>${money(net)} ฿</b>`);
+ if(got){const diff=got-net;
+  h+='<br>'+(Math.abs(diff)<1?t('✅ Payslip နဲ့ ကိုက်ပါတယ်','✅ Matches payslip')
+   :diff<0?t(`🔴 ${money(-diff)} ฿ လျော့နေတယ် — HR ကို payslip ပြပြီး မေးပါ၊ မရရင် 1506 ဆက်ပါ`,`🔴 ${money(-diff)} ฿ short — ask HR with payslip; if unresolved call 1506`)
+   :t(`🟢 ${money(diff)} ฿ ပိုရထားတယ်`,`🟢 ${money(diff)} ฿ more than expected`))}
+ $('salOut').innerHTML=h;
+}
+function calcRemit(){
+ const thb=num('remThb'),rate=num('remRate'),fee=num('remFee');
+ if(!thb||!rate){toast(t('ဘတ်နဲ့ နှုန်း ရိုက်ပါ','Enter baht and rate'));return}
+ const mmk=(thb-fee)*rate;
+ $('remOut').innerHTML=t(`အိမ်ရောက်မယ့် ကျပ် ≈ <b>${money(mmk)} ကျပ်</b><br><span style="font-size:13px;color:var(--mut)">(${money(thb)} − အခ ${money(fee)}) × ${rate}</span>`,
+  `Home receives ≈ <b>${money(mmk)} MMK</b><br><span style="font-size:13px;color:var(--mut)">(${money(thb)} − fee ${money(fee)}) × ${rate}</span>`);
+}
+function clinicGuide(){
+ const v=$('symSel').value;const out=$('clinicOut');if(!v){out.innerHTML='';return}
+ const G={
+ fever:t('🌡️ အဖျားမကြီး၊ သောက်ဆေးနဲ့ နားလို့ရရင် ဆေးခန်း/ဆေးဆိုင်သွားပါ။ အဖျား ၂ ရက်ကျော်၊ အသက်ရှူကြပ်၊ မူးလဲရင် <b>ဆေးရုံ</b> တန်းသွားပါ။ ကိုယ့် ประกันสังคม ဆေးရုံက သက်သာပါတယ်။','🌡️ Mild fever: clinic/pharmacy and rest. Fever over 2 days, breathing trouble, or fainting: go to <b>hospital</b> now. Your Social Security hospital is cheapest.'),
+ stomach:t('🤢 ရေများများ သောက်ပါ။ ဝမ်းအကြိမ်များများ၊ သွေးပါ၊ ရေဓာတ်ခန်းခြောက် (ခံတွင်းခြောက်၊ မူး) ရင် <b>ဆေးရုံ</b> သွားပါ။','🤢 Drink lots of water. Frequent diarrhoea, blood, or dehydration signs: go to <b>hospital</b>.'),
+ injury:t('🩹 သွေးထွက်ရင် အဝတ်သန့်နဲ့ ဖိထားပါ။ အလုပ်မှာ ထိခိုက်တာ သူဌေးကို ချက်ချင်း ပြောပြီး <b>ဆေးရုံ</b> သွားပါ — အလုပ်သမား လျော်ကြေးရပိုင်ခွင့် ရှိပါတယ်၊ ဓာတ်ပုံ/စာရွက် သိမ်းပါ။ ပြင်းထန်ရင် <b>1669</b> ခေါ်ပါ။','🩹 Press bleeding with clean cloth. Tell the employer at once and go to <b>hospital</b> — work injuries may have compensation; keep photos/papers. Severe: call <b>1669</b>.'),
+ chest:t('🔴 <b>အခုချက်ချင်း 1669 ခေါ်ပါ</b> — ရင်ဘတ်အောင့်/အသက်ရှူကြပ်တာ စောင့်လို့ မရပါ။ ထိုင်ပြီး နားနေပါ၊ တစ်ယောက်ယောက်ကို အနားခေါ်ထားပါ။','🔴 <b>Call 1669 now</b> — chest pain / breathing trouble cannot wait. Sit, rest, keep someone nearby.'),
+ tooth:t('🦷 သွားဆေးခန်း (คลินิกทันตกรรม) သွားပါ — ဈေးကို ကုခါနီး အရင် မေးပါ။ မျက်နှာ ရောင်၊ အဖျားပါရင် ဆေးရုံ သွားပါ။','🦷 Go to a dental clinic (คลินิกทันตกรรม) — ask the price before treatment. Face swelling or fever: hospital.'),
+ skin:t('🧴 ဆေးခန်း/ဆေးဆိုင် ပြပါ။ အနာ ပြည်၊ နီရဲပျံ့၊ အဖျားပါရင် <b>ဆေးရုံ</b> သွားပါ။ အလုပ်ဓာတုပစ္စည်းကြောင့်ဆိုရင် သူဌေးကို ပြောပါ။','🧴 Clinic/pharmacy first. Pus, spreading redness, or fever: <b>hospital</b>. If caused by work chemicals, tell the employer.')};
+ out.innerHTML=G[v]||'';
+}
+function sosBuild(){
+ const build=loc=>{
+  const txt='🚨 SOS '+t('အကူအညီ လိုပါတယ်!','I need help!')+'\n'+
+   t('ကျွန်တော် မြန်မာအလုပ်သမားပါ။','I am a Myanmar worker.')+'\n'+
+   (loc?t('တည်နေရာ: ','Location: ')+loc+'\n':'')+
+   t('အရေးပေါ်: ရဲ 191 • လူနာတင်ကား 1669','Emergency: Police 191 • Ambulance 1669');
+  $('sosOut').innerHTML=esc(txt)+`<div class="btnrow"><button class="btn sm" onclick="shareText(${JSON.stringify(txt).replace(/"/g,'&quot;')})">📤 ${t('ပို့မယ်','Send')}</button>
+  <button class="btn sm ghost" onclick="lineShare(${JSON.stringify(txt).replace(/"/g,'&quot;')})">💚 LINE</button>
+  <a class="btn sm sosbtn" href="tel:191" style="text-decoration:none">📞 191</a>
+  <a class="btn sm sosbtn" href="tel:1669" style="text-decoration:none">📞 1669</a></div>`;
+ };
+ if(navigator.geolocation){toast(t('📍 တည်နေရာ ယူနေပါတယ်…','📍 Getting location…'));
+  navigator.geolocation.getCurrentPosition(p=>build('https://maps.google.com/?q='+p.coords.latitude+','+p.coords.longitude),
+   ()=>build(''),{timeout:8000})}
+ else build('');
+}
+function toggleScam(i,v){const s=JSON.parse(localStorage.getItem('guide_scam')||'[]');s[i]=v;
+ localStorage.setItem('guide_scam',JSON.stringify(s));renderToolsV2();go('tools')}
+function renderV2(){renderDash();renderDocsV2();renderToolsV2();renderPhrasesV2()}
+/* hooks */
+const _setLang=setLang;setLang=function(l){_setLang(l);renderV2()};
+const _renderDocs=renderDocs;renderDocs=function(){_renderDocs();renderDash();scheduleReminders()};
+renderV2();scheduleReminders();checkNotify();
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.AndroidGuide){
+ navigator.serviceWorker.register('guide-sw.js').catch(()=>{})}
+
 </script>
 </body></html>
