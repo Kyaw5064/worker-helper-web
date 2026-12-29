@@ -137,7 +137,7 @@ my:{title:"ဝက်စာရင်း",sub:"တစ်ချက်နှိပ�
  empty:"စာရင်း မရှိသေးဘူး ဟျောင် — ✍️ ထည့်ရန် ကနေ စထည့်ပါ",
  total:"စုစုပေါင်း",avgW:"ပျမ်းမျှ အလေးချိန်",avgP2:"ပျမ်းမျှ P2",avgBf4:"ပျမ်းမျှ BF4",
  outSpec:"စံမမီ",defectCount:"ချို့ယွင်းချက် အရေအတွက်",
- csv:"⬇️ CSV ထုတ်ရန်",share:"📤 ထိုင်းလို အစီရင်ခံစာ ပို့ရန်",copied:"ကူးပြီးပြီ 📋",
+ csv:"⬇️ CSV ထုတ်ရန်",share:"📤 ထိုင်းလို အစီရင်ခံစာ ပို့ရန်",copied:"ကူးပြီးပြီ 📋",lineShare:"💚 LINE နဲ့ ပို့ရန်",copyReport:"📋 အစီရင်ခံစာ ကူးရန်",dlApp:"📱 App ဒေါင်းလုပ်ရန် (LINE ပို့လို့ရ)",
  loginTitle:"Gmail နဲ့ ဝင်ရန်",loginHint:"မင်း Gmail နဲ့ ဒီ app ရဲ့ password ထည့်ပါ (worker app တွေမှာ သုံးတဲ့ အကောင့်ပဲ)။ ဝင်ထားရင် စာရင်းတွေ cloud မှာ သိမ်းပေးမယ် — ဖုန်းပြောင်းလည်း မပျောက်ဘူး။ မဝင်လည်း ဒီဖုန်းထဲမှာ မပျောက်ဘဲ သိမ်းထားတယ်။",
  email:"Gmail",password:"Password",login:"🔐 ဝင်မယ်",signup:"အကောင့်အသစ် ဖွင့်မယ်",logout:"ထွက်မယ်",
  loggedIn:"ဝင်ထားတယ်",syncNow:"☁️ အခု sync လုပ်မယ်",syncOk:"☁️ Cloud သိမ်းပြီးပြီ",syncFail:"⚠️ Cloud မရောက်သေးဘူး — ဒီဖုန်းထဲမှာ လုံခြုံစွာ သိမ်းထားတယ်၊ နောက်မှ ပြန်စမ်းမယ်",
@@ -166,7 +166,7 @@ th:{title:"รายงานซากสุกร",sub:"แตะครั้�
  empty:"ยังไม่มีข้อมูล — เริ่มที่ ✍️ บันทึก",
  total:"ทั้งหมด",avgW:"น้ำหนักเฉลี่ย",avgP2:"P2 เฉลี่ย",avgBf4:"BF4 เฉลี่ย",
  outSpec:"เกินเกณฑ์",defectCount:"จำนวนตำหนิ",
- csv:"⬇️ ส่งออก CSV",share:"📤 ส่งรายงาน (ไทย)",copied:"คัดลอกแล้ว 📋",
+ csv:"⬇️ ส่งออก CSV",share:"📤 ส่งรายงาน (ไทย)",copied:"คัดลอกแล้ว 📋",lineShare:"💚 ส่งทาง LINE",copyReport:"📋 คัดลอกรายงาน",dlApp:"📱 ดาวน์โหลดแอป (ส่งทาง LINE ได้)",
  loginTitle:"เข้าสู่ระบบด้วย Gmail",loginHint:"ใช้ Gmail และรหัสผ่านของแอปนี้ เมื่อเข้าสู่ระบบ ข้อมูลจะเก็บใน cloud — เปลี่ยนเครื่องก็ไม่หาย ไม่เข้าสู่ระบบก็เก็บในเครื่องนี้อย่างปลอดภัย",
  email:"Gmail",password:"รหัสผ่าน",login:"🔐 เข้าสู่ระบบ",signup:"สมัครบัญชีใหม่",logout:"ออกจากระบบ",
  loggedIn:"เข้าสู่ระบบแล้ว",syncNow:"☁️ Sync ตอนนี้",syncOk:"☁️ เก็บใน cloud แล้ว",syncFail:"⚠️ ยังส่ง cloud ไม่ได้ — ข้อมูลปลอดภัยในเครื่องนี้ จะลองใหม่ภายหลัง",
@@ -195,7 +195,7 @@ en:{title:"Pig Slaughter Report",sub:"One tap → auto next field ✨ Records ne
  empty:"No records yet — start at ✍️ Entry",
  total:"Total",avgW:"Avg weight",avgP2:"Avg P2",avgBf4:"Avg BF4",
  outSpec:"Out of spec",defectCount:"Defect counts",
- csv:"⬇️ Export CSV",share:"📤 Share report (Thai)",copied:"Copied 📋",
+ csv:"⬇️ Export CSV",share:"📤 Share report (Thai)",copied:"Copied 📋",lineShare:"💚 Send via LINE",copyReport:"📋 Copy report",dlApp:"📱 Download app (LINE-friendly)",
  loginTitle:"Log in with Gmail",loginHint:"Use your Gmail and this app's password. Logged in, records sync to cloud — safe even if you change phones. Not logged in, they stay safe on this phone.",
  email:"Gmail",password:"Password",login:"🔐 Log in",signup:"Create account",logout:"Log out",
  loggedIn:"Logged in",syncNow:"☁️ Sync now",syncOk:"☁️ Saved to cloud",syncFail:"⚠️ Cloud not reached yet — data is safe on this phone, will retry",
@@ -469,9 +469,15 @@ function renderSummary(){
     <tr><td>❌ ${t().fail} (ไม่ผ่าน)</td><td style="text-align:right"><b>${s.fail}</b></td></tr></table>
   </div>
   <div class="card">
+    <button class="btn" style="background:linear-gradient(120deg,#06c755,#00a63f);box-shadow:0 6px 16px rgba(6,199,85,.35)" onclick="shareLINE()">${t().lineShare}</button>
+    <div style="height:10px"></div>
     <button class="btn" onclick="shareReport()">${t().share}</button>
     <div style="height:10px"></div>
+    <button class="btn ghost" onclick="copyReport()">${t().copyReport}</button>
+    <div style="height:10px"></div>
     <button class="btn ghost" onclick="exportCSV()">${t().csv}</button>
+    <div style="height:10px"></div>
+    <a class="btn ghost" style="text-decoration:none;text-align:center" href="pig-download.html">${t().dlApp}</a>
   </div>`;
 }
 const TH_HEAD=["ลำดับ","ฟาร์มที่","ลำดับซาก","น้ำหนักซาก (40-49 kg)","P2 (≤ 2 cm)","BF4 (≤ 1.9 cm)","ผดผื่น > 50%","รอยขีดข่วน > 50%","ขาช้ำ","เยื่อหุ้มปอดติดซี่โครง","หนอง","อื่นๆ","ไม่ผ่าน"];
@@ -505,6 +511,20 @@ function thaiReport(){
     }).join("\n");
   }
   return txt;
+}
+const SITE="https://kyaw5064.github.io/worker-helper-web/";
+function reportLink(){
+  try{return SITE+"pig.html?v=2&r="+btoa(unescape(encodeURIComponent(thaiReport())))}catch(e){return SITE+"pig.html?v=2"}
+}
+function shareLINE(){
+  /* LINE cannot receive files reliably: send TEXT + a link, never a file */
+  const txt=thaiReport()+"\n\n🔗 ดูรายงาน / เปิดแอป: "+reportLink()+"\n📱 ดาวน์โหลดแอป: "+SITE+"pig-download.html";
+  location.href="https://line.me/R/msg/text/?"+encodeURIComponent(txt);
+}
+async function copyReport(){
+  const txt=thaiReport()+"\n\n🔗 "+reportLink();
+  try{await navigator.clipboard.writeText(txt);toast(t().copied)}
+  catch(e){prompt(t().copyReport,txt)}
 }
 async function shareReport(){
   const txt=thaiReport();
@@ -632,6 +652,16 @@ function importBackup(input){
 }
 window.addEventListener("online",()=>scheduleSync());
 render();
+try{
+  const r=new URLSearchParams(location.search).get("r");
+  if(r){
+    const txt=decodeURIComponent(escape(atob(r)));
+    const d=document.createElement("div");
+    d.className="card";d.style.cssText="margin:14px;white-space:pre-wrap;font-size:16px;line-height:1.7";
+    d.textContent=txt;
+    const v=document.getElementById("view");v.parentNode.insertBefore(d,v);
+  }
+}catch(e){}
 if(DB.auth)cloudSync(false);
 </script>
 </body>
