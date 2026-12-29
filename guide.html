@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="my"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>မြန်မာလမ်းညွှန် — ထိုင်းရောက် မြန်မာများအတွက်</title>
+<meta name="description" content="Visa, Work Permit, MOU, 90-day report, pink card, hospital, emergency — plain Burmese guide for Myanmar workers in Thailand.">
+<meta name="theme-color" content="#160f0d">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#160f0d;--card:#241a16;--card2:#2c201a;--line:#453128;--txt:#fff6ef;--mut:#c9a893;--org:#ff7a2f;--org2:#ffb03a;--red:#ff5a5a;--yel:#ffc53d;--grn:#3ddc84;--r:20px}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,'Noto Sans Myanmar','Pyidaungsu',sans-serif;background:radial-gradient(900px 480px at 85% -5%,#ff7a2f2e,transparent),radial-gradient(700px 500px at -15% 60%,#b83a1e22,transparent),var(--bg);color:var(--txt);min-height:100vh;line-height:1.65}
+.wrap{max-width:560px;margin:auto;padding:16px 14px 110px}
+header{display:flex;align-items:center;gap:12px;padding:6px 2px 14px;animation:fadeUp .5s both}
+.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,var(--org),#e84e1b);display:grid;place-items:center;font-size:25px;box-shadow:0 8px 24px #ff7a2f55;animation:float 3.5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+h1{font-size:23px;margin:0;line-height:1.3;background:linear-gradient(90deg,#ffd9a8,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:var(--mut);font-size:12.5px}
+.lang{margin-left:auto;display:flex;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px;flex:none}
+.lang button{border:0;background:transparent;color:var(--mut);font-weight:800;padding:7px 13px;border-radius:99px;cursor:pointer;font-size:13px;transition:.25s}
+.lang button.on{background:linear-gradient(135deg,var(--org),#e84e1b);color:#fff;box-shadow:0 4px 14px #ff7a2f66}
+.search{position:sticky;top:10px;z-index:20;display:flex;gap:8px;background:#241a16ee;backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px;padding:6px;margin-bottom:14px;box-shadow:0 10px 30px #0008}
+.search input{flex:1;background:transparent;border:0;outline:0;color:var(--txt);font-size:15px;padding:8px 10px;font-family:inherit;min-width:0}
+.search input::placeholder{color:#8f7261}
+.hero{background:linear-gradient(135deg,#3a1f12,#241a16 60%);border:1px solid #6b3a22;border-radius:24px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden;animation:fadeUp .55s .05s both}
+.hero:after{content:"🇲🇲";position:absolute;right:8px;bottom:-18px;font-size:96px;opacity:.13;transform:rotate(-8deg)}
+.hero h2{margin:0 0 6px;font-size:21px;line-height:1.45}
+.hero p{margin:0;color:#e8c9b2;font-size:14px;max-width:88%}
+.warnbox{background:#3a2410;border:1px solid #8a5a1e;color:#ffd9a0;border-radius:16px;padding:12px 14px;font-size:13px;margin-bottom:14px;animation:fadeUp .55s .1s both}
+.page{display:none}.page.on{display:block;animation:fadeUp .35s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h3.sec{font-size:17px;margin:20px 2px 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qcard{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:16px 14px;cursor:pointer;transition:.25s;animation:fadeUp .5s both}
+.qcard:active{transform:scale(.97)}
+.qcard .ic{font-size:30px;display:block;margin-bottom:6px}
+.qcard b{font-size:15px;display:block;line-height:1.45}
+.qcard span{color:var(--mut);font-size:12.5px}
+.emg{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
+.emg::-webkit-scrollbar{display:none}
+.emg a{flex:none;text-decoration:none;color:#fff;background:linear-gradient(135deg,#c62f2f,#8f1d1d);border:1px solid #ff7a7a55;border-radius:16px;padding:10px 14px;text-align:center;min-width:96px}
+.emg a b{font-size:19px;display:block;line-height:1.2}
+.emg a span{font-size:11.5px;color:#ffd2d2}
+.topic{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;overflow:hidden;animation:fadeUp .45s both}
+.topic>button{width:100%;display:flex;align-items:center;gap:12px;background:none;border:0;color:var(--txt);text-align:left;padding:15px 16px;cursor:pointer;font-family:inherit}
+.topic .ic{font-size:25px;flex:none;width:44px;height:44px;display:grid;place-items:center;background:#ff7a2f1f;border:1px solid #ff7a2f33;border-radius:14px}
+.topic b{font-size:15.5px;line-height:1.45;display:block}
+.topic small{color:var(--mut);font-size:12.5px;display:block;line-height:1.45}
+.topic .arr{margin-left:auto;color:var(--org);font-size:18px;transition:.3s;flex:none}
+.topic.open .arr{transform:rotate(180deg)}
+.tbody{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.topic.open .tbody{max-height:1400px}
+.tinner{padding:2px 18px 16px 18px;border-top:1px solid var(--line)}
+.tinner ul{margin:12px 0 4px;padding-left:20px}
+.tinner li{margin-bottom:8px;font-size:14.5px;color:#f3e2d4}
+.tinner li::marker{color:var(--org)}
+.twarn{background:#3a1414;border:1px solid #7a2b2b;color:#ffb4b4;border-radius:12px;padding:10px 12px;font-size:13.5px;margin-top:10px}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.card h4{margin:0 0 10px;font-size:16px}
+label{font-size:13px;color:var(--mut);display:block;margin:10px 0 4px}
+input,select,textarea{width:100%;background:#1a120e;border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:12px;font-size:15px;font-family:inherit;outline:none}
+input:focus,select:focus{border-color:var(--org)}
+.btn{display:inline-block;border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:15px;border-radius:14px;padding:13px 18px;background:linear-gradient(135deg,var(--org),#e84e1b);color:#fff;box-shadow:0 8px 22px #ff7a2f44;transition:.2s;text-align:center}
+.btn:active{transform:scale(.97)}
+.btn.full{width:100%;margin-top:14px}
+.btn.ghost{background:transparent;border:1.5px solid var(--org);color:#ffb03a;box-shadow:none}
+.btn.sm{padding:8px 13px;font-size:13px;border-radius:11px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.doc{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-left:6px solid var(--grn);border-radius:18px;padding:14px 16px;margin-bottom:10px;animation:fadeUp .4s both}
+.doc.y{border-left-color:var(--yel)}.doc.r{border-left-color:var(--red)}
+.doc .top{display:flex;align-items:center;gap:10px}
+.doc b{font-size:16px}
+.doc .days{margin-left:auto;font-weight:900;font-size:15px;padding:4px 12px;border-radius:99px;background:#3ddc8422;color:var(--grn);white-space:nowrap}
+.doc.y .days{background:#ffc53d22;color:var(--yel)}.doc.r .days{background:#ff5a5a22;color:var(--red);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.55}}
+.doc .meta{color:var(--mut);font-size:13px;margin-top:3px}
+.doc .acts{display:flex;gap:8px;margin-top:10px}
+.doc .acts button{flex:1;padding:8px;border-radius:10px;border:1px solid var(--line);background:#1a120e;color:var(--mut);font-weight:700;cursor:pointer;font-family:inherit;font-size:13px}
+.sampletag{font-size:11px;background:#ffc53d33;color:var(--yel);padding:2px 8px;border-radius:99px;font-weight:800}
+.empty{text-align:center;color:var(--mut);padding:26px 10px;font-size:14px}
+.choice{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);color:var(--txt);border-radius:16px;padding:14px 16px;margin-bottom:9px;cursor:pointer;font-family:inherit;font-size:15px;font-weight:700;transition:.2s}
+.choice:active{transform:scale(.98)}
+.choice.sel{border-color:var(--org);background:#3a2113;box-shadow:0 6px 20px #ff7a2f33}
+.choice small{display:block;color:var(--mut);font-weight:400;font-size:12.5px;margin-top:2px}
+.result{display:none;background:linear-gradient(150deg,#3a2113,#241a16);border:1.5px solid var(--org);border-radius:var(--r);padding:18px;margin-top:6px;animation:fadeUp .4s both}
+.result.on{display:block}
+.result h4{margin:0 0 8px;font-size:17px;color:#ffb03a}
+.result ul{margin:0;padding-left:20px}.result li{margin-bottom:7px;font-size:14.5px}
+.phrase{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:9px}
+.phrase b{font-size:15px;display:block;line-height:1.45}
+.phrase span{color:var(--mut);font-size:13px;display:block}
+.phrase .th{color:#ffb03a;font-size:14px}
+.spk{margin-left:auto;flex:none;width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--org),#e84e1b);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 6px 16px #ff7a2f55}
+.spk:active{transform:scale(.92)}
+.chk{display:flex;gap:11px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font-size:14.5px}
+.chk input{width:21px;height:21px;flex:none;margin-top:2px;accent-color:var(--org)}
+.chk.done span{text-decoration:line-through;color:var(--mut)}
+.bigout{font-size:19px;font-weight:900;color:#ffb03a;text-align:center;padding:12px 4px 2px;line-height:1.55}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(540px,94vw);display:flex;background:#241a16f2;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:6px;z-index:30;box-shadow:0 16px 40px #000c}
+nav button{flex:1;border:0;background:transparent;color:var(--mut);font-family:inherit;font-weight:800;font-size:11.5px;padding:8px 2px;border-radius:16px;cursor:pointer;transition:.25s;line-height:1.35}
+nav button .nic{font-size:20px;display:block}
+nav button.on{background:linear-gradient(135deg,var(--org),#e84e1b);color:#fff;box-shadow:0 6px 18px #ff7a2f55}
+footer{color:#8f7261;font-size:12.5px;text-align:center;padding:22px 8px 4px;line-height:1.7}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#fff;color:#241a16;font-weight:800;padding:11px 20px;border-radius:99px;opacity:0;pointer-events:none;transition:.35s;z-index:50;font-size:14px;box-shadow:0 12px 30px #000a;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media print{nav,.search,.lang,.btn,.btnrow{display:none!important}body{background:#fff;color:#000}.wrap{padding-bottom:20px}.page{display:block!important}.topic .tbody{max-height:none!important}}
+</style></head><body><div class="wrap">
+<header><div class="logo">🧭</div><div><h1 data-my="မြန်မာလမ်းညွှန်" data-en="Myanmar Guide">မြန်မာလမ်းညွှန်</h1><div class="tag" data-my="ထိုင်းရောက် မြန်မာများအတွက် • အကုန်ရှင်းပြ" data-en="For Myanmar people in Thailand • Everything explained">ထိုင်းရောက် မြန်မာများအတွက် • အကုန်ရှင်းပြ</div></div>
+<div class="lang"><button id="langMy" class="on" onclick="setLang('my')">မြန်မာ</button><button id="langEn" onclick="setLang('en')">EN</button></div></header>
+
+<div class="search"><span style="align-self:center;padding-left:8px">🔍</span><input id="q" oninput="doSearch(this.value)" placeholder="ရှာပါ — visa, MOU, ဆေးရုံ, ရက် ၉၀…"></div>
+<div id="searchBox"></div>
+
+<!-- HOME -->
+<section class="page on" id="page-home">
+<div class="hero"><h2 data-my="နားမလည်တာတွေ အကုန် ဒီမှာရှိတယ် 💪" data-en="Everything confusing, explained here 💪">နားမလည်တာတွေ အကုန် ဒီမှာရှိတယ် 💪</h2>
+<p data-my="Visa • Work Permit • MOU • ပန်းရောင်ကတ် • ရက် ၉၀ • ဆေးရုံ • လစာ • ရဲ — မြန်မာလို ရိုးရိုးရှင်းရှင်း ဖတ်ပါ။" data-en="Visa • Work Permit • MOU • Pink Card • 90-day • Hospital • Salary • Police — in plain language.">Visa • Work Permit • MOU • ပန်းရောင်ကတ် • ရက် ၉၀ • ဆေးရုံ • လစာ • ရဲ — မြန်မာလို ရိုးရိုးရှင်းရှင်း ဖတ်ပါ။</p></div>
+<div class="warnbox" data-my="⚠️ ဒါက အထွေထွေ လမ်းညွှန်ပါ။ စည်းမျဉ်း/အခကြေးငွေ ပြောင်းနိုင်လို့ လုပ်ခါနီး သူဌေး၊ သံရုံး၊ Immigration (ตม.) မှာ အတည်ပြုပါ။ အခကြေးငွေကို ဒီမှာ မခန့်မှန်းထားပါ — “အတည်ပြုပါ” လို့ မှတ်ထားတဲ့နေရာ သေချာမေးပါ။" data-en="⚠️ General guidance only. Rules/fees can change — confirm with your employer, the Embassy, or Immigration (ตม.) before acting. Fees are not guessed here; ask where marked “verify”.">⚠️ ဒါက အထွေထွေ လမ်းညွှန်ပါ။ စည်းမျဉ်း/အခကြေးငွေ ပြောင်းနိုင်လို့ လုပ်ခါနီး သူဌေး၊ သံရုံး၊ Immigration (ตม.) မှာ အတည်ပြုပါ။</div>
+
+<h3 class="sec" data-my="🚨 အရေးပေါ် ဖုန်းနံပါတ် (နှိပ်ပြီး ခေါ်ပါ)" data-en="🚨 Emergency numbers (tap to call)">🚨 အရေးပေါ် ဖုန်းနံပါတ် (နှိပ်ပြီး ခေါ်ပါ)</h3>
+<div class="emg" id="emgRow"></div>
+
+<h3 class="sec" data-my="⚡ အမြန်ဝင်ရန်" data-en="⚡ Quick access">⚡ အမြန်ဝင်ရန်</h3>
+<div class="grid" id="quickGrid"></div>
+
+<h3 class="sec" data-my="📌 လူတိုင်း သိသင့်တာ" data-en="📌 Everyone should know">📌 လူတိုင်း သိသင့်တာ</h3>
+<div id="homeTopics"></div>
+</section>
+
+<!-- DOCS -->
+<section class="page" id="page-docs">
+<div class="hero"><h2 data-my="🪪 ကျွန်တော့် စာရွက်စာတမ်း" data-en="🪪 My documents">🪪 ကျွန်တော့် စာရွက်စာတမ်း</h2>
+<p data-my="သက်တမ်းကုန်ရက် ထည့်ထားပါ — ရက်ဘယ်လောက် ကျန်သေးလဲ အရောင်နဲ့ ပြပေးမယ်။ ဒီဖုန်းထဲမှာပဲ သိမ်းတယ်၊ မပျောက်ဘူး။" data-en="Add expiry dates — see days left in colour. Saved on this phone only, never lost.">သက်တမ်းကုန်ရက် ထည့်ထားပါ — ရက်ဘယ်လောက် ကျန်သေးလဲ အရောင်နဲ့ ပြပေးမယ်။</p></div>
+<div id="remindBox"></div>
+<div id="docList"></div>
+<div class="card"><h4 id="formTitle" data-my="➕ စာရွက်အသစ် ထည့်မယ်" data-en="➕ Add a document">➕ စာရွက်အသစ် ထည့်မယ်</h4>
+<label data-my="စာရွက်အမျိုးအစား" data-en="Document type">စာရွက်အမျိုးအစား</label>
+<select id="dType"></select>
+<label data-my="အမည် (ကိုယ်ပိုင် မှတ်ချက်)" data-en="Name / note">အမည် (ကိုယ်ပိုင် မှတ်ချက်)</label>
+<input id="dName" placeholder="ဥပမာ — ကျွန်တော့် Visa">
+<label data-my="သက်တမ်းကုန်ရက်" data-en="Expiry date">သက်တမ်းကုန်ရက်</label>
+<input id="dDate" type="date">
+<label data-my="မှတ်ချက် (ရွေးချယ်နိုင်)" data-en="Note (optional)">မှတ်ချက် (ရွေးချယ်နိုင်)</label>
+<input id="dNote" placeholder="ဥပမာ — သူဌေးဆီ မေးရမယ်">
+<button class="btn full" onclick="saveDoc()" data-my="💾 သိမ်းမယ်" data-en="💾 Save">💾 သိမ်းမယ်</button>
+<button class="btn ghost full" id="cancelEdit" style="display:none" onclick="cancelEditFn()" data-my="မပြင်တော့ဘူး" data-en="Cancel edit">မပြင်တော့ဘူး</button>
+</div>
+<div class="btnrow">
+<button class="btn sm ghost" onclick="shareDocs()" data-my="📤 စာရင်း မျှဝေ/ကူးယူ" data-en="📤 Share / copy list">📤 စာရင်း မျှဝေ/ကူးယူ</button>
+<button class="btn sm ghost" onclick="exportDocs()" data-my="⬇️ ဖိုင်ထုတ်မယ်" data-en="⬇️ Export file">⬇️ ဖိုင်ထုတ်မယ်</button>
+<button class="btn sm ghost" onclick="removeSamples()" data-my="🧹 နမူနာတွေ ဖျက်" data-en="🧹 Remove samples">🧹 နမူနာတွေ ဖျက်</button>
+</div>
+<p style="color:var(--mut);font-size:13px" data-my="🟢 ရက် ၉၀+ ကျန် = အေးဆေး • 🟡 ရက် ၉၀ အတွင်း = ပြင်ဆင်ပါ • 🔴 ရက် ၃၀ အတွင်း/ကုန်ပြီ = အခုချက်ချင်း လုပ်ပါ" data-en="🟢 90+ days = fine • 🟡 within 90 = prepare • 🔴 within 30 / expired = act now">🟢 ရက် ၉၀+ ကျန် = အေးဆေး • 🟡 ရက် ၉၀ အတွင်း = ပြင်ဆင်ပါ • 🔴 ရက် ၃၀ အတွင်း/ကုန်ပြီ = အခုချက်ချင်း လုပ်ပါ</p>
+</section>
+
+<!-- GUIDE -->
+<section class="page" id="page-guide">
+<div class="hero"><h2 data-my="🧭 ငါ ဘယ်အုပ်စုလဲ?" data-en="🧭 Which group am I?">🧭 ငါ ဘယ်အုပ်စုလဲ?</h2>
+<p data-my="ကိုယ်ရှိတဲ့ စာရွက်ကို နှိပ်ပါ — ဘာအဓိပ္ပာယ်လဲ၊ နောက်ဘာလုပ်ရမလဲ ပြောပြမယ်။" data-en="Tap what documents you have — what it means and your next steps.">ကိုယ်ရှိတဲ့ စာရွက်ကို နှိပ်ပါ — ဘာအဓိပ္ပာယ်လဲ၊ နောက်ဘာလုပ်ရမလဲ ပြောပြမယ်။</p></div>
+<div id="finder"></div>
+<div id="finderResult" class="result"></div>
+<h3 class="sec" data-my="🔄 သက်တမ်းတိုး လမ်းညွှန် အဆင့်ဆင့်" data-en="🔄 Renewal guides, step by step">🔄 သက်တမ်းတိုး လမ်းညွှန် အဆင့်ဆင့်</h3>
+<div id="guideTopics"></div>
+</section>
+
+<!-- LIFE -->
+<section class="page" id="page-life">
+<div class="hero"><h2 data-my="🏠 နေ့စဉ်ဘဝ" data-en="🏠 Daily life">🏠 နေ့စဉ်ဘဝ</h2>
+<p data-my="ဆေးရုံ၊ လစာ၊ ဘဏ်၊ ဆိုင်ကယ်၊ ရဲ၊ လိမ်လည်မှု — ထိုင်းမှာ နေရင်း သိသင့်တာအကုန်။" data-en="Hospital, salary, bank, motorbike, police, scams — everything for living in Thailand.">ဆေးရုံ၊ လစာ၊ ဘဏ်၊ ဆိုင်ကယ်၊ ရဲ၊ လိမ်လည်မှု — ထိုင်းမှာ နေရင်း သိသင့်တာအကုန်။</p></div>
+<div id="lifeTopics"></div>
+</section>
+
+<!-- TOOLS -->
+<section class="page" id="page-tools">
+<div class="card"><h4 data-my="📅 ရက် ၉၀ တွက်စက် (TM47)" data-en="📅 90-day calculator (TM47)">📅 ရက် ၉၀ တွက်စက် (TM47)</h4>
+<label data-my="နောက်ဆုံး ဝင်လာရက် / နောက်ဆုံး report ရက်" data-en="Last entry date / last report date">နောက်ဆုံး ဝင်လာရက် / နောက်ဆုံး report ရက်</label>
+<input type="date" id="d90"><button class="btn full" onclick="calc90()" data-my="တွက်မယ်" data-en="Calculate">တွက်မယ်</button>
+<div class="bigout" id="out90"></div></div>
+
+<div class="card"><h4 data-my="⏳ သက်တမ်း ရေတွက်စက်" data-en="⏳ Expiry countdown">⏳ သက်တမ်း ရေတွက်စက်</h4>
+<label data-my="သက်တမ်းကုန်ရက် ရွေးပါ" data-en="Pick an expiry date">သက်တမ်းကုန်ရက် ရွေးပါ</label>
+<input type="date" id="dExp"><button class="btn full" onclick="calcExp()" data-my="တွက်မယ်" data-en="Calculate">တွက်မယ်</button>
+<div class="bigout" id="outExp"></div></div>
+
+<div class="card"><h4 data-my="✅ မမေ့ဖို့ စစ်ဆေးစာရင်း" data-en="✅ Don't-forget checklist">✅ မမေ့ဖို့ စစ်ဆေးစာရင်း</h4>
+<div id="chkList"></div>
+<div class="btnrow"><button class="btn sm ghost" onclick="shareChecklist()" data-my="📤 မျှဝေ/ကူးယူ" data-en="📤 Share / copy">📤 မျှဝေ/ကူးယူ</button>
+<button class="btn sm ghost" onclick="window.print()" data-my="🖨️ ပုံနှိပ်မယ်" data-en="🖨️ Print">🖨️ ပုံနှိပ်မယ်</button></div></div>
+
+<h3 class="sec" data-my="🗣️ ထိုင်းစကား အရေးကြီးတာတွေ (🔊 နှိပ်နားထောင်)" data-en="🗣️ Essential Thai phrases (tap 🔊)">🗣️ ထိုင်းစကား အရေးကြီးတာတွေ (🔊 နှိပ်နားထောင်)</h3>
+<div id="phraseList"></div>
+
+<h3 class="sec" data-my="❓ မေးလေ့ရှိတာတွေ (FAQ)" data-en="❓ Frequently asked">❓ မေးလေ့ရှိတာတွေ (FAQ)</h3>
+<div id="faqList"></div>
+</section>
+
+<footer data-my="မြန်မာလမ်းညွှန် • အထွေထွေ အချက်အလက်သာ ဖြစ်ပါတယ် — တရားဝင် စည်းမျဉ်းအတွက် Immigration (ตม.)၊ အလုပ်သမားဌာန၊ မြန်မာသံရုံး၊ ကိုယ့်သူဌေးဆီ အတည်ပြုပါ။" data-en="Myanmar Guide • General information only — for official rules confirm with Immigration (ตม.), Labour office, Myanmar Embassy, or your employer.">မြန်မာလမ်းညွှန် • အထွေထွေ အချက်အလက်သာ ဖြစ်ပါတယ် — တရားဝင် စည်းမျဉ်းအတွက် Immigration (ตม.)၊ အလုပ်သမားဌာန၊ မြန်မာသံရုံး၊ ကိုယ့်သူဌေးဆီ အတည်ပြုပါ။</footer>
+</div>
+
+<nav id="bottomNav"></nav>
+<div class="toast" id="toast"></div>
+<script>
+let LANG=localStorage.getItem('guide_lang')||'my';
+const $=id=>document.getElementById(id);
+const t=(my,en)=>LANG==='my'?my:en;
+function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2400)}
+function fmtDate(d){if(!d)return'—';const x=new Date(d+'T00:00:00');return x.toLocaleDateString(LANG==='my'?'my-MM':'en-GB',{day:'2-digit',month:'short',year:'numeric'})}
+function daysLeft(d){const a=new Date();a.setHours(0,0,0,0);const b=new Date(d+'T00:00:00');return Math.round((b-a)/864e5)}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+const EMG=[
+['191','ရဲ','Police'],['1669','လူနာတင်ကား','Ambulance'],['1155','ခရီးသွားရဲ','Tourist Police'],
+['199','မီးသတ်','Fire'],['1506','အလုပ်သမား','Labour'],['1694','အလုပ်အကိုင် hotline','Employment hotline']];
+
+const DOCTYPES=[
+['visa','🛂 Visa (ဗီဇာ)','🛂 Visa'],['wp','💼 Work Permit (ใบอนุญาตทำงาน)','💼 Work Permit'],
+['passport','📘 Passport / CI','📘 Passport / CI'],['pink','🩷 ပန်းရောင်ကတ် (บัตรชมพู)','🩷 Pink Card'],
+['tm47','📅 ရက် ၉၀ report (TM47)','📅 90-day report (TM47)'],['tm30','🏠 TM30 (နေရပ်အကြောင်းကြား)','🏠 TM30 (address notice)'],
+['mou','🤝 MOU စာချုပ်','🤝 MOU contract'],['other','📄 အခြားစာရွက်','📄 Other document']];
+const dtypeLabel=k=>{const f=DOCTYPES.find(x=>x[0]===k);return f?t(f[1],f[2]):k};
+
+const FINDER=[
+{id:'mou',ic:'🤝',my:'MOU နဲ့ လာတယ်',en:'I came through MOU',myS:'စာချုပ်နဲ့ တရားဝင် လာသူ',enS:'Legal contract worker',
+ myB:['MOU ဆိုတာ မြန်မာ-ထိုင်း အစိုးရနှစ်ခု သဘောတူညီချက်နဲ့ တရားဝင် အလုပ်လာလုပ်တာပါ။','သင့်မှာ Passport/CI + Visa + Work Permit ရှိသင့်ပြီး သူဌေးအမည်နဲ့ ချိတ်ထားပါတယ်။','သက်တမ်းတိုးတာကို သူဌေးက စီစဉ်ပေးလေ့ရှိတယ် — ကုန်ခါနီး ၂-၃ လ အလိုကတည်းက သူဌေး/HR ကို မေးပါ။','သူဌေးပြောင်းချင်ရင် ကိုယ့်သဘောနဲ့ မပြောင်းပါနဲ့ — စည်းမျဉ်းရှိလို့ အလုပ်သမားဌာန/သူဌေးနဲ့ အရင်မေးပါ။','စာရွက်မိတ္တူ ဖုန်းထဲ ဓာတ်ပုံရိုက် သိမ်းထားပါ။'],
+ enB:['MOU means you came legally under the Myanmar–Thailand government agreement.','You should have Passport/CI + Visa + Work Permit tied to your employer.','Your employer usually arranges renewal — ask HR 2–3 months before expiry.','Do not change employer on your own — there are rules; ask the Labour office/employer first.','Keep photos of all documents on your phone.']},
+{id:'pink',ic:'🩷',my:'ပန်းရောင်ကတ် ရှိတယ်',en:'I have a Pink Card',myS:'บัตรชมพู • မှတ်ပုံတင်ထားသူ',enS:'บัตรชมพู • registered worker',
+ myB:['ပန်းရောင်ကတ် (บัตรชมพู) က ထိုင်းမှာ မှတ်ပုံတင်ထားတဲ့ အလုပ်သမားကတ်ပါ — ၁၃ လုံး နံပါတ် ပါပါတယ်။','ကတ်တစ်ခုတည်းနဲ့ မလုံလောက်ပါ — Work Permit / သက်တမ်းရှိတဲ့ စာရွက်နဲ့ တွဲမှ အလုပ်လုပ်ခွင့် ခိုင်မာပါတယ်။','သက်တမ်းတိုးချိန် အစိုးရ ကြေညာတဲ့ ကာလအတွင်း သူဌေးနဲ့ အတူ လုပ်ရလေ့ရှိတယ် — ကြေညာချက် မလွတ်အောင် သတိထားပါ။','ခရီးသွားရင် ကတ်မူရင်း + စာရွက်မိတ္တူ ယူသွားပါ။'],
+ enB:['The Pink Card (บัตรชมพู) is your registered worker ID card with a 13-digit number.','The card alone is not enough — you also need a valid Work Permit/documents to work legally.','Renewal usually happens in government-announced windows with your employer — do not miss announcements.','Carry the original card + copies when travelling.']},
+{id:'passport',ic:'📘',my:'Passport + Visa ရှိတယ်',en:'Passport + Visa',myS:'ကိုယ့်ဘာသာ လာသူ',enS:'Came on my own',
+ myB:['Passport နဲ့ Visa ရှိပေမယ့် အလုပ်လုပ်ဖို့ Work Permit သီးခြား လိုပါတယ် — Visa တစ်ခုတည်းနဲ့ အလုပ်လုပ်လို့ မရပါ။','Visa အမျိုးအစား (tourist / Non-B စသည်) အလိုက် လုပ်ခွင့် ကွာပါတယ် — ကိုယ့် Visa ကို စစ်ပါ။','ရက် ၉၀ report (TM47) နဲ့ TM30 နေရပ်အကြောင်းကြားကို မမေ့ပါနဲ့။','သက်တမ်းကုန်ခါနီး Immigration (ตม.) မှာ တိုးရမလား၊ ထွက်ရမလား ကြိုမေးပါ — overstay မဖြစ်စေနဲ့။'],
+ enB:['Passport + Visa alone does not allow work — you need a separate Work Permit.','Rights depend on your visa type (tourist / Non-B etc.) — check yours.','Do not forget the 90-day report (TM47) and TM30 address notice.','Before expiry, ask Immigration (ตม.) about extension or exit — avoid overstay.']},
+{id:'border',ic:'🛂',my:'နယ်စပ်ကတ် / Border Pass',en:'Border Pass',myS:'နယ်စပ် ဖြတ်သန်းကတ်',enS:'Border crossing pass',
+ myB:['Border Pass က နယ်စပ်အနီး သတ်မှတ်ဧရိယာအတွင်း သွားလာဖို့ပါ — တစ်နိုင်ငံလုံး သွားဖို့/အလုပ်လုပ်ဖို့ မဟုတ်ပါ။','သတ်မှတ်ဧရိယာပြင် ထွက်ရင် ပြဿနာ တက်နိုင်ပါတယ် — ဘယ်ထိ သွားလို့ရလဲ အရင်မေးပါ။','အလုပ်လုပ်ချင်ရင် MOU ဒါမှမဟုတ် မှတ်ပုံတင် လမ်းကြောင်း ရှိမရှိ သူဌေး/အလုပ်သမားဌာနမှာ မေးပါ။'],
+ enB:['A Border Pass is for the designated border area only — not for travelling/working nationwide.','Leaving the allowed area can cause problems — ask how far you may go.','To work, ask an employer/Labour office about MOU or registration routes.']},
+{id:'none',ic:'⚠️',my:'စာရွက် မရှိဘူး / ကုန်နေပြီ',en:'No documents / expired',myS:'အမြန် အကူအညီ လိုသူ',enS:'Needs help quickly',
+ myB:['စိတ်မပူပါနဲ့၊ ဒါပေမယ့် မစောင့်ပါနဲ့ — သူဌေး၊ ယုံကြည်ရတဲ့ အဖွဲ့အစည်း၊ မြန်မာသံရုံးကို အရင် ဆက်သွယ်ပါ။','အစိုးရ မှတ်ပုံတင် ဖွင့်ပေးတဲ့ ကာလတွေ ရှိတတ်ပါတယ် — ကြေညာချက် နားစွင့်ထားပါ။','ပွဲစား/လူလိမ်ကို ပိုက်ဆံ အရင်မပေးပါနဲ့ — စာရွက်အတု လုပ်ပေးမယ်ဆိုရင် ငြင်းပါ။','ရဲစစ်ဆေးခံရရင် ရိုးသားစွာ ပြောပါ၊ ထွက်မပြေးပါနဲ့၊ သူဌေး/မိသားစုကို ဖုန်းဆက်ခွင့် တောင်းပါ။'],
+ enB:['Do not panic, but do not wait — contact your employer, a trusted organisation, or the Myanmar Embassy first.','The government sometimes opens registration windows — watch for announcements.','Do not pay brokers upfront — refuse fake documents.','If checked by police, be honest, do not run, and ask to call your employer/family.']}
+];
+const TOPICS=[
+/* ===== GUIDE ===== */
+{id:'mou-renew',cat:'guide',ic:'🤝',myT:'MOU သက်တမ်းတိုးနည်း',enT:'MOU renewal',myS:'အချိန်ဇယားနဲ့ အဆင့်ဆင့်',enS:'Timeline and steps',
+my:['၁။ သက်တမ်းကုန်ခါနီး ၂-၃ လ အလိုမှာ သူဌေး/HR ကို “သက်တမ်းတိုးမလား” အရင်မေးပါ — နောက်ကျရင် မမီတော့ပါ။','၂။ Passport/CI သက်တမ်း ကျန်သေးလား စစ်ပါ — စာအုပ်ကုန်ခါနီးရင် စာအုပ်အရင် တိုးရပါတယ်။','၃။ သူဌေးက အလုပ်သမားဌာန (กรมการจัดหางาน) နဲ့ Immigration (ตม.) မှာ စာရွက်တင်ပေးလေ့ရှိတယ် — ကိုယ်လိုက်ရမယ့်ရက် မေးထားပါ။','၄။ ကျန်းမာရေးစစ်ဆေးမှု (ตรวจสุขภาพ) လိုနိုင်ပါတယ် — ဆေးရုံသွားရမယ့်ရက် မလွတ်ပါနဲ့။','၅။ ပြီးရင် Visa အသစ် + Work Permit အသစ် ရမယ် — ရက်စွဲ စစ်ပြီး ဒီ app ထဲ ထည့်မှတ်ပါ။','အခကြေးငွေ ဘယ်သူပေးရမလဲ သူဌေးနဲ့ ကြိုညှိပါ (အတည်ပြုပါ) — ပြေစာ တောင်းထားပါ။'],
+en:['1. Ask your employer/HR 2–3 months before expiry — late means too late.','2. Check your Passport/CI validity first; renew the book first if needed.','3. The employer usually files with the Labour office (กรมการจัดหางาน) and Immigration (ตม.) — ask which days you must go.','4. A health check (ตรวจสุขภาพ) may be required — do not miss the hospital day.','5. You then get a new Visa + Work Permit — check dates and save them in this app.','Agree who pays fees with your employer beforehand (verify) — keep receipts.'],
+myW:'⚠️ သက်တမ်းကုန်ပြီးမှ တိုးလို့မရတာ များပါတယ် — ကုန်ရက်ကို စောစော မှတ်ထားပါ။',enW:'⚠️ Renewal after expiry is often impossible — track your date early.'},
+{id:'visa-ext',cat:'guide',ic:'🛂',myT:'Visa သက်တမ်းတိုး (ต่อวีซ่า)',enT:'Visa extension (ต่อวีซ่า)',myS:'Immigration ตม. မှာ လုပ်ရတာ',enS:'At Immigration (ตม.)',
+my:['Visa တိုးတာကို Immigration (สำนักงานตรวจคนเข้าเมือง / ตม.) မှာ လုပ်ပါတယ်။','လိုတာများ — Passport မူရင်း၊ ဓာတ်ပုံ၊ TM30 နေရပ်အထောက်အထား၊ သူဌေးစာရွက် (အလုပ်ဗီဇာဆိုရင်)။ အမျိုးအစားအလိုက် ကွာလို့ ကြိုမေးပါ။','ကုန်ခါနီး ရက်ပိုင်းအလို သွားပါ — ကုန်တဲ့နေ့မှ မသွားပါနဲ့။','အခကြေးငွေ ရှိပါတယ် (ပမာဏ အတည်ပြုပါ) — ပြေစာ သိမ်းထားပါ။','တိုးပြီးရင် stamp ရက်စွဲ ကိုယ်တိုင် စစ်ပါ — မှားနေရင် ချက်ချင်း ပြန်ပြောပါ။'],
+en:['Visa extension is done at Immigration (สำนักงานตรวจคนเข้าเมือง / ตม.).','Usually needed: original Passport, photo, TM30 proof, employer documents (for work visa). Varies by type — ask first.','Go a few days before expiry, not on the last day.','There is a fee (verify amount) — keep the receipt.','Check the new stamp date yourself; report mistakes immediately.']},
+{id:'wp-renew',cat:'guide',ic:'💼',myT:'Work Permit သက်တမ်းတိုး',enT:'Work Permit renewal',myS:'ใบอนุญาตทำงาน • အလုပ်လုပ်ခွင့်',enS:'ใบอนุญาตทำงาน • permission to work',
+my:['Work Permit က “ဒီသူဌေး၊ ဒီအလုပ်၊ ဒီနေရာမှာ လုပ်ခွင့်” ပါ — သူဌေးပြောင်းရင် အသစ် လုပ်ရပါတယ်။','တိုးတာကို သူဌေးက အလုပ်သမားဌာနမှာ တင်ပေးလေ့ရှိတယ် — Visa သက်တမ်းနဲ့ တွဲနေလို့ နှစ်ခုလုံး စစ်ပါ။','ကတ်/စာအုပ် ရရင် အမည်၊ သူဌေးအမည်၊ ကုန်ရက် မှန်လား စစ်ပါ။','Work Permit မရှိဘဲ အလုပ်လုပ်ရင် ကိုယ်ရော သူဌေးပါ ဒဏ်ရိုက်ခံရနိုင်ပါတယ်။'],
+en:['A Work Permit allows work for that employer, job, and place — changing employer means a new one.','The employer usually renews it at the Labour office; it is linked to your Visa — check both.','When you get the card/book, verify name, employer, and expiry date.','Working without one can fine both you and the employer.']},
+{id:'tm47',cat:'guide',ic:'📅',myT:'ရက် ၉၀ report (TM47)',enT:'90-day report (TM47)',myS:'နေရပ်ကို ၉၀ ရက်တစ်ခါ အကြောင်းကြား',enS:'Report your address every 90 days',
+my:['ထိုင်းမှာ ဆက်တိုက် ၉၀ ရက် နေရင် Immigration ကို နေရပ် အကြောင်းကြားရပါတယ် (TM47)။','လုပ်နည်း ၃ မျိုး — Immigration ရုံး ကိုယ်တိုင်သွား၊ online (Immigration website/app)၊ စာတိုက်က ပို့။ ရမရ ကိုယ့်အမျိုးအစားအလိုက် အတည်ပြုပါ။','ယေဘုယျအားဖြင့် ကုန်ခါနီး ၁၅ ရက်အလိုကနေ ကုန်ပြီး ၇ ရက်အတွင်း လုပ်လို့ရတတ်ပါတယ် (အတည်ပြုပါ)။','နောက်ဆုံး ဝင်လာရက်/နောက်ဆုံး report ရက်ကနေ ရေတွက်ပါ — အောက်က ကိရိယာ tab မှာ တွက်စက် ရှိပါတယ်။','နိုင်ငံပြင် ထွက်ပြီး ပြန်ဝင်ရင် ရေတွက်တာ အသစ်က ပြန်စပါတယ်။'],
+en:['Staying 90 days continuously means reporting your address to Immigration (TM47).','Three ways: in person, online (Immigration website/app), or by post — verify which applies to you.','Generally from 15 days before to 7 days after the due date (verify).','Count from last entry/last report — use the calculator in the Tools tab.','Leaving and re-entering restarts the count.'],
+myW:'⚠️ မေ့ပြီး နောက်ကျရင် ဒဏ်ငွေ ရှိပါတယ် (အတည်ပြုပါ) — ရက်ကို ဒီ app ထဲ မှတ်ထားပါ။',enW:'⚠️ Late reporting can be fined (verify) — save the date in this app.'},
+{id:'tm30',cat:'guide',ic:'🏠',myT:'TM30 နေရပ်အကြောင်းကြား',enT:'TM30 address notice',myS:'အိမ်ရှင်/သူဌေး လုပ်ပေးရတာ',enS:'Done by landlord/employer',
+my:['TM30 ဆိုတာ “ဒီလူ ဒီလိပ်စာမှာ နေတယ်” လို့ Immigration ကို အကြောင်းကြားတာပါ။','ပုံမှန်အားဖြင့် အိမ်ရှင်၊ အဆောင်၊ ဟိုတယ်၊ သူဌေးက လုပ်ပေးရပါတယ် — ကိုယ်တိုင် လုပ်ရတာ မဟုတ်ပါ။','အိမ်ပြောင်း/အဆောင်ပြောင်းတိုင်း TM30 အသစ် လိုပါတယ် — အိမ်ရှင်ကို မေးပြီး ပြေစာ/ဓာတ်ပုံ တောင်းထားပါ။','Visa တိုးတဲ့အခါ TM30 အထောက်အထား တောင်းတတ်လို့ သိမ်းထားပါ။'],
+en:['TM30 tells Immigration “this person lives at this address”.','Normally the landlord, dormitory, hotel, or employer does it — not you.','Every move needs a new TM30 — ask the landlord and keep a photo/receipt.','Visa extension often asks for TM30 proof — keep it safe.']},
+{id:'passport-ci',cat:'guide',ic:'📘',myT:'Passport / CI သက်တမ်းတိုး',enT:'Passport / CI renewal',myS:'မြန်မာသံရုံးနဲ့ ဆိုင်တာ',enS:'Through the Myanmar Embassy',
+my:['Passport သက်တမ်းတိုးတာ မြန်မာသံရုံး (ဘန်ကောက်) မှာ လုပ်ပါတယ် — ရက်ချိန်း/စာရွက် လိုအပ်ချက် သံရုံး official page မှာ အတည်ပြုပါ။','CI (Certificate of Identity) က Passport မရှိသူတွေအတွက် ထုတ်ပေးတဲ့ ခရီးသွားစာအုပ်ပါ — သက်တမ်း စစ်ထားပါ။','စာအုပ်ကုန်ခါနီးရင် Visa/Work Permit တိုးတာပါ နှောင့်နှေးတတ်လို့ စောစော လုပ်ပါ။','စာအုပ်အသစ် ရရင် Visa stamp ကို စာအုပ်အသစ်ထဲ ရွှေ့ဖို့ Immigration သွားရတတ်ပါတယ် (အတည်ပြုပါ)။','ပွဲစားကို စာအုပ်မူရင်း အကြာကြီး မအပ်ပါနဲ့ — ဘယ်သူ့ဆီ ရှိလဲ မှတ်ထားပါ။'],
+en:['Passport renewal is at the Myanmar Embassy (Bangkok) — verify appointments/documents on its official page.','CI (Certificate of Identity) is a travel document for those without a passport — check its expiry.','An expiring book delays Visa/Work Permit renewal — act early.','With a new book, you may need Immigration to transfer the visa stamp (verify).','Do not leave your original book with brokers for long — note who holds it.']},
+{id:'pink-card',cat:'guide',ic:'🩷',myT:'ပန်းရောင်ကတ် (บัตรชมพู)',enT:'Pink Card (บัตรชมพู)',myS:'မှတ်ပုံတင် ကတ်အကြောင်း',enS:'About the registration card',
+my:['ပန်းရောင်ကတ်မှာ ၁၃ လုံး နံပါတ် ပါတယ် — ဘဏ်၊ ဆေးရုံ၊ SIM စတာတွေမှာ သုံးရတတ်ပါတယ်။','ကတ်သက်တမ်း + Work Permit သက်တမ်း နှစ်ခုလုံး စစ်ပါ — တစ်ခုကုန်ရင် ပြဿနာ တက်နိုင်ပါတယ်။','ပျောက်ရင် ရဲစခန်းမှာ အကြောင်းကြားပြီး ထုတ်ပေးတဲ့ရုံးမှာ အသစ် လျှောက်ပါ (အတည်ပြုပါ)။','ကတ်နံပါတ်ကို လူတိုင်းကို မပေးပါနဲ့ — လိမ်လည်ရာမှာ သုံးနိုင်ပါတယ်။'],
+en:['The Pink Card has a 13-digit number used at banks, hospitals, SIM registration, etc.','Check both card and Work Permit expiry — either expiring causes problems.','If lost, report to police and re-apply at the issuing office (verify).','Do not share your card number with everyone — it can be misused.']},
+{id:'reentry',cat:'guide',ic:'✈️',myT:'Re-entry Permit (ပြန်ဝင်ခွင့်)',enT:'Re-entry Permit',myS:'မြန်မာပြည် ပြန်ပြီး ပြန်ဝင်ချင်ရင်',enS:'Going home and coming back',
+my:['Visa သက်တမ်း ကျန်နေတုန်း နိုင်ငံပြင် ထွက်ပြီး အဲဒီ Visa နဲ့ ပြန်ဝင်ချင်ရင် Re-entry Permit ကြိုယူရပါတယ်။','မယူဘဲ ထွက်သွားရင် Visa ပျက်သွားနိုင်ပါတယ် — ပြန်ဝင်ဖို့ အသစ် လုပ်ရမယ်။','Immigration ရုံး ဒါမှမဟုတ် လေဆိပ်မှာ လုပ်လို့ရတတ်ပါတယ် (အတည်ပြုပါ) — အခကြေးငွေ ရှိပါတယ်။','Single (တစ်ခါ) / Multiple (အကြိမ်ကြိမ်) ရှိပါတယ် — ခရီးအစီအစဉ်အလိုက် ရွေးပါ။','သူဌေးကို ကြိုပြောပြီး ခွင့်ရက် စာနဲ့ ညှိထားပါ။'],
+en:['To leave and re-enter on the same valid Visa, get a Re-entry Permit first.','Leaving without one can cancel your Visa — you would start over.','Available at Immigration or the airport (verify) — there is a fee.','Single or Multiple entry — choose by your travel plan.','Tell your employer early and agree leave days in writing.']},
+{id:'change-employer',cat:'guide',ic:'🔀',myT:'သူဌေးပြောင်းချင်ရင်',enT:'Changing employer',myS:'ကိုယ့်သဘောနဲ့ မပြောင်းပါနဲ့',enS:'Do not just walk away',
+my:['Work Permit က သူဌေးနဲ့ ချိတ်ထားလို့ သူဌေးပြောင်းရင် စာရွက်အသစ် လုပ်ရပါတယ်။','အရင် သူဌေးဆီက ထွက်စာ/သဘောတူညီချက် လိုတတ်ပါတယ် — အကြောင်းရင်းအလိုက် စည်းမျဉ်း ကွာပါတယ်။','အလုပ်သမားဌာန (1506) ကို ဖုန်းဆက် မေးတာ အလုံခြုံဆုံးပါ။','သူဌေး လစာမပေး/အနိုင်ကျင့်ရင် သက်သေ (စာ၊ ဓာတ်ပုံ၊ payslip) စုပြီး တိုင်ကြားနိုင်ပါတယ်။','စာရွက်မရှင်းဘဲ အလုပ်သစ် စလုပ်ရင် တရားမဝင် ဖြစ်သွားနိုင်ပါတယ်။'],
+en:['Your Work Permit is tied to the employer — changing means new documents.','A release/agreement from the old employer is often needed; rules vary by reason.','Safest: call the Labour hotline 1506 and ask.','If unpaid/abused, gather evidence (messages, photos, payslips) and complain.','Starting a new job with unclear papers can make you illegal.']},
+{id:'overstay',cat:'guide',ic:'🚨',myT:'Overstay — သက်တမ်းလွန် နေမိရင်',enT:'Overstay — staying too long',myS:'အန္တရာယ် အကြီးဆုံး အမှား',enS:'The most dangerous mistake',
+my:['Visa ကုန်ပြီး ဆက်နေတာ overstay ပါ — နေ့အလိုက် ဒဏ်ငွေ တိုးပါတယ် (ပမာဏ အတည်ပြုပါ)။','ကြာလေလေ ဒဏ်ကြီးလေလေ၊ နိုင်ငံဝင်ခွင့် ပိတ်ခံရတာအထိ ဖြစ်နိုင်ပါတယ်။','ကုန်ခါနီး သိရင် Immigration/သူဌေးဆီ ချက်ချင်း သွားမေးပါ — စောစော ဖြေရှင်းတာ သက်သာပါတယ်။','ဘယ်သူ့ကိုမှ “ရှင်းပေးမယ်” ဆိုပြီး ပိုက်ဆံ အရင်မပေးပါနဲ့ — တရားဝင်ရုံးမှာပဲ လုပ်ပါ။'],
+en:['Staying after your Visa expires is overstay — fines grow by the day (verify amount).','Longer means bigger fines and possible entry bans.','If expiry is near, ask Immigration/employer immediately — early is cheaper.','Never pay someone upfront to “fix it” — use official offices only.'],
+myW:'🔴 ကုန်ရက်ကို ဒီ app ထဲ မှတ်ပြီး ရက် ၃၀ အလိုကတည်းက ပြင်ဆင်ပါ။',enW:'🔴 Save expiry dates here and prepare 30 days ahead.'},
+/* ===== LIFE ===== */
+{id:'hospital',cat:'life',ic:'🏥',myT:'ဆေးရုံ + လူမှုဖူလုံရေး (ประกันสังคม)',enT:'Hospital + Social Security (ประกันสังคม)',myS:'နေမကောင်းရင် ဘယ်သွားမလဲ',enS:'Where to go when sick',
+my:['အလုပ်သမားအများစု လူမှုဖူလုံရေး (ประกันสังคม / Social Security) ထဲ ဝင်ထားရပါတယ် — လစာထဲက လစဉ် ဖြတ်ပါတယ်၊ payslip မှာ စစ်ပါ။','မှတ်ပုံတင်ထားတဲ့ ဆေးရုံ (โรงพยาบาลตามสิทธิ) မှာ ကုရင် အခမဲ့/သက်သာပါတယ် — ကိုယ့်ဆေးရုံ ဘယ်ဟာလဲ HR ကို မေးထားပါ။','ဆေးရုံသွားရင် ပန်းရောင်ကတ်/Passport + လူမှုဖူလုံရေးကတ် ယူသွားပါ။','အရေးပေါ်ဆို အနီးဆုံးဆေးရုံ သွားပါ၊ 1669 ခေါ်ပါ — အသက် အရင်ပါ။','အလုပ်ခွင် ထိခိုက်ဒဏ်ရာရရင် သူဌေးကို ချက်ချင်း ပြောပါ — လျော်ကြေး ရပိုင်ခွင့် ရှိပါတယ်။'],
+en:['Most workers are in Social Security (ประกันสังคม) — deducted monthly; check your payslip.','Treatment at your registered hospital (โรงพยาบาลตามสิทธิ) is free/cheaper — ask HR which hospital is yours.','Bring Pink Card/Passport + Social Security card to hospital.','Emergency: nearest hospital, call 1669 — life first.','Work injury: tell the employer immediately — you have compensation rights.']},
+{id:'emergency',cat:'life',ic:'🚨',myT:'အရေးပေါ် နံပါတ်များ',enT:'Emergency numbers',myS:'မှတ်ထားပါ၊ မျှဝေထားပါ',enS:'Save and share these',
+my:['191 — ရဲ (အန္တရာယ်၊ ခိုးမှု၊ ရန်ပွဲ)','1669 — လူနာတင်ကား (အရေးပေါ် ဆေးကုသမှု)','1155 — ခရီးသွားရဲ (နိုင်ငံခြားသားများ အကူအညီ)','199 — မီးသတ်','1506 — အလုပ်သမားဌာန (လစာ/အလုပ်ပြဿနာ တိုင်ကြား)','1694 — အလုပ်အကိုင် hotline (စာရွက်/အလုပ် မေးမြန်း)','ခေါ်ရင် နေရာ (လိပ်စာ/အနီးဆုံး ဆိုင်) ကို ရှင်းရှင်း ပြောပါ — ထိုင်းလို မပြောတတ်ရင် ထိုင်းသူငယ်ချင်းကို ခေါ်ခိုင်းပါ။'],
+en:['191 — Police (danger, theft, fights)','1669 — Ambulance (medical emergency)','1155 — Tourist Police (help for foreigners)','199 — Fire','1506 — Labour office (salary/work complaints)','1694 — Employment hotline (documents/jobs)','Say your location clearly; if Thai is hard, ask a Thai friend to call.']},
+{id:'embassy',cat:'life',ic:'🇲🇲',myT:'မြန်မာသံရုံး အကူအညီ',enT:'Myanmar Embassy help',myS:'ဘန်ကောက်မှာ ရှိပါတယ်',enS:'Located in Bangkok',
+my:['Passport တိုး/ပျောက်၊ စာရွက်ကိစ္စ၊ အဖမ်းခံရတာ စတာတွေမှာ သံရုံးက ကူညီနိုင်ပါတယ်။','သွားခါနီး သံရုံး official Facebook page/website မှာ ဖွင့်ချိန်၊ ရက်ချိန်း၊ လိုစာရွက် အတည်ပြုပါ — ပွဲစားစကားပဲ မယုံပါနဲ့။','စာရွက်မိတ္တူ အကုန် ယူသွားပါ၊ မူရင်းလည်း ယူပါ။','သံရုံးက အလုပ်ရှာပေးတာ မဟုတ်ပါ — အလုပ်ကိစ္စ အလုပ်သမားဌာန 1506 ကို ဆက်ပါ။'],
+en:['The Embassy can help with passport renewal/loss, documents, and arrests.','Before going, verify hours, appointments, and documents on its official page — do not trust brokers only.','Bring copies of everything plus originals.','The Embassy does not find jobs — call Labour 1506 for work issues.']},
+{id:'bank',cat:'life',ic:'🏦',myT:'ဘဏ်အကောင့် ဖွင့်နည်း',enT:'Opening a bank account',myS:'လစာ ဝင်ဖို့ လိုပါတယ်',enS:'Needed for salary',
+my:['ပုံမှန်လိုတာ — Passport/CI သို့မဟုတ် ပန်းရောင်ကတ်၊ Work Permit၊ ဖုန်းနံပါတ်။ ဘဏ်အလိုက် ကွာလို့ ကြိုမေးပါ။','သူဌေးက လစာပေးဖို့ ဘဏ်တစ်ခု သတ်မှတ်ပေးတတ်ပါတယ် — HR ကို မေးပါ။','ATM PIN / app password ကို ဘယ်သူ့ကိုမှ မပေးပါနဲ့ — ဘဏ်ဝန်ထမ်းဆိုရင်တောင် မပေးပါနဲ့။','အကောင့်ကို သူများအတွက် ငှားမပေးပါနဲ့ — လိမ်လည်ငွေ ဝင်ရင် ကိုယ်ပါ အဖမ်းခံရနိုင်ပါတယ်။'],
+en:['Usually needed: Passport/CI or Pink Card, Work Permit, phone number. Varies by bank — ask first.','Employers often specify a bank for salary — ask HR.','Never share ATM PIN/app password with anyone, even “bank staff”.','Never lend your account to others — scam money through it can get you arrested.'],
+myW:'⚠️ “အကောင့်ငှားရင် ပိုက်ဆံရမယ်” ဆိုတာ လိမ်လည်မှု ဖြစ်ဖို့ များပါတယ် — လုံးဝ မလုပ်ပါနဲ့။',enW:'⚠️ “Rent your account for money” is usually a scam — never do it.'},
+{id:'sim',cat:'life',ic:'📱',myT:'SIM ကတ် + ဖုန်း',enT:'SIM card + phone',myS:'နံပါတ် မှတ်ပုံတင်ရပါတယ်',enS:'Numbers must be registered',
+my:['ထိုင်းမှာ SIM ဝယ်ရင် Passport/ပန်းရောင်ကတ်နဲ့ မှတ်ပုံတင်ရပါတယ်။','ကိုယ့်အမည်နဲ့ မှတ်ပုံတင်ထားတဲ့ နံပါတ်ပဲ သုံးပါ — ဘဏ် OTP တွေ အဲဒီနံပါတ် ဝင်ပါတယ်။','နံပါတ်ပြောင်းရင် ဘဏ်၊ သူဌေး၊ PromptPay မှာ လိုက်ပြောင်းပါ။','ဈေးသက်သာတဲ့ package တွေ ဆိုင်မှာ မေးပါ — အင်တာနက် GB နဲ့ သက်တမ်း စစ်ပြီးမှ ဝယ်ပါ။'],
+en:['Buying a SIM in Thailand requires Passport/Pink Card registration.','Use a number registered in your own name — bank OTPs go there.','If you change numbers, update bank, employer, and PromptPay.','Compare packages by data GB and validity before buying.']},
+{id:'scam',cat:'life',ic:'🛡️',myT:'PromptPay + လိမ်လည်မှု သတိ',enT:'PromptPay + scam warning',myS:'ပိုက်ဆံ မပျောက်အောင်',enS:'Protect your money',
+my:['PromptPay က ဖုန်းနံပါတ်/ကတ်နံပါတ်နဲ့ ပိုက်ဆံလွှဲတာ — လွှဲခါနီး အမည်ကို အမြဲ စစ်ပါ။','“ရဲ/ဘဏ်/အစိုးရ” ဆိုပြီး ဖုန်းဆက် OTP/စကားဝှက် တောင်းရင် လိမ်တာပါ — ချလိုက်ပါ။','Link ပို့ပြီး app ဒေါင်းခိုင်းရင် မနှိပ်ပါနဲ့ — ဘဏ်အကောင့် ပါသွားနိုင်ပါတယ်။','“အလုပ်/ရင်းနှီးမြှုပ်နှံ အမြတ်များများ” ဆိုရင် သတိထားပါ — အရင်ငွေ တောင်းရင် လိမ်ဖို့ များပါတယ်။','လိမ်ခံရရင် ဘဏ်ကို ချက်ချင်း ဖုန်းဆက် အကောင့်ပိတ်ခိုင်းပြီး 191 တိုင်ပါ။'],
+en:['PromptPay sends money by phone/ID number — always check the name before sending.','Calls from “police/bank/government” asking OTP/password are scams — hang up.','Do not tap links to install apps — your bank account can be emptied.','“High-profit job/investment” asking money first is usually a scam.','If scammed, call your bank immediately to freeze, then report 191.']},
+{id:'salary',cat:'life',ic:'💰',myT:'လစာ + OT အခြေခံ',enT:'Salary + OT basics',myS:'ရသင့်တာ သိထားပါ',enS:'Know what you should get',
+my:['အနည်းဆုံးလစာ (ค่าแรงขั้นต่ำ) က ခရိုင်အလိုက် ကွာပါတယ် — ကိုယ့်ခရိုင် နှုန်းကို အတည်ပြုပါ။','OT (အချိန်ပို) က ပုံမှန်အားဖြင့် ပုံမှန်နှုန်းထက် ပိုရပါတယ် — စာချုပ်မှာ နှုန်း စစ်ပါ။','အလုပ်ချိန်၊ နားရက်၊ ခွင့်ရက် စတာတွေ စာချုပ်မှာ ပါသင့်ပါတယ် — လက်မှတ်မထိုးခင် ဖတ်ပါ/ဖတ်ပြခိုင်းပါ။','လစာ နောက်ကျ/မပြည့်ရင် payslip စုပြီး HR ကို အရင် မေးပါ၊ မရရင် 1506 တိုင်နိုင်ပါတယ်။'],
+en:['Minimum wage (ค่าแรงขั้นต่ำ) varies by province — verify your province rate.','OT usually pays more than normal rate — check your contract.','Hours, rest days, and leave should be in the contract — read/ask before signing.','If salary is late/short, collect payslips, ask HR, then call 1506 if unresolved.']},
+{id:'payslip',cat:'life',ic:'🧾',myT:'Payslip ဖတ်နည်း',enT:'Reading your payslip',myS:'ဘာတွေ ဖြတ်ထားလဲ စစ်ပါ',enS:'Check the deductions',
+my:['အခြေခံလစာ + OT + အပိုဆုကြေး = ရငွေ စုစုပေါင်း။','ဖြတ်တာများ — လူမှုဖူလုံရေး (ประกันสังคม)၊ အဆောင်၊ ထမင်း၊ ကား၊ စာရွက်အခ။ တစ်ခုချင်း ဘာလဲ မေးပါ။','အလုပ်ရက်/OT နာရီ မှန်လား ကိုယ့်မှတ်တမ်းနဲ့ တိုက်စစ်ပါ — နေ့တိုင်း မှတ်ထားတာ ကောင်းပါတယ်။','Payslip ဓာတ်ပုံ လတိုင်း သိမ်းထားပါ — ပြဿနာဖြစ်ရင် သက်သေပါ။'],
+en:['Base salary + OT + bonuses = total earnings.','Deductions may include Social Security (ประกันสังคม), dorm, food, transport, document fees — ask about each.','Compare work days/OT hours with your own daily record.','Photograph every payslip — it is evidence if problems arise.']},
+{id:'rent',cat:'life',ic:'🏠',myT:'အဆောင်/အိမ်ငှား + စပေါ်',enT:'Rent + deposit',myS:'မငှားခင် သိသင့်တာ',enS:'Before you rent',
+my:['စပေါ် (มัดจำ) ဘယ်လောက်၊ ပြန်ရမယ့် စည်းမျဉ်း ဘာလဲ စာနဲ့ မေးပါ။','ရေ/မီး ယူနစ်နှုန်း မေးပါ — လစာထက် ရေမီးခ များနေတတ်ပါတယ်။','ဝင်တဲ့နေ့ အခန်း ဓာတ်ပုံ/ဗီဒီယို ရိုက်ထားပါ — ထွက်တဲ့အခါ အငြင်းပွားမှု ကာကွယ်ပါတယ်။','TM30 လုပ်ပေးမလား အိမ်ရှင်ကို မေးပါ — Visa ကိစ္စမှာ လိုပါတယ်။','ငွေပေးတိုင်း ပြေစာ တောင်းပါ။'],
+en:['Ask deposit (มัดจำ) amount and refund rules in writing.','Ask water/electric unit rates — utilities can exceed expectations.','Photo/video the room on move-in day to prevent disputes later.','Ask if the landlord will do TM30 — needed for visa matters.','Always get a receipt when paying.']},
+{id:'motorbike',cat:'life',ic:'🏍️',myT:'ဆိုင်ကယ် + လိုင်စင် + ဦးထုပ်',enT:'Motorbike, licence, helmet',myS:'ဒဏ်မရိုက်ခံရအောင်',enS:'Avoid fines and danger',
+my:['ဆိုင်ကယ်မောင်းဖို့ ထိုင်းလိုင်စင် (ใบขับขี่) လိုပါတယ် — မြန်မာလိုင်စင်တစ်ခုတည်းနဲ့ မရတာ များပါတယ် (အတည်ပြုပါ)။','ဦးထုပ် (หมวกกันน็อก) မောင်းသူ+စီးသူ နှစ်ယောက်လုံး ဆောင်းရပါတယ်။','ဆိုင်ကယ် စာရွက် + အခွန်/အာမခံ (พรบ.) သက်တမ်း စစ်ပါ။','အရက်သောက်ပြီး လုံးဝ မမောင်းပါနဲ့ — အဖမ်းရော အသက်အန္တရာယ်ပါ ရှိပါတယ်။'],
+en:['Riding needs a Thai licence (ใบขับขี่) — a Myanmar licence alone is often not enough (verify).','Helmet (หมวกกันน็อก) required for rider and passenger.','Check bike papers + tax/insurance (พรบ.) validity.','Never ride after drinking — arrest and life risk.']},
+{id:'police',cat:'life',ic:'👮',myT:'ရဲ စစ်ဆေးရင် ဘာလုပ်မလဲ',enT:'If police stop you',myS:'တည်တည်ငြိမ်ငြိမ် ဖြေပါ',enS:'Stay calm and polite',
+my:['ရပ်ပါ၊ ဦးထုပ်ချွတ်ပါ၊ လက်ကို မြင်သာအောင် ထားပါ — ထွက်မပြေးပါနဲ့။','Passport/ပန်းရောင်ကတ်/Work Permit မိတ္တူ ပြပါ — မူရင်း ယူသွားတာ အကောင်းဆုံးပါ။','ထိုင်းလို မပြောတတ်ရင် “พูดไทยไม่ค่อยได้ครับ/ค่ะ” (ထိုင်းလို သိပ်မပြောတတ်ပါဘူး) လို့ ပြောပြီး သူဌေး/သူငယ်ချင်း ဖုန်းဆက်ခွင့် တောင်းပါ။','ဒဏ်ရိုက်ရင် ပြေစာ တောင်းပါ — ပြေစာမရှိဘဲ ငွေမပေးပါနဲ့။'],
+en:['Stop, remove helmet, keep hands visible — never run.','Show Passport/Pink Card/Work Permit copies — originals are best.','If Thai is hard, say “พูดไทยไม่ค่อยได้ครับ/ค่ะ” and ask to call employer/friend.','If fined, ask for a receipt — do not pay without one.']},
+{id:'lost',cat:'life',ic:'😰',myT:'စာရွက် ပျောက်ရင်',enT:'If documents are lost',myS:'အဆင့်ဆင့် လုပ်ပါ',enS:'Step by step',
+my:['၁။ ရဲစခန်းမှာ ပျောက်ကြောင်း အကြောင်းကြား (แจ้งความ) ပြီး စာရွက် ယူပါ။','၂။ Passport ပျောက်ရင် မြန်မာသံရုံးကို ဆက်သွယ်ပါ။','၃။ Work Permit/ပန်းရောင်ကတ် ပျောက်ရင် သူဌေးနဲ့ အလုပ်သမားဌာနမှာ အသစ် လျှောက်ပါ။','၄။ ဘဏ်ကတ် ပျောက်ရင် ဘဏ်ကို ချက်ချင်း ဖုန်းဆက် ပိတ်ခိုင်းပါ။','ကြိုတင်ကာကွယ် — စာရွက်အကုန် ဓာတ်ပုံရိုက်ပြီး ဖုန်း + မိသားစုဆီ ပို့ထားပါ။'],
+en:['1. Report loss at a police station (แจ้งความ) and keep the paper.','2. Lost Passport: contact the Myanmar Embassy.','3. Lost Work Permit/Pink Card: re-apply via employer/Labour office.','4. Lost bank card: call the bank immediately to block it.','Prevention: photograph all documents; send copies to family.']},
+{id:'send-money',cat:'life',ic:'💸',myT:'မြန်မာပြည် ငွေပို့နည်း လုံခြုံစွာ',enT:'Sending money home safely',myS:'နှုန်းနဲ့ အခ စစ်ပါ',enS:'Compare rate and fee',
+my:['တရားဝင် ငွေလွှဲဆိုင်/ဘဏ်/licensed app ကိုပဲ သုံးပါ — လူစိမ်းအကောင့် မလွှဲပါနဲ့။','ပို့ခါနီး ငွေလဲနှုန်း + အခကြေးငွေ နှစ်ခုလုံး မေးပြီး အိမ်ရောက်မယ့် ကျပ်ငွေ အတိအကျ စစ်ပါ။','လက်ခံသူ အမည်/နံပါတ် နှစ်ခါ စစ်ပါ — မှားလွှဲရင် ပြန်ရဖို့ ခက်ပါတယ်။','ပြေစာ ဓာတ်ပုံ သိမ်းပြီး အိမ်ကို ပို့ထားပါ။'],
+en:['Use only licensed money-transfer shops/banks/apps — not strangers’ accounts.','Ask both exchange rate and fee; confirm exact kyat received at home.','Double-check receiver name/number — wrong transfers are hard to recover.','Keep the receipt photo and send it home.']},
+{id:'rights',cat:'life',ic:'⚖️',myT:'အလုပ်သမား အခွင့်အရေး + တိုင်ကြား',enT:'Worker rights + complaints',myS:'အနိုင်ကျင့်ခံရရင်',enS:'If you are mistreated',
+my:['လစာမပေး၊ အချိန်ပို အတင်းလုပ်၊ စာရွက်သိမ်း၊ ရိုက်နှက် — ဒါတွေ တရားမဝင်ပါ။','သက်သေ စုပါ — စာတို၊ ဓာတ်ပုံ၊ payslip၊ အသံဖမ်း (လုံခြုံရင်)။','အလုပ်သမားဌာန 1506 ကို ဖုန်းဆက် တိုင်နိုင်ပါတယ် — မြန်မာဘာသာ အကူအညီ ရှိမရှိ မေးပါ။','Passport မူရင်းကို သူဌေးက သိမ်းထားခွင့် မရှိပါ — တောင်းရင် အကြောင်းရင်း မေးပြီး သက်သေ မှတ်ထားပါ။'],
+en:['Unpaid salary, forced overtime, seized documents, violence — these are illegal.','Collect evidence: messages, photos, payslips, recordings (if safe).','Call Labour 1506 to complain — ask about Myanmar-language help.','Employers may not keep your original Passport — ask why and record it.']}
+];
+const PHRASES=[
+['ကျေးဇူးတင်ပါတယ်','Thank you','ขอบคุณครับ/ค่ะ','khop khun khrap/kha'],
+['ထိုင်းလို သိပ်မပြောတတ်ပါဘူး','I speak little Thai','พูดไทยไม่ค่อยได้ครับ/ค่ะ','phut thai mai khoi dai'],
+['ကျွန်တော် မြန်မာလူမျိုးပါ','I am from Myanmar','ผม/ดิฉันมาจากเมียนมาครับ/ค่ะ','phom/di-chan ma chak Myanmar'],
+['ကူညီပေးပါ','Please help me','ช่วยด้วยครับ/ค่ะ','chuai duai khrap/kha'],
+['ဆေးရုံ သွားချင်ပါတယ်','I need a hospital','อยากไปโรงพยาบาลครับ/ค่ะ','yak pai rong-pha-ya-ban'],
+['နေမကောင်းဘူး၊ ဖျားနေတယ်','I am sick, I have fever','ไม่สบาย เป็นไข้ครับ/ค่ะ','mai sa-bai, pen khai'],
+['ဗိုက်နာတယ်','Stomach ache','ปวดท้องครับ/ค่ะ','puat thong'],
+['ဒါ ဘယ်လောက်လဲ','How much is this?','อันนี้เท่าไหร่ครับ/ค่ะ','an ni thao rai'],
+['ဈေးလျှော့ပေးပါ','Please discount','ลดหน่อยได้ไหมครับ/ค่ะ','lot noi dai mai'],
+['ဒီနေရာ ဘယ်မှာလဲ','Where is this place?','ที่นี่อยู่ที่ไหนครับ/ค่ะ','thi ni yu thi nai'],
+['သူဌေးကို ဖုန်းဆက်ချင်ပါတယ်','I want to call my employer','อยากโทรหานายจ้างครับ/ค่ะ','yak tho ha nai-jang'],
+['လစာ ဘယ်တော့ ရမလဲ','When is salary paid?','เงินเดือนออกเมื่อไหร่ครับ/ค่ะ','ngoen duean ok muea rai'],
+['ဒီနေ့ နားချင်ပါတယ်','I need a day off today','วันนี้ขอลาหยุดครับ/ค่ะ','wan ni kho la yut'],
+['နားမလည်ပါဘူး၊ ဖြည်းဖြည်း ပြောပေးပါ','I don’t understand, please speak slowly','ไม่เข้าใจครับ/ค่ะ พูดช้าๆ หน่อย','mai khao chai, phut cha cha noi'],
+['အရေးပေါ်ပါ','It is an emergency','ฉุกเฉินครับ/ค่ะ','chuk-choen']];
+
+const FAQ=[
+{myQ:'Visa ရှိရင် အလုပ်လုပ်လို့ ရပြီလား?',enQ:'With a Visa, can I work?',myA:'မရသေးပါ — အလုပ်လုပ်ဖို့ Work Permit သီးခြား လိုပါတယ်။ Visa က နေခွင့်၊ Work Permit က လုပ်ခွင့်ပါ။',enA:'Not yet — work needs a separate Work Permit. Visa = stay, Work Permit = work.'},
+{myQ:'ရက် ၉၀ report မေ့သွားရင် ဘာဖြစ်မလဲ?',enQ:'Forgot the 90-day report?',myA:'ဒဏ်ငွေ ရှိတတ်ပါတယ် (အတည်ပြုပါ) — သိတာနဲ့ Immigration သွားပြီး ရှင်းပါ၊ နောက်တစ်ခါ ရက်ကို app ထဲ မှတ်ထားပါ။',enA:'A fine is likely (verify) — go to Immigration as soon as you realise, and save the next date here.'},
+{myQ:'သူဌေးက Passport သိမ်းထားတယ်၊ ရလား?',enQ:'Employer keeps my Passport — allowed?',myA:'မရပါ — စာအုပ်မူရင်းက ကိုယ့်ဆီ ရှိရပါမယ်။ တောင်းလို့မရရင် သက်သေစုပြီး 1506 တိုင်နိုင်ပါတယ်။',enA:'No — your original book must stay with you. If refused, collect evidence and call 1506.'},
+{myQ:'ပန်းရောင်ကတ်တစ်ခုတည်းနဲ့ ခရီးသွားလို့ ရလား?',enQ:'Travel with only Pink Card?',myA:'အန္တရာယ်ရှိပါတယ် — Work Permit/စာရွက်မိတ္တူပါ ယူသွားပါ၊ ဧရိယာကန့်သတ်ချက် ရှိမရှိ မေးပါ။',enA:'Risky — also carry Work Permit/copies and ask about area limits.'},
+{myQ:'မြန်မာပြည် ခဏပြန်ပြီး ပြန်ဝင်ချင်တယ်',enQ:'Go home briefly and return?',myA:'မထွက်ခင် Re-entry Permit ယူပါ — မယူရင် Visa ပျက်နိုင်ပါတယ်။ သူဌေးကိုလည်း ကြိုပြောပါ။',enA:'Get a Re-entry Permit before leaving — otherwise your Visa may be cancelled. Tell your employer too.'},
+{myQ:'လစာ မပြည့်ဘူး၊ ဘာလုပ်ရမလဲ?',enQ:'Salary is short — what to do?',myA:'Payslip နဲ့ ကိုယ့်အလုပ်ရက်မှတ်တမ်း တိုက်စစ်ပြီး HR ကို မေးပါ။ မရရင် 1506 တိုင်ပါ။',enA:'Compare payslip with your own day record, ask HR, then call 1506 if unresolved.'},
+{myQ:'နေမကောင်းရင် ဘယ်ဆေးရုံ သွားရမလဲ?',enQ:'Which hospital when sick?',myA:'လူမှုဖူလုံရေး မှတ်ပုံတင်ထားတဲ့ ဆေးရုံက သက်သာပါတယ် — HR ကို မေးထားပါ။ အရေးပေါ်ဆို အနီးဆုံးဆေးရုံ + 1669။',enA:'Your Social Security registered hospital is cheapest — ask HR. Emergency: nearest hospital + 1669.'},
+{myQ:'ပွဲစားက စာရွက်လုပ်ပေးမယ်၊ ပိုက်ဆံ အရင်တောင်းတယ်',enQ:'Broker asks money upfront for documents?',myA:'သတိထားပါ — ပြေစာ၊ စာချုပ်၊ ရုံးလိပ်စာ မရှိရင် မပေးပါနဲ့။ တရားဝင်ရုံး/သူဌေးကတစ်ဆင့် လုပ်တာ အလုံခြုံဆုံးပါ။',enA:'Be careful — no receipt/contract/office address means do not pay. Official offices/employer are safest.'}];
+
+const CHECKS=[
+['စာရွက်အကုန် ဓာတ်ပုံရိုက်ပြီး ဖုန်းထဲ သိမ်းထားတယ်','Photos of all documents saved on phone'],
+['သက်တမ်းကုန်ရက်တွေ ဒီ app ထဲ ထည့်ထားတယ်','Expiry dates saved in this app'],
+['သူဌေး/HR ဖုန်းနံပါတ် မှတ်ထားတယ်','Employer/HR phone number saved'],
+['ကိုယ့်ဆေးရုံ (ประกันสังคม) ဘယ်ဟာလဲ သိတယ်','I know my Social Security hospital'],
+['TM30 ပြေစာ/ဓာတ်ပုံ ရှိတယ်','I have TM30 receipt/photo'],
+['ဘဏ် app + PIN ကိုယ်တစ်ယောက်တည်း သိတယ်','Only I know my bank app + PIN'],
+['အရေးပေါ်နံပါတ် 191 / 1669 မှတ်ထားတယ်','Emergency 191 / 1669 saved'],
+['Payslip လတိုင်း ဓာတ်ပုံ သိမ်းတယ်','Payslip photo saved every month'],
+['မိသားစုဆီ စာရွက်မိတ္တူ ပို့ထားတယ်','Document copies sent to family']];
+
+const NAV=[['home','🏠','ပင်မ','Home'],['docs','🪪','စာရွက်','Docs'],['guide','🧭','လမ်းညွှန်','Guide'],['life','🏠','နေ့စဉ်','Life'],['tools','🛠️','ကိရိယာ','Tools']];
+const QUICK=[
+['docs','🪪','စာရွက် သက်တမ်း','Document expiry','ရက်ကျန် စစ်ပါ','Check days left'],
+['guide','🧭','ငါ ဘယ်အုပ်စုလဲ','Which group am I?','MOU / ပန်းရောင် / စာရွက်မရှိ','MOU / Pink / none'],
+['guide','🔄','သက်တမ်းတိုးနည်း','Renewal guides','အဆင့်ဆင့် ရှင်းပြ','Step by step'],
+['life','🏥','ဆေးရုံ + လစာ','Hospital + salary','နေ့စဉ်ဘဝ အကုန်','Daily life, all of it'],
+['tools','📅','ရက် ၉၀ တွက်စက်','90-day calculator','နောက်ရက် တွက်ပါ','Find next date'],
+['tools','🗣️','ထိုင်းစကား','Thai phrases','အသံနဲ့ နားထောင်','Listen with voice']];
+
+function topicCard(x,i){
+ return `<div class="topic" id="topic-${x.id}" style="animation-delay:${(i%8)*0.05}s">
+ <button onclick="this.parentElement.classList.toggle('open')">
+ <span class="ic">${x.ic}</span><span><b>${esc(t(x.myT,x.enT))}</b><small>${esc(t(x.myS,x.enS))}</small></span><span class="arr">▾</span></button>
+ <div class="tbody"><div class="tinner"><ul>${t(x.my,x.en).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+ ${x.myW?`<div class="twarn">${esc(t(x.myW,x.enW))}</div>`:''}</div></div></div>`;
+}
+function renderTopics(){
+ $('guideTopics').innerHTML=TOPICS.filter(x=>x.cat==='guide').map(topicCard).join('');
+ $('lifeTopics').innerHTML=TOPICS.filter(x=>x.cat==='life').map(topicCard).join('');
+ const feat=['overstay','tm47','hospital','scam'].map(id=>TOPICS.find(x=>x.id===id));
+ $('homeTopics').innerHTML=feat.map(topicCard).join('');
+}
+function renderStatic(){
+ $('emgRow').innerHTML=EMG.map(e=>`<a href="tel:${e[0]}"><b>${e[0]}</b><span>${esc(t(e[1],e[2]))}</span></a>`).join('');
+ $('quickGrid').innerHTML=QUICK.map((q,i)=>`<div class="qcard" style="animation-delay:${i*0.05}s" onclick="go('${q[0]}')"><span class="ic">${q[1]}</span><b>${esc(t(q[2],q[3]))}</b><span>${esc(t(q[4],q[5]))}</span></div>`).join('');
+ $('bottomNav').innerHTML=NAV.map(n=>`<button data-page="${n[0]}" onclick="go('${n[0]}')"><span class="nic">${n[1]}</span>${esc(t(n[2],n[3]))}</button>`).join('');
+ $('finder').innerHTML=FINDER.map(f=>`<button class="choice" data-fid="${f.id}" onclick="pickFinder('${f.id}')">${f.ic} ${esc(t(f.my,f.en))}<small>${esc(t(f.myS,f.enS))}</small></button>`).join('');
+ $('phraseList').innerHTML=PHRASES.map((p,i)=>`<div class="phrase"><div><b>${esc(t(p[0],p[1]))}</b><span class="th">${esc(p[2])}</span><span>${esc(p[3])}</span></div><button class="spk" onclick="speak(${i})" aria-label="listen">🔊</button></div>`).join('');
+ $('faqList').innerHTML=FAQ.map((f,i)=>topicCard({id:'faq'+i,ic:'❓',myT:f.myQ,enT:f.enQ,myS:'',enS:'',my:[f.myA],en:[f.enA]},i)).join('');
+ const chk=JSON.parse(localStorage.getItem('guide_chk')||'[]');
+ $('chkList').innerHTML=CHECKS.map((c,i)=>`<label class="chk ${chk[i]?'done':''}"><input type="checkbox" ${chk[i]?'checked':''} onchange="toggleChk(${i},this.checked)"><span>${esc(t(c[0],c[1]))}</span></label>`).join('');
+ $('dType').innerHTML=DOCTYPES.map(d=>`<option value="${d[0]}">${esc(t(d[1],d[2]))}</option>`).join('');
+ document.querySelectorAll('[data-my]').forEach(e=>{e.textContent=LANG==='my'?e.dataset.my:e.dataset.en});
+ $('q').placeholder=t('ရှာပါ — visa, MOU, ဆေးရုံ, ရက် ၉၀…','Search — visa, MOU, hospital, 90-day…');
+ document.documentElement.lang=LANG==='my'?'my':'en';
+}
+function go(p){
+ document.querySelectorAll('.page').forEach(e=>e.classList.remove('on'));
+ $('page-'+p).classList.add('on');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.page===p));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function setLang(l){LANG=l;localStorage.setItem('guide_lang',l);
+ $('langMy').classList.toggle('on',l==='my');$('langEn').classList.toggle('on',l==='en');
+ renderStatic();renderTopics();renderDocs();
+ const cur=document.querySelector('nav button.on');go(cur?cur.dataset.page:'home');
+ const sel=document.querySelector('.choice.sel');if(sel)pickFinder(sel.dataset.fid);
+}
+function pickFinder(id){
+ document.querySelectorAll('.choice').forEach(c=>c.classList.toggle('sel',c.dataset.fid===id));
+ const f=FINDER.find(x=>x.id===id);const r=$('finderResult');
+ r.innerHTML=`<h4>${f.ic} ${esc(t(f.my,f.en))}</h4><ul>${t(f.myB,f.enB).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+ <div class="btnrow"><button class="btn sm" onclick="go('docs')">${t('🪪 သက်တမ်းရက် မှတ်မယ်','🪪 Save expiry dates')}</button>
+ <button class="btn sm ghost" onclick="document.getElementById('guideTopics').scrollIntoView({behavior:'smooth'})">${t('🔄 သက်တမ်းတိုး လမ်းညွှန်','🔄 Renewal guides')}</button></div>`;
+ r.classList.add('on');
+}
+function doSearch(q){
+ q=q.trim().toLowerCase();const box=$('searchBox');
+ if(!q){box.innerHTML='';return}
+ const hits=TOPICS.filter(x=>(x.myT+x.enT+x.myS+x.enS+x.my.join(' ')+x.en.join(' ')).toLowerCase().includes(q));
+ const faqs=FAQ.map((f,i)=>({f,i})).filter(o=>(o.f.myQ+o.f.enQ+o.f.myA+o.f.enA).toLowerCase().includes(q));
+ if(!hits.length&&!faqs.length){box.innerHTML=`<div class="card empty">${t('မတွေ့ပါ — တခြားစကားလုံးနဲ့ ရှာကြည့်ပါ','Not found — try another word')}</div>`;return}
+ box.innerHTML=`<h3 class="sec">🔍 ${t('ရှာတွေ့တာ','Results')} (${hits.length+faqs.length})</h3>`+
+  hits.map((x,i)=>topicCard(x,i)).join('')+
+  faqs.map((o,i)=>topicCard({id:'sfaq'+o.i,ic:'❓',myT:o.f.myQ,enT:o.f.enQ,myS:'FAQ',enS:'FAQ',my:[o.f.myA],en:[o.f.enA]},i)).join('');
+}
+function speak(i){
+ const p=PHRASES[i];try{const u=new SpeechSynthesisUtterance(p[2].replace('ครับ/ค่ะ','ครับ'));u.lang='th-TH';u.rate=0.85;speechSynthesis.cancel();speechSynthesis.speak(u)}
+ catch(e){toast(t('အသံ မရပါ — စာကို ပြပြီး မေးပါ','Voice unavailable — show the text'))}
+}
+function toggleChk(i,v){const chk=JSON.parse(localStorage.getItem('guide_chk')||'[]');chk[i]=v;localStorage.setItem('guide_chk',JSON.stringify(chk));renderStatic();go('tools')}
+function shareText(txt){
+ if(navigator.share){navigator.share({text:txt}).catch(()=>{})}
+ else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>toast(t('📋 ကူးယူပြီးပြီ — paste လုပ်ပို့ပါ','📋 Copied — paste to send')))}
+ else toast(txt.slice(0,80));
+}
+function shareChecklist(){
+ const chk=JSON.parse(localStorage.getItem('guide_chk')||'[]');
+ shareText('✅ '+t('မမေ့ဖို့ စစ်ဆေးစာရင်း','Don’t-forget checklist')+'\n'+CHECKS.map((c,i)=>(chk[i]?'☑ ':'☐ ')+t(c[0],c[1])).join('\n'));
+}
+function calc90(){
+ const v=$('d90').value;if(!v){toast(t('ရက်စွဲ အရင် ရွေးပါ','Pick a date first'));return}
+ const base=new Date(v+'T00:00:00');const due=new Date(base);due.setDate(due.getDate()+90);
+ const from=new Date(due);from.setDate(from.getDate()-15);const to=new Date(due);to.setDate(to.getDate()+7);
+ const f=d=>d.toLocaleDateString(LANG==='my'?'my-MM':'en-GB',{day:'2-digit',month:'short',year:'numeric'});
+ const left=Math.round((due-new Date().setHours(0,0,0,0))/864e5);
+ $('out90').innerHTML=t(`နောက်ဆုံး report ရက်: ${f(due)}<br><span style="font-size:14px;color:var(--mut)">လုပ်နိုင်တဲ့ကာလ (အတည်ပြုပါ): ${f(from)} — ${f(to)}<br>${left>=0?`ရက် ${left} ကျန်သေးတယ်`:`ရက် ${-left} ကျော်နေပြီ — အမြန် သွားပါ!`}</span>`,
+ `Next report due: ${f(due)}<br><span style="font-size:14px;color:var(--mut)">Window (verify): ${f(from)} — ${f(to)}<br>${left>=0?`${left} days left`:`${-left} days overdue — go now!`}</span>`);
+}
+function calcExp(){
+ const v=$('dExp').value;if(!v){toast(t('ရက်စွဲ အရင် ရွေးပါ','Pick a date first'));return}
+ const n=daysLeft(v);
+ $('outExp').textContent=n>0?t(`ရက် ${n} ကျန်သေးတယ် (${fmtDate(v)})`,`${n} days left (${fmtDate(v)})`)
+  :n===0?t('ဒီနေ့ ကုန်ပါတယ်!','Expires today!'):t(`ရက် ${-n} ကုန်ပြီးပြီ — အမြန် ဖြေရှင်းပါ!`,`Expired ${-n} days ago — act now!`);
+}
+/* ===== DOC TRACKER ===== */
+let docs=[];let editId=null;
+function loadDocs(){
+ try{docs=JSON.parse(localStorage.getItem('guide_docs_v1')||'null')}catch(e){docs=null}
+ if(!docs){
+  const inDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+  docs=[
+   {id:'s1',type:'visa',name:t('နမူနာ — Visa','Sample — Visa'),date:inDays(47),note:t('နမူနာပါ — ဖျက်ပြီး ကိုယ့်ရက် ထည့်ပါ','Sample — delete and add yours'),sample:true},
+   {id:'s2',type:'wp',name:t('နမူနာ — Work Permit','Sample — Work Permit'),date:inDays(93),note:'',sample:true},
+   {id:'s3',type:'passport',name:t('နမူနာ — Passport / CI','Sample — Passport / CI'),date:inDays(348),note:'',sample:true},
+   {id:'s4',type:'tm47',name:t('နမူနာ — ရက် ၉၀ report','Sample — 90-day report'),date:inDays(6),note:'',sample:true}];
+  saveDocsLS();
+ }
+}
+function saveDocsLS(){localStorage.setItem('guide_docs_v1',JSON.stringify(docs))}
+function docClass(n){return n<=30?'r':n<=90?'y':''}
+function daysLabel(n){return n>0?t(`ရက် ${n} ကျန်`,`${n} days left`):n===0?t('ဒီနေ့ ကုန်!','Expires today!'):t(`ရက် ${-n} ကုန်ပြီ!`,`${-n} days over!`)}
+function renderDocs(){
+ const sorted=[...docs].sort((a,b)=>a.date<b.date?-1:1);
+ const urgent=sorted.filter(d=>daysLeft(d.date)<=90);
+ $('remindBox').innerHTML=urgent.length?`<div class="warnbox">🔔 <b>${t('သတိပေးချက်','Reminders')}:</b> `+
+  urgent.map(d=>`${esc(d.name||dtypeLabel(d.type))} — ${daysLabel(daysLeft(d.date))}`).join(' • ')+'</div>':'';
+ $('docList').innerHTML=sorted.length?sorted.map(d=>{const n=daysLeft(d.date);return `
+  <div class="doc ${docClass(n)}"><div class="top"><b>${esc(d.name||dtypeLabel(d.type))}</b>
+  ${d.sample?`<span class="sampletag">${t('နမူနာ','SAMPLE')}</span>`:''}<span class="days">${daysLabel(n)}</span></div>
+  <div class="meta">${esc(dtypeLabel(d.type))} • ${t('ကုန်ရက်','Expires')}: ${fmtDate(d.date)}${d.note?' • '+esc(d.note):''}</div>
+  <div class="acts"><button onclick="editDoc('${d.id}')">✏️ ${t('ပြင်မယ်','Edit')}</button>
+  <button onclick="delDoc('${d.id}')">🗑️ ${t('ဖျက်မယ်','Delete')}</button></div></div>`}).join('')
+  :`<div class="card empty">🪪 ${t('စာရွက် မရှိသေးပါ — အောက်မှာ ထည့်ပါ','No documents yet — add below')}</div>`;
+}
+function saveDoc(){
+ const date=$('dDate').value;
+ if(!date){toast(t('⚠️ သက်တမ်းကုန်ရက် ရွေးပါ','⚠️ Pick the expiry date'));return}
+ const rec={id:editId||('d'+Date.now()),type:$('dType').value,
+  name:$('dName').value.trim()||dtypeLabel($('dType').value),date,note:$('dNote').value.trim()};
+ if(editId){docs=docs.map(d=>d.id===editId?rec:d)}else{docs.push(rec)}
+ saveDocsLS();cancelEditFn();renderDocs();
+ toast(t('✅ သိမ်းပြီးပြီ — မပျောက်တော့ဘူး','✅ Saved — it will not be lost'));
+}
+function editDoc(id){
+ const d=docs.find(x=>x.id===id);if(!d)return;editId=id;
+ $('dType').value=d.type;$('dName').value=d.name;$('dDate').value=d.date;$('dNote').value=d.note||'';
+ $('formTitle').textContent=t('✏️ စာရွက် ပြင်မယ်','✏️ Edit document');$('cancelEdit').style.display='block';
+ $('formTitle').scrollIntoView({behavior:'smooth'});
+}
+function cancelEditFn(){editId=null;$('dName').value='';$('dDate').value='';$('dNote').value='';
+ $('formTitle').textContent=t('➕ စာရွက်အသစ် ထည့်မယ်','➕ Add a document');$('cancelEdit').style.display='none'}
+function delDoc(id){if(!confirm(t('ဒီစာရွက် ဖျက်မလား?','Delete this document?')))return;
+ docs=docs.filter(d=>d.id!==id);saveDocsLS();renderDocs();toast(t('ဖျက်ပြီးပြီ','Deleted'))}
+function removeSamples(){docs=docs.filter(d=>!d.sample);saveDocsLS();renderDocs();toast(t('🧹 နမူနာတွေ ဖျက်ပြီးပြီ','🧹 Samples removed'))}
+function docsText(){return '🪪 '+t('ကျွန်တော့် စာရွက်စာတမ်း','My documents')+'\n'+
+ [...docs].sort((a,b)=>a.date<b.date?-1:1).map(d=>`• ${d.name||dtypeLabel(d.type)} — ${fmtDate(d.date)} (${daysLabel(daysLeft(d.date))})`).join('\n')}
+function shareDocs(){shareText(docsText())}
+function exportDocs(){
+ const blob=new Blob([docsText()],{type:'text/plain;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-documents.txt';a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast(t('⬇️ ဖိုင် ထုတ်ပြီးပြီ','⬇️ File exported'));
+}
+/* init */
+loadDocs();renderStatic();renderTopics();renderDocs();
+$('langMy').classList.toggle('on',LANG==='my');$('langEn').classList.toggle('on',LANG==='en');
+go('home');
+</script>
+</body></html>
