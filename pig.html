@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>🐷 ဝက်စာရင်း Pig Report</title>
+<meta name="theme-color" content="#ff5e8a">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--pink:#ff5e8a;--pink2:#ff8fab;--purple:#7b5cff;--teal:#00c2a8;--gold:#ffb703;--red:#ff3355;--green:#06d6a0;--bg:#fff5f8;--card:#fff;--ink:#2b2135;--mut:#8a7f96;--line:#f3dbe4}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Myanmar","Noto Sans Thai",sans-serif;background:linear-gradient(180deg,#ffe3ee,#fff5f8 240px);color:var(--ink);padding-bottom:92px}
+header{position:sticky;top:0;z-index:30;background:linear-gradient(120deg,var(--pink),var(--purple));color:#fff;padding:14px 16px 12px;border-radius:0 0 24px 24px;box-shadow:0 8px 24px rgba(255,94,138,.35)}
+header h1{margin:0;font-size:22px;display:flex;align-items:center;gap:8px}
+.pig{display:inline-block;animation:bounce 1.6s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+.sub{opacity:.92;font-size:13px;margin-top:2px}
+.langs{display:flex;gap:6px;margin-top:10px}
+.langs button{flex:1;border:2px solid rgba(255,255,255,.5);background:rgba(255,255,255,.15);color:#fff;font-weight:800;border-radius:999px;padding:8px 4px;font-size:15px;cursor:pointer;transition:.2s}
+.langs button.on{background:#fff;color:var(--pink);transform:scale(1.04)}
+main{max-width:640px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 4px 16px rgba(43,33,53,.06);animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+label{font-size:13px;font-weight:700;color:var(--mut);display:block;margin:10px 0 5px}
+input,select,textarea{width:100%;padding:13px 14px;border:2px solid var(--line);border-radius:14px;font-size:17px;background:#fff;color:var(--ink);outline:none}
+input:focus,textarea:focus{border-color:var(--pink)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font-size:18px;font-weight:900;cursor:pointer;color:#fff;background:linear-gradient(120deg,var(--pink),var(--purple));box-shadow:0 6px 16px rgba(255,94,138,.35);transition:.15s}
+.btn:active{transform:scale(.97)}
+.btn.green{background:linear-gradient(120deg,var(--teal),var(--green))}
+.btn.ghost{background:#fff;color:var(--pink);border:2px solid var(--pink);box-shadow:none}
+.btn.small{padding:11px;font-size:15px;border-radius:12px}
+.progress{height:10px;background:#ffe0eb;border-radius:99px;overflow:hidden;margin:4px 0 14px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--pink),var(--purple));border-radius:99px;transition:width .45s cubic-bezier(.34,1.56,.64,1)}
+.dots{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:var(--mut);margin-bottom:8px}
+.dots span.on{color:var(--pink);transform:scale(1.12)}
+.step{animation:slide .38s cubic-bezier(.34,1.3,.64,1)}
+@keyframes slide{from{opacity:0;transform:translateX(46px)}to{opacity:1;transform:none}}
+.step h2{margin:2px 0 4px;font-size:21px}
+.hint{color:var(--mut);font-size:14px;margin:0 0 12px}
+.big{font-size:56px;font-weight:900;text-align:center;margin:8px 0;line-height:1}
+.big small{font-size:20px;color:var(--mut)}
+.big.bad{color:var(--red);animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.warn{display:none;background:#ffe5ea;color:#c9184a;border:2px solid #ffb3c1;border-radius:14px;padding:11px 13px;font-weight:800;text-align:center;margin:10px 0;animation:pop .3s}
+.warn.show{display:block}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.chip{border:2.5px solid var(--line);background:#fff;border-radius:16px;padding:17px 2px;font-size:21px;font-weight:900;cursor:pointer;transition:.15s;color:var(--ink)}
+.chip:active{transform:scale(.92)}
+.chip.on{background:linear-gradient(120deg,var(--pink),var(--purple));color:#fff;border-color:transparent;transform:scale(1.06);box-shadow:0 6px 14px rgba(255,94,138,.4)}
+.chip.over{border-color:#ffb3c1;color:var(--red)}
+.stepper{display:flex;align-items:center;gap:12px;margin:6px 0}
+.stepper button{width:74px;height:64px;border-radius:18px;border:0;font-size:32px;font-weight:900;color:#fff;background:linear-gradient(120deg,var(--teal),var(--purple));cursor:pointer}
+.stepper button:active{transform:scale(.92)}
+.stepper .val{flex:1;text-align:center;font-size:44px;font-weight:900}
+.defects{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:12px 0}
+.def{border:2.5px solid var(--line);background:#fff;border-radius:17px;padding:16px 10px;font-size:16.5px;font-weight:850;cursor:pointer;text-align:center;transition:.15s;color:var(--ink);min-height:76px}
+.def .ic{font-size:26px;display:block;margin-bottom:3px}
+.def.on{background:#fff0f3;border-color:var(--red);color:#c9184a;transform:scale(1.03);box-shadow:0 6px 14px rgba(255,51,85,.25)}
+.def.failbtn{grid-column:1/-1;font-size:19px}
+.def.failbtn.on{background:var(--red);color:#fff}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;border:0;background:none;font-size:13px;font-weight:850;color:var(--mut);padding:6px 2px;border-radius:14px;cursor:pointer}
+nav button .ic{font-size:24px;display:block}
+nav button.on{color:var(--pink);background:#ffeef4;transform:translateY(-3px)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#fff7fa;border:1.5px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+.stat b{font-size:26px;display:block}
+.stat span{font-size:12.5px;color:var(--mut);font-weight:750}
+.rec{border:1.5px solid var(--line);border-radius:16px;padding:12px 13px;margin-bottom:10px;background:#fff;animation:pop .3s}
+.rec.fail{border-color:#ffb3c1;background:#fff7f9}
+.rec .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rec .no{font-weight:900;font-size:17px}
+.badge{font-size:12.5px;font-weight:900;padding:4px 11px;border-radius:99px}
+.badge.pass{background:#d8f7ec;color:#047857}.badge.fail{background:#ffe5ea;color:#c9184a}
+.rec .meta{font-size:14.5px;color:#554a63;margin-top:5px;line-height:1.65}
+.tag{display:inline-block;background:#ffeef4;color:#c9184a;font-weight:800;font-size:12.5px;border-radius:99px;padding:2px 9px;margin:2px 3px 0 0}
+.rec .acts{display:flex;gap:8px;margin-top:10px}
+.rec .acts button{flex:1;border:2px solid var(--line);background:#fff;border-radius:11px;padding:9px;font-weight:850;cursor:pointer;font-size:14.5px}
+.datehead{font-weight:900;font-size:16px;margin:16px 2px 9px;color:var(--purple)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}
+#toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(30px);background:#2b2135;color:#fff;font-weight:850;padding:13px 20px;border-radius:99px;opacity:0;pointer-events:none;transition:.3s;z-index:60;max-width:92vw;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+#toast.show{opacity:1;transform:translateX(-50%)}
+#celebrate{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:70;pointer-events:none;font-size:110px}
+#celebrate.show{display:flex;animation:celeb .9s ease forwards}
+@keyframes celeb{0%{transform:scale(.3);opacity:0}35%{transform:scale(1.25);opacity:1}100%{transform:scale(1) translateY(-70px);opacity:0}}
+.syncdot{font-size:13px;font-weight:800}
+.hidden{display:none!important}
+.note{font-size:13.5px;color:var(--mut);line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="pig">🐷</span> <span id="appTitle">ဝက်စာရင်း</span></h1>
+  <div class="sub" id="appSub"></div>
+  <div class="langs">
+    <button id="lang-my" onclick="setLang('my')">🇲🇲 မြန်မာ</button>
+    <button id="lang-th" onclick="setLang('th')">🇹🇭 ไทย</button>
+    <button id="lang-en" onclick="setLang('en')">🇬🇧 English</button>
+  </div>
+</header>
+<main id="view"></main>
+<nav>
+  <button id="nav-entry" onclick="go('entry')"><span class="ic">✍️</span><span data-nav="entry"></span></button>
+  <button id="nav-list" onclick="go('list')"><span class="ic">📋</span><span data-nav="list"></span></button>
+  <button id="nav-summary" onclick="go('summary')"><span class="ic">📊</span><span data-nav="summary"></span></button>
+  <button id="nav-account" onclick="go('account')"><span class="ic">☁️</span><span data-nav="account"></span></button>
+</nav>
+<div id="toast"></div><div id="celebrate">✅</div>
+
+<script>
+"use strict";
+const SB_URL="https://mrsawemgwhxituvomapj.supabase.co";
+const SB_KEY="sb_publishable_xg9RuyiXv8QjPRwh9EHMhQ_Xr0PN8Te";
+const LS="pig_report_v1";
+
+/* ===== 3 languages — Thai labels exactly as the paper form ===== */
+const L={
+my:{title:"ဝက်စာရင်း",sub:"တစ်ချက်နှိပ် → နောက်တစ်ခု အလိုအလျောက် ✨ မှတ်တမ်း မပျောက်ဘူး",
+ entry:"ထည့်ရန်",list:"စာရင်း",summary:"အနှစ်ချုပ်",account:"အကောင့်",
+ date:"နေ့ရက်",shift:"အလှည့် (Shift)",farm:"ဖောင်အမှတ်",farmPh:"ဥပမာ F1",
+ no:"အမှတ်စဉ်",carcass:"ဝက်ကိုယ်အမှတ်",weight:"ဝက်ကိုယ်အလေးချိန်",p2:"P2",bf4:"BF4",
+ rash:"အဖုအပိမ့် > 50%",scratch:"အခြစ်ရာ > 50%",leg:"ခြေထောက်ညိုမဲ",
+ pleura:"အဆုတ်အမြှေး နံရိုးကပ်",abscess:"ပြည်တည်",other:"အခြား",fail:"မအောင်",
+ pass:"အောင်",next:"နောက်တစ်ခု ➡️",back:"⬅️ နောက်ပြန်",
+ s1:"ဝက်အမှတ်",s2:"အလေးချိန်",s3:"P2",s4:"BF4",s5:"ချို့ယွင်းချက်",
+ carcassHint:"အမှတ် အလိုအလျောက် တိုးပေးထားတယ် — ပြင်ချင်ရင် ပြင်လို့ရတယ်",
+ weightHint:"40–49 kg အတွင်း ရှိရမယ်",p2Hint:"2 cm ထက် မကျော်ရ — တစ်ချက်နှိပ်၊ နောက်တစ်ခုသွားမယ် 👆",
+ bf4Hint:"1.9 cm ထက် မကျော်ရ — တစ်ချက်နှိပ်၊ နောက်တစ်ခုသွားမယ် 👆",
+ defectHint:"ရှိတာကို နှိပ်ပါ (မရှိရင် မနှိပ်ဘဲ သိမ်းလိုက်ပါ)",
+ warnWeight:"⚠️ အလေးချိန် 40–49 kg ပြင်ပရောက်နေတယ်!",warnP2:"⚠️ P2 > 2 cm — စံမမီဘူး!",
+ warnBf4:"⚠️ BF4 > 1.9 cm — စံမမီဘူး!",suggestFail:"စံမမီလို့ «မအောင်» အလိုအလျောက် မှတ်ထားတယ် (ပြန်ဖြုတ်လို့ရ)",
+ notePh:"အခြားမှတ်ချက် (ရှိမှ ရေး)",saveNext:"💾 သိမ်းပြီး နောက်တစ်ကောင် 🐷",
+ saved:"သိမ်းပြီးပြီ ✅ နောက်တစ်ကောင်!",todayCount:"ဒီနေ့ ထည့်ပြီး",
+ searchPh:"🔍 အမှတ် / ဖောင် / မှတ်ချက် ရှာရန်",allDates:"နေ့အားလုံး",
+ edit:"✏️ ပြင်",del:"🗑️ ဖျက်",delConfirm:"ဒီစာရင်း ဖျက်မလား? ပြန်မရဘူးနော်",
+ empty:"စာရင်း မရှိသေးဘူး ဟျောင် — ✍️ ထည့်ရန် ကနေ စထည့်ပါ",
+ total:"စုစုပေါင်း",avgW:"ပျမ်းမျှ အလေးချိန်",avgP2:"ပျမ်းမျှ P2",avgBf4:"ပျမ်းမျှ BF4",
+ outSpec:"စံမမီ",defectCount:"ချို့ယွင်းချက် အရေအတွက်",
+ csv:"⬇️ CSV ထုတ်ရန်",share:"📤 ထိုင်းလို အစီရင်ခံစာ ပို့ရန်",copied:"ကူးပြီးပြီ 📋",
+ loginTitle:"Gmail နဲ့ ဝင်ရန်",loginHint:"မင်း Gmail နဲ့ ဒီ app ရဲ့ password ထည့်ပါ (worker app တွေမှာ သုံးတဲ့ အကောင့်ပဲ)။ ဝင်ထားရင် စာရင်းတွေ cloud မှာ သိမ်းပေးမယ် — ဖုန်းပြောင်းလည်း မပျောက်ဘူး။ မဝင်လည်း ဒီဖုန်းထဲမှာ မပျောက်ဘဲ သိမ်းထားတယ်။",
+ email:"Gmail",password:"Password",login:"🔐 ဝင်မယ်",signup:"အကောင့်အသစ် ဖွင့်မယ်",logout:"ထွက်မယ်",
+ loggedIn:"ဝင်ထားတယ်",syncNow:"☁️ အခု sync လုပ်မယ်",syncOk:"☁️ Cloud သိမ်းပြီးပြီ",syncFail:"⚠️ Cloud မရောက်သေးဘူး — ဒီဖုန်းထဲမှာ လုံခြုံစွာ သိမ်းထားတယ်၊ နောက်မှ ပြန်စမ်းမယ်",
+ syncing:"☁️ Sync လုပ်နေတယ်…",notLogged:"မဝင်ရသေးဘူး — စာရင်းက ဒီဖုန်းထဲမှာပဲ ရှိတယ်",
+ backup:"⬇️ Backup ဖိုင် ထုတ်ရန်",restore:"⬆️ Backup ပြန်သွင်းရန်",restored:"Backup ပြန်သွင်းပြီးပြီ ✅",
+ shiftDay:"နေ့အလှည့်",shiftNight:"ညအလှည့်",needWeight:"အလေးချိန် ထည့်ဦးနော် ဟျောင်",
+ editing:"✏️ ပြင်နေတယ်",cancelEdit:"ပြင်တာ ပယ်ဖျက်မယ်",updated:"ပြင်ပြီးပြီ ✅"},
+th:{title:"รายงานซากสุกร",sub:"แตะครั้งเดียว → ไปช่องถัดไปอัตโนมัติ ✨ ข้อมูลไม่หาย",
+ entry:"บันทึก",list:"รายการ",summary:"สรุป",account:"บัญชี",
+ date:"วันที่",shift:"กะ",farm:"ฟาร์มที่",farmPh:"เช่น F1",
+ no:"ลำดับ",carcass:"ลำดับซาก",weight:"น้ำหนักซาก",p2:"P2",bf4:"BF4",
+ rash:"ผดผื่น > 50%",scratch:"รอยขีดข่วน > 50%",leg:"ขาช้ำ",
+ pleura:"เยื่อหุ้มปอดติดซี่โครง",abscess:"หนอง",other:"อื่นๆ",fail:"ไม่ผ่าน",
+ pass:"ผ่าน",next:"ถัดไป ➡️",back:"⬅️ ย้อนกลับ",
+ s1:"ลำดับซาก",s2:"น้ำหนัก",s3:"P2",s4:"BF4",s5:"ตำหนิ",
+ carcassHint:"เลขเพิ่มขึ้นอัตโนมัติ — แก้ได้ถ้าต้องการ",
+ weightHint:"ต้องอยู่ระหว่าง 40–49 kg",p2Hint:"ไม่เกิน 2 cm — แตะแล้วไปต่อ 👆",
+ bf4Hint:"ไม่เกิน 1.9 cm — แตะแล้วไปต่อ 👆",
+ defectHint:"แตะเฉพาะที่มี (ไม่มีก็กดบันทึกเลย)",
+ warnWeight:"⚠️ น้ำหนักอยู่นอก 40–49 kg!",warnP2:"⚠️ P2 > 2 cm — เกินเกณฑ์!",
+ warnBf4:"⚠️ BF4 > 1.9 cm — เกินเกณฑ์!",suggestFail:"เกินเกณฑ์ จึงทำเครื่องหมาย «ไม่ผ่าน» อัตโนมัติ (เอาออกได้)",
+ notePh:"หมายเหตุอื่นๆ (ถ้ามี)",saveNext:"💾 บันทึก + ตัวถัดไป 🐷",
+ saved:"บันทึกแล้ว ✅ ตัวถัดไป!",todayCount:"วันนี้บันทึกแล้ว",
+ searchPh:"🔍 ค้นหา ลำดับ / ฟาร์ม / หมายเหตุ",allDates:"ทุกวัน",
+ edit:"✏️ แก้ไข",del:"🗑️ ลบ",delConfirm:"ลบรายการนี้? กู้คืนไม่ได้",
+ empty:"ยังไม่มีข้อมูล — เริ่มที่ ✍️ บันทึก",
+ total:"ทั้งหมด",avgW:"น้ำหนักเฉลี่ย",avgP2:"P2 เฉลี่ย",avgBf4:"BF4 เฉลี่ย",
+ outSpec:"เกินเกณฑ์",defectCount:"จำนวนตำหนิ",
+ csv:"⬇️ ส่งออก CSV",share:"📤 ส่งรายงาน (ไทย)",copied:"คัดลอกแล้ว 📋",
+ loginTitle:"เข้าสู่ระบบด้วย Gmail",loginHint:"ใช้ Gmail และรหัสผ่านของแอปนี้ เมื่อเข้าสู่ระบบ ข้อมูลจะเก็บใน cloud — เปลี่ยนเครื่องก็ไม่หาย ไม่เข้าสู่ระบบก็เก็บในเครื่องนี้อย่างปลอดภัย",
+ email:"Gmail",password:"รหัสผ่าน",login:"🔐 เข้าสู่ระบบ",signup:"สมัครบัญชีใหม่",logout:"ออกจากระบบ",
+ loggedIn:"เข้าสู่ระบบแล้ว",syncNow:"☁️ Sync ตอนนี้",syncOk:"☁️ เก็บใน cloud แล้ว",syncFail:"⚠️ ยังส่ง cloud ไม่ได้ — ข้อมูลปลอดภัยในเครื่องนี้ จะลองใหม่ภายหลัง",
+ syncing:"☁️ กำลัง sync…",notLogged:"ยังไม่เข้าสู่ระบบ — ข้อมูลอยู่ในเครื่องนี้เท่านั้น",
+ backup:"⬇️ ส่งออก Backup",restore:"⬆️ นำเข้า Backup",restored:"นำเข้า Backup แล้ว ✅",
+ shiftDay:"กะกลางวัน",shiftNight:"กะกลางคืน",needWeight:"กรอกน้ำหนักก่อน",
+ editing:"✏️ กำลังแก้ไข",cancelEdit:"ยกเลิกการแก้ไข",updated:"แก้ไขแล้ว ✅"},
+en:{title:"Pig Slaughter Report",sub:"One tap → auto next field ✨ Records never lost",
+ entry:"Entry",list:"Records",summary:"Summary",account:"Account",
+ date:"Date",shift:"Shift",farm:"Farm",farmPh:"e.g. F1",
+ no:"No.",carcass:"Carcass No.",weight:"Carcass weight",p2:"P2",bf4:"BF4",
+ rash:"Rash > 50%",scratch:"Scratches > 50%",leg:"Bruised leg",
+ pleura:"Pleura stuck to ribs",abscess:"Abscess",other:"Other",fail:"Fail",
+ pass:"Pass",next:"Next ➡️",back:"⬅️ Back",
+ s1:"Carcass",s2:"Weight",s3:"P2",s4:"BF4",s5:"Defects",
+ carcassHint:"Number auto-increments — edit if needed",
+ weightHint:"Must be 40–49 kg",p2Hint:"Max 2 cm — tap and it moves on 👆",
+ bf4Hint:"Max 1.9 cm — tap and it moves on 👆",
+ defectHint:"Tap what is present (none? just save)",
+ warnWeight:"⚠️ Weight outside 40–49 kg!",warnP2:"⚠️ P2 > 2 cm — out of spec!",
+ warnBf4:"⚠️ BF4 > 1.9 cm — out of spec!",suggestFail:"Out of spec, so «Fail» is auto-marked (you can unmark)",
+ notePh:"Other note (optional)",saveNext:"💾 Save + next pig 🐷",
+ saved:"Saved ✅ Next pig!",todayCount:"Entered today",
+ searchPh:"🔍 Search no. / farm / note",allDates:"All dates",
+ edit:"✏️ Edit",del:"🗑️ Delete",delConfirm:"Delete this record? Cannot undo",
+ empty:"No records yet — start at ✍️ Entry",
+ total:"Total",avgW:"Avg weight",avgP2:"Avg P2",avgBf4:"Avg BF4",
+ outSpec:"Out of spec",defectCount:"Defect counts",
+ csv:"⬇️ Export CSV",share:"📤 Share report (Thai)",copied:"Copied 📋",
+ loginTitle:"Log in with Gmail",loginHint:"Use your Gmail and this app's password. Logged in, records sync to cloud — safe even if you change phones. Not logged in, they stay safe on this phone.",
+ email:"Gmail",password:"Password",login:"🔐 Log in",signup:"Create account",logout:"Log out",
+ loggedIn:"Logged in",syncNow:"☁️ Sync now",syncOk:"☁️ Saved to cloud",syncFail:"⚠️ Cloud not reached yet — data is safe on this phone, will retry",
+ syncing:"☁️ Syncing…",notLogged:"Not logged in — records are only on this phone",
+ backup:"⬇️ Export backup",restore:"⬆️ Restore backup",restored:"Backup restored ✅",
+ shiftDay:"Day shift",shiftNight:"Night shift",needWeight:"Enter the weight first",
+ editing:"✏️ Editing",cancelEdit:"Cancel edit",updated:"Updated ✅"}
+};
+const DEFECTS=[["rash","🔴"],["scratch","〰️"],["leg","🦵"],["pleura","🫁"],["abscess","🟡"]];
+const CHIPS=[0.5,1,1.5,2,2.5,3,3.5,4];
+
+function todayStr(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+let DB;
+try{DB=JSON.parse(localStorage.getItem(LS))||null}catch(e){DB=null}
+if(!DB||!Array.isArray(DB.records))DB={lang:"my",records:[],header:{date:todayStr(),shift:"day",farm:""},nextNo:1,draft:null,auth:null};
+if(!DB.header)DB.header={date:todayStr(),shift:"day",farm:""};
+function save(){try{localStorage.setItem(LS,JSON.stringify(DB))}catch(e){}}
+let tab="entry",step=0,editingId=null;
+let cur=freshDraft();
+function freshDraft(){
+  const last=DB.records[DB.records.length-1];
+  let carc="";
+  if(last&&last.carcass){const m=String(last.carcass).match(/^(.*?)(\d+)$/);if(m)carc=m[1]+(parseInt(m[2],10)+1)}
+  return {carcass:carc,weight:"",p2:null,bf4:null,defects:{},note:"",fail:false,failAuto:false};
+}
+if(DB.draft&&DB.draft.carcass!==undefined)cur=Object.assign(freshDraft(),DB.draft);
+function t(){return L[DB.lang]||L.my}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),2400)}
+function vib(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
+function outSpec(r){
+  const w=parseFloat(r.weight);
+  return {weight:!(w>=40&&w<=49),p2:r.p2!=null&&r.p2>2,bf4:r.bf4!=null&&r.bf4>1.9,
+    any:!(w>=40&&w<=49)||(r.p2!=null&&r.p2>2)||(r.bf4!=null&&r.bf4>1.9)};
+}
+function applyAutoFail(){
+  const o=outSpec(cur);
+  if(o.any&&!cur.fail){cur.fail=true;cur.failAuto=true}
+  if(!o.any&&cur.failAuto){cur.fail=false;cur.failAuto=false}
+}
+function persistDraft(){DB.draft=cur;save()}
+
+/* ===== rendering ===== */
+function renderChrome(){
+  document.getElementById("appTitle").textContent=t().title;
+  document.getElementById("appSub").textContent=t().sub;
+  ["my","th","en"].forEach(k=>document.getElementById("lang-"+k).classList.toggle("on",DB.lang===k));
+  document.querySelectorAll("[data-nav]").forEach(el=>el.textContent=t()[el.dataset.nav]);
+  ["entry","list","summary","account"].forEach(k=>document.getElementById("nav-"+k).classList.toggle("on",tab===k));
+  document.documentElement.lang=DB.lang;
+}
+function go(k){tab=k;render();window.scrollTo({top:0,behavior:"smooth"})}
+function setLang(k){DB.lang=k;save();render()}
+function render(){renderChrome();({entry:renderEntry,list:renderList,summary:renderSummary,account:renderAccount}[tab])()}
+
+function headerCard(){
+  const h=DB.header;
+  return `<div class="card">
+    <div class="row">
+      <div><label>📅 ${t().date}</label><input type="date" value="${esc(h.date)}" onchange="DB.header.date=this.value;save()"></div>
+      <div><label>🕐 ${t().shift}</label><select onchange="DB.header.shift=this.value;save()">
+        <option value="day" ${h.shift==="day"?"selected":""}>☀️ ${t().shiftDay}</option>
+        <option value="night" ${h.shift==="night"?"selected":""}>🌙 ${t().shiftNight}</option></select></div>
+      <div><label>🏠 ${t().farm}</label><input value="${esc(h.farm)}" placeholder="${t().farmPh}" oninput="DB.header.farm=this.value;save()"></div>
+    </div>
+    <div class="syncdot" style="margin-top:10px">${syncLabel()} · 🐷 ${t().todayCount}: <b>${DB.records.filter(r=>r.date===todayStr()).length}</b></div>
+  </div>`;
+}
+function syncLabel(){
+  if(!DB.auth)return "📱 "+t().notLogged;
+  return (syncState==="ok"?"☁️✅ ":syncState==="syncing"?"☁️⏳ ":"☁️⚠️ ")+esc(DB.auth.email);
+}
+
+function renderEntry(){
+  const names=[t().s1,t().s2,t().s3,t().s4,t().s5];
+  let body="";
+  if(step===0){
+    body=`<div class="step"><h2>🐷 ${t().carcass}</h2><p class="hint">${t().carcassHint}</p>
+      <div class="big">#${DB.nextNo}</div>
+      <label>${t().carcass}</label>
+      <input id="fCarcass" value="${esc(cur.carcass)}" inputmode="text" autocomplete="off"
+        oninput="cur.carcass=this.value;persistDraft()" onkeydown="if(event.key==='Enter')nextStep()">
+      <div style="height:14px"></div>
+      <button class="btn" onclick="nextStep()">${t().next}</button></div>`;
+  }else if(step===1){
+    const o=outSpec(cur);
+    body=`<div class="step"><h2>⚖️ ${t().weight} (40–49 kg)</h2><p class="hint">${t().weightHint}</p>
+      <div class="stepper"><button onclick="stepWeight(-0.1)">−</button>
+        <div class="val ${cur.weight!==""&&o.weight?"bad":""}" id="wVal" style="${cur.weight!==""&&o.weight?"color:var(--red)":""}">${cur.weight===""?"—":cur.weight}</div>
+        <button onclick="stepWeight(0.1)">+</button></div>
+      <input id="fWeight" type="number" step="0.1" inputmode="decimal" placeholder="43.3" value="${esc(cur.weight)}"
+        oninput="cur.weight=this.value;applyAutoFail();persistDraft();refreshWeight()" onkeydown="if(event.key==='Enter')nextStep()">
+      <div class="warn ${cur.weight!==""&&o.weight?"show":""}" id="wWarn">${t().warnWeight}</div>
+      <div style="height:12px"></div>
+      <button class="btn" onclick="nextStep()">${t().next}</button>
+      <div style="height:9px"></div><button class="btn ghost small" onclick="prevStep()">${t().back}</button></div>`;
+  }else if(step===2||step===3){
+    const field=step===2?"p2":"bf4",lim=step===2?2:1.9,val=cur[field];
+    body=`<div class="step"><h2>📏 ${field.toUpperCase()} (≤ ${lim} cm)</h2>
+      <p class="hint">${step===2?t().p2Hint:t().bf4Hint}</p>
+      <div class="big ${val!=null&&val>lim?"bad":""}" id="mVal">${val==null?"—":val}<small> cm</small></div>
+      <div class="chips">${CHIPS.map(c=>`<button class="chip ${val===c?"on":""} ${c>lim?"over":""}" onclick="pickMeasure('${field}',${c})">${c}</button>`).join("")}</div>
+      <div class="stepper"><button onclick="stepMeasure('${field}',-0.1)">−</button>
+        <div class="val" style="font-size:20px;color:var(--mut)">±0.1</div>
+        <button onclick="stepMeasure('${field}',0.1)">+</button></div>
+      <div class="warn ${val!=null&&val>lim?"show":""}">${step===2?t().warnP2:t().warnBf4}</div>
+      <div style="height:10px"></div>
+      <button class="btn" onclick="nextStep()">${t().next}</button>
+      <div style="height:9px"></div><button class="btn ghost small" onclick="prevStep()">${t().back}</button></div>`;
+  }else{
+    const o=outSpec(cur);
+    body=`<div class="step"><h2>🔍 ${t().s5}</h2><p class="hint">${t().defectHint}</p>
+      <div class="rec" style="margin-bottom:4px"><div class="meta" style="margin:0">
+        <b>#${DB.nextNo}</b> · ${t().carcass} <b>${esc(cur.carcass||"-")}</b> ·
+        ⚖️ <b style="${o.weight?"color:var(--red)":""}">${esc(cur.weight||"-")} kg</b> ·
+        P2 <b style="${o.p2?"color:var(--red)":""}">${cur.p2==null?"-":cur.p2}</b> ·
+        BF4 <b style="${o.bf4?"color:var(--red)":""}">${cur.bf4==null?"-":cur.bf4}</b>
+      </div></div>
+      ${o.any?`<div class="warn show">${[o.weight?t().warnWeight:"",o.p2?t().warnP2:"",o.bf4?t().warnBf4:""].filter(Boolean).join("<br>")}<br>${t().suggestFail}</div>`:""}
+      <div class="defects">
+        ${DEFECTS.map(([k,ic])=>`<button class="def ${cur.defects[k]?"on":""}" onclick="toggleDefect('${k}')"><span class="ic">${ic}</span>${t()[k]}${cur.defects[k]?" ✓":""}</button>`).join("")}
+        <button class="def failbtn ${cur.fail?"on":""}" onclick="toggleFail()"><span class="ic">❌</span>${t().fail} (ไม่ผ่าน)${cur.fail?" ✓":""}</button>
+      </div>
+      <label>📝 ${t().other}</label>
+      <input value="${esc(cur.note)}" placeholder="${t().notePh}" oninput="cur.note=this.value;persistDraft()">
+      <div style="height:14px"></div>
+      <button class="btn green" onclick="saveRecord()">${editingId?t().updated+" 💾":t().saveNext}</button>
+      <div style="height:9px"></div><button class="btn ghost small" onclick="prevStep()">${t().back}</button>
+      ${editingId?`<div style="height:9px"></div><button class="btn ghost small" onclick="cancelEdit()">${t().cancelEdit}</button>`:""}
+    </div>`;
+  }
+  document.getElementById("view").innerHTML=headerCard()+`<div class="card">
+    ${editingId?`<div class="warn show" style="background:#fff3d6;color:#92600a;border-color:#ffd97a">${t().editing}</div>`:""}
+    <div class="dots">${names.map((n,i)=>`<span class="${i===step?"on":""}">${i<step?"✅":(i+1)+"."} ${n}</span>`).join("")}</div>
+    <div class="progress"><i style="width:${(step+1)/5*100}%"></i></div>${body}</div>`;
+  const f=document.getElementById(step===0?"fCarcass":step===1?"fWeight":null);
+  if(f&&step===1){/* don't force keyboard on weight; stepper/chips friendly */}
+}
+function refreshWeight(){
+  const o=outSpec(cur),v=document.getElementById("wVal"),w=document.getElementById("wWarn");
+  if(v){v.textContent=cur.weight===""?"—":cur.weight;v.style.color=(cur.weight!==""&&o.weight)?"var(--red)":""}
+  if(w)w.classList.toggle("show",cur.weight!==""&&o.weight);
+}
+function nextStep(){
+  if(step===1&&(cur.weight===""||isNaN(parseFloat(cur.weight)))){toast(t().needWeight);vib(120);return}
+  applyAutoFail();persistDraft();
+  if(step<4){step++;vib(25);renderEntry()}
+}
+function prevStep(){if(step>0){step--;renderEntry()}}
+function stepWeight(d){
+  let w=parseFloat(cur.weight);if(isNaN(w))w=44;
+  w=Math.round((w+d)*10)/10;cur.weight=String(w);
+  applyAutoFail();persistDraft();
+  const inp=document.getElementById("fWeight");if(inp)inp.value=cur.weight;
+  refreshWeight();vib(20);
+}
+function pickMeasure(field,v){
+  cur[field]=v;applyAutoFail();persistDraft();vib(35);renderEntry();
+  setTimeout(()=>{if(tab==="entry")nextStep()},320);
+}
+function stepMeasure(field,d){
+  let v=cur[field]==null?(field==="p2"?2:1.9):cur[field];
+  v=Math.round((v+d)*10)/10;if(v<0)v=0;
+  cur[field]=v;applyAutoFail();persistDraft();vib(20);renderEntry();
+}
+function toggleDefect(k){cur.defects[k]=!cur.defects[k];persistDraft();vib(30);renderEntry()}
+function toggleFail(){cur.fail=!cur.fail;cur.failAuto=false;persistDraft();vib(40);renderEntry()}
+function saveRecord(){
+  if(cur.weight===""||isNaN(parseFloat(cur.weight))){toast(t().needWeight);step=1;renderEntry();return}
+  applyAutoFail();
+  const now=Date.now();
+  if(editingId){
+    const r=DB.records.find(x=>x.id===editingId);
+    if(r)Object.assign(r,{carcass:cur.carcass,weight:parseFloat(cur.weight),p2:cur.p2,bf4:cur.bf4,
+      defects:Object.assign({},cur.defects),note:cur.note,fail:cur.fail,ts:now});
+    editingId=null;toast(t().updated);
+  }else{
+    DB.records.push({id:"p"+now+Math.random().toString(36).slice(2,7),
+      date:DB.header.date||todayStr(),shift:DB.header.shift,farm:DB.header.farm||"",
+      no:DB.nextNo,carcass:cur.carcass,weight:parseFloat(cur.weight),p2:cur.p2,bf4:cur.bf4,
+      defects:Object.assign({},cur.defects),note:cur.note,fail:cur.fail,ts:now});
+    DB.nextNo++;toast(t().saved);
+  }
+  cur=freshDraft();DB.draft=cur;step=0;save();vib([40,60,40]);
+  const c=document.getElementById("celebrate");c.classList.remove("show");void c.offsetWidth;c.classList.add("show");
+  renderEntry();scheduleSync();
+}
+function editRecord(id){
+  const r=DB.records.find(x=>x.id===id);if(!r)return;
+  editingId=id;
+  cur={carcass:r.carcass||"",weight:String(r.weight==null?"":r.weight),p2:r.p2,bf4:r.bf4,
+    defects:Object.assign({},r.defects),note:r.note||"",fail:!!r.fail,failAuto:false};
+  DB.draft=cur;save();tab="entry";step=4;render();
+}
+function cancelEdit(){editingId=null;cur=freshDraft();DB.draft=cur;step=0;save();renderEntry()}
+function deleteRecord(id){
+  if(!confirm(t().delConfirm))return;
+  DB.records=DB.records.filter(r=>r.id!==id);save();render();scheduleSync();
+}
+
+/* ===== list / history ===== */
+let listDate="",listQ="";
+function filtered(){
+  return DB.records.filter(r=>(!listDate||r.date===listDate)&&
+    (!listQ||[r.carcass,r.farm,r.note,r.no].join(" ").toLowerCase().includes(listQ.toLowerCase())));
+}
+function recCard(r){
+  const o=outSpec(r);
+  const tags=DEFECTS.filter(([k])=>r.defects&&r.defects[k]).map(([k])=>`<span class="tag">${t()[k]} ✓</span>`).join("");
+  return `<div class="rec ${r.fail?"fail":""}">
+    <div class="top"><span class="no">#${r.no} · ${t().carcass} ${esc(r.carcass||"-")}</span>
+    <span class="badge ${r.fail?"fail":"pass"}">${r.fail?"❌ "+t().fail:"✅ "+t().pass}</span></div>
+    <div class="meta">🏠 ${esc(r.farm||"-")} · ${r.shift==="night"?"🌙":"☀️"} ·
+      ⚖️ <b style="${o.weight?"color:var(--red)":""}">${r.weight==null?"-":r.weight} kg</b> ·
+      P2 <b style="${o.p2?"color:var(--red)":""}">${r.p2==null?"-":r.p2}</b> ·
+      BF4 <b style="${o.bf4?"color:var(--red)":""}">${r.bf4==null?"-":r.bf4}</b>
+      ${r.note?`<br>📝 ${esc(r.note)}`:""}<br>${tags}</div>
+    <div class="acts"><button onclick="editRecord('${r.id}')">${t().edit}</button>
+    <button onclick="deleteRecord('${r.id}')">${t().del}</button></div></div>`;
+}
+function renderList(){
+  const rows=filtered().slice().sort((a,b)=>(b.date+a.ts)<(a.date+b.ts)?1:-1);
+  let html=`<div class="card"><div class="row">
+    <div><label>📅 ${t().date}</label><input type="date" value="${listDate}" onchange="listDate=this.value;renderList()"></div>
+    <div><label>&nbsp;</label><button class="btn ghost small" onclick="listDate='';renderList()">${t().allDates}</button></div></div>
+    <label>🔍</label><input placeholder="${t().searchPh}" value="${esc(listQ)}" oninput="listQ=this.value;renderListBody()">
+    </div><div id="listBody"></div>`;
+  document.getElementById("view").innerHTML=html;renderListBody();
+}
+function renderListBody(){
+  const rows=filtered().slice().sort((a,b)=>b.date.localeCompare(a.date)||b.ts-a.ts);
+  const el=document.getElementById("listBody");if(!el)return;
+  if(!rows.length){el.innerHTML=`<div class="card" style="text-align:center;font-size:17px">🐷<br>${t().empty}</div>`;return}
+  let html="",lastDate="";
+  for(const r of rows){
+    if(r.date!==lastDate){lastDate=r.date;html+=`<div class="datehead">📅 ${r.date} · ${rows.filter(x=>x.date===r.date).length} 🐷</div>`}
+    html+=recCard(r);
+  }
+  el.innerHTML=html;
+}
+
+/* ===== summary / export ===== */
+let sumDate=todayStr();
+function summaryData(date){
+  const rows=DB.records.filter(r=>!date||r.date===date);
+  const avg=k=>{const v=rows.map(r=>r[k]).filter(x=>x!=null&&!isNaN(x));return v.length?(v.reduce((a,b)=>a+b,0)/v.length):null};
+  const dc={};DEFECTS.forEach(([k])=>dc[k]=rows.filter(r=>r.defects&&r.defects[k]).length);
+  return {rows,total:rows.length,pass:rows.filter(r=>!r.fail).length,fail:rows.filter(r=>r.fail).length,
+    avgW:avg("weight"),avgP2:avg("p2"),avgBf4:avg("bf4"),dc,
+    out:rows.filter(r=>outSpec(r).any).length};
+}
+function fmt(v,d){return v==null?"-":v.toFixed(d==null?2:d)}
+function renderSummary(){
+  const s=summaryData(sumDate);
+  document.getElementById("view").innerHTML=`
+  <div class="card"><div class="row">
+    <div><label>📅 ${t().date}</label><input type="date" value="${sumDate}" onchange="sumDate=this.value;renderSummary()"></div>
+    <div><label>&nbsp;</label><button class="btn ghost small" onclick="sumDate='';renderSummary()">${t().allDates}</button></div></div>
+    <div class="stats" style="margin-top:14px">
+      <div class="stat"><b>${s.total}</b><span>🐷 ${t().total}</span></div>
+      <div class="stat"><b style="color:#047857">${s.pass}</b><span>✅ ${t().pass}</span></div>
+      <div class="stat"><b style="color:var(--red)">${s.fail}</b><span>❌ ${t().fail}</span></div>
+      <div class="stat"><b>${fmt(s.avgW,1)}</b><span>⚖️ ${t().avgW} kg</span></div>
+      <div class="stat"><b>${fmt(s.avgP2)}</b><span>📏 ${t().avgP2} cm</span></div>
+      <div class="stat"><b>${fmt(s.avgBf4)}</b><span>📏 ${t().avgBf4} cm</span></div>
+    </div>
+    <p class="note" style="margin:12px 2px 0">⚠️ ${t().outSpec}: <b>${s.out}</b> / ${s.total}</p>
+  </div>
+  <div class="card"><h3 style="margin:0 0 6px">🔍 ${t().defectCount}</h3>
+    <table>${DEFECTS.map(([k,ic])=>`<tr><td>${ic} ${t()[k]}</td><td style="text-align:right"><b>${s.dc[k]}</b></td></tr>`).join("")}
+    <tr><td>❌ ${t().fail} (ไม่ผ่าน)</td><td style="text-align:right"><b>${s.fail}</b></td></tr></table>
+  </div>
+  <div class="card">
+    <button class="btn" onclick="shareReport()">${t().share}</button>
+    <div style="height:10px"></div>
+    <button class="btn ghost" onclick="exportCSV()">${t().csv}</button>
+  </div>`;
+}
+const TH_HEAD=["ลำดับ","ฟาร์มที่","ลำดับซาก","น้ำหนักซาก (40-49 kg)","P2 (≤ 2 cm)","BF4 (≤ 1.9 cm)","ผดผื่น > 50%","รอยขีดข่วน > 50%","ขาช้ำ","เยื่อหุ้มปอดติดซี่โครง","หนอง","อื่นๆ","ไม่ผ่าน"];
+function csvCell(v){v=String(v==null?"":v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function exportCSV(){
+  const rows=DB.records.filter(r=>!sumDate||r.date===sumDate).sort((a,b)=>a.date.localeCompare(b.date)||a.no-b.no);
+  const lines=[["วันที่","กะ"].concat(TH_HEAD).map(csvCell).join(",")];
+  for(const r of rows){
+    lines.push([r.date,r.shift==="night"?"กะกลางคืน":"กะกลางวัน",r.no,r.farm||"",r.carcass||"",
+      r.weight==null?"":r.weight,r.p2==null?"":r.p2,r.bf4==null?"":r.bf4,
+      r.defects&&r.defects.rash?"✓":"",r.defects&&r.defects.scratch?"✓":"",
+      r.defects&&r.defects.leg?"✓":"",r.defects&&r.defects.pleura?"✓":"",
+      r.defects&&r.defects.abscess?"✓":"",r.note||"",r.fail?"✓":""].map(csvCell).join(","));
+  }
+  const blob=new Blob(["\ufeff"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="pig-report-"+(sumDate||"all")+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+function thaiReport(){
+  const s=summaryData(sumDate),th=L.th;
+  const farms=[...new Set(s.rows.map(r=>r.farm).filter(Boolean))].join(", ");
+  let txt=`🐷 รายงานซากสุกร\n📅 วันที่: ${sumDate||"ทุกวัน"}${farms?"\n🏠 ฟาร์มที่: "+farms:""}\n`;
+  txt+=`ทั้งหมด ${s.total} ตัว | ✅ ผ่าน ${s.pass} | ❌ ไม่ผ่าน ${s.fail}\n`;
+  txt+=`⚖️ น้ำหนักเฉลี่ย ${fmt(s.avgW,1)} kg | P2 เฉลี่ย ${fmt(s.avgP2)} cm | BF4 เฉลี่ย ${fmt(s.avgBf4)} cm\n`;
+  txt+=`⚠️ เกินเกณฑ์ ${s.out} ตัว\n🔍 ตำหนิ: `+DEFECTS.map(([k])=>`${th[k]} ${s.dc[k]}`).join(" · ")+"\n";
+  const fails=s.rows.filter(r=>r.fail);
+  if(fails.length){
+    txt+=`\n❌ ไม่ผ่าน:\n`+fails.map(r=>{
+      const ds=DEFECTS.filter(([k])=>r.defects&&r.defects[k]).map(([k])=>th[k]).join(", ");
+      return `- ลำดับ ${r.no} ซาก ${r.carcass||"-"} น้ำหนัก ${r.weight==null?"-":r.weight} P2 ${r.p2==null?"-":r.p2} BF4 ${r.bf4==null?"-":r.bf4}${ds?" ("+ds+")":""}${r.note?" "+r.note:""}`;
+    }).join("\n");
+  }
+  return txt;
+}
+async function shareReport(){
+  const txt=thaiReport();
+  try{
+    if(navigator.share){await navigator.share({title:"รายงานซากสุกร",text:txt});return}
+    throw 0;
+  }catch(e){
+    try{await navigator.clipboard.writeText(txt);toast(t().copied)}
+    catch(e2){prompt(t().share,txt)}
+  }
+}
+
+/* ===== account / cloud sync (Supabase Auth + app_config, local-first) ===== */
+let syncState=DB.auth?"idle":"off",syncTimer=null;
+function renderAccount(){
+  const a=DB.auth;
+  document.getElementById("view").innerHTML=`<div class="card">
+    <h2 style="margin:0 0 6px">☁️ ${t().loginTitle}</h2>
+    <p class="note">${t().loginHint}</p>
+    ${a?`<p class="syncdot">✅ ${t().loggedIn}: ${esc(a.email)}<br>${syncLabel()}</p>
+      <button class="btn green" onclick="cloudSync(true)">${t().syncNow}</button>
+      <div style="height:10px"></div>
+      <button class="btn ghost" onclick="logout()">${t().logout}</button>`
+    :`<label>📧 ${t().email}</label><input id="aEmail" type="email" autocomplete="username" value="1999kzt999@gmail.com">
+      <label>🔑 ${t().password}</label><input id="aPass" type="password" autocomplete="current-password">
+      <div style="height:14px"></div>
+      <button class="btn" onclick="auth('login')">${t().login}</button>
+      <div style="height:10px"></div>
+      <button class="btn ghost" onclick="auth('signup')">${t().signup}</button>
+      <p class="note" id="aMsg"></p>`}
+  </div>
+  <div class="card">
+    <button class="btn ghost" onclick="exportBackup()">${t().backup}</button>
+    <div style="height:10px"></div>
+    <button class="btn ghost" onclick="document.getElementById('restoreFile').click()">${t().restore}</button>
+    <input id="restoreFile" type="file" accept=".json,application/json" class="hidden" onchange="importBackup(this)">
+    <p class="note">🐷 ${t().total}: <b>${DB.records.length}</b></p>
+  </div>`;
+}
+async function auth(mode){
+  const email=document.getElementById("aEmail").value.trim();
+  const password=document.getElementById("aPass").value;
+  const msg=document.getElementById("aMsg");msg.textContent="⏳…";
+  try{
+    const url=mode==="login"?SB_URL+"/auth/v1/token?grant_type=password":SB_URL+"/auth/v1/signup";
+    const r=await fetch(url,{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},
+      body:JSON.stringify({email,password})});
+    const d=await r.json();
+    if(!r.ok)throw new Error(d.error_description||d.msg||d.message||("HTTP "+r.status));
+    if(!d.access_token){msg.textContent="📧 Email confirm လုပ်ပြီး ပြန်ဝင်ပါ / ยืนยันอีเมลแล้วเข้าสู่ระบบอีกครั้ง";return}
+    DB.auth={email,token:d.access_token,refresh:d.refresh_token||"",uid:(d.user&&d.user.id)||""};
+    save();toast("✅ "+t().loggedIn);renderAccount();
+    await cloudSync(true);
+  }catch(e){msg.textContent="⚠️ "+e.message}
+}
+function logout(){DB.auth=null;syncState="off";save();renderAccount()}
+async function refreshToken(){
+  if(!DB.auth||!DB.auth.refresh)return false;
+  try{
+    const r=await fetch(SB_URL+"/auth/v1/token?grant_type=refresh_token",{method:"POST",
+      headers:{apikey:SB_KEY,"Content-Type":"application/json"},
+      body:JSON.stringify({refresh_token:DB.auth.refresh})});
+    const d=await r.json();if(!r.ok||!d.access_token)return false;
+    DB.auth.token=d.access_token;DB.auth.refresh=d.refresh_token||DB.auth.refresh;save();return true;
+  }catch(e){return false}
+}
+function cloudKey(){return "pig_report_"+(DB.auth&&DB.auth.uid?DB.auth.uid:"kyaw")}
+async function cloudFetch(path,opts){
+  opts=opts||{};opts.headers=Object.assign({apikey:SB_KEY,Authorization:"Bearer "+DB.auth.token},opts.headers||{});
+  let r=await fetch(SB_URL+path,opts);
+  if(r.status===401&&await refreshToken()){
+    opts.headers.Authorization="Bearer "+DB.auth.token;
+    r=await fetch(SB_URL+path,opts);
+  }
+  return r;
+}
+function mergeRecords(remote){
+  if(!Array.isArray(remote))return;
+  const byId={};DB.records.forEach(r=>byId[r.id]=r);
+  for(const r of remote){
+    if(!r||!r.id)continue;
+    if(!byId[r.id]||(r.ts||0)>(byId[r.id].ts||0))byId[r.id]=r;
+  }
+  DB.records=Object.values(byId).sort((a,b)=>(a.ts||0)-(b.ts||0));
+  const maxNo=DB.records.reduce((m,r)=>Math.max(m,r.no||0),0);
+  if(DB.nextNo<=maxNo)DB.nextNo=maxNo+1;
+}
+async function cloudSync(manual){
+  if(!DB.auth)return;
+  syncState="syncing";if(manual)toast(t().syncing);
+  try{
+    /* pull + merge first so nothing is ever lost */
+    const gr=await cloudFetch("/rest/v1/app_config?select=value&key=eq."+encodeURIComponent(cloudKey()));
+    if(gr.ok){const rows=await gr.json();if(rows.length&&rows[0].value)mergeRecords(rows[0].value.records)}
+    const payload={records:DB.records,nextNo:DB.nextNo,header:DB.header,updatedAt:Date.now()};
+    const pr=await cloudFetch("/rest/v1/app_config?on_conflict=key",{method:"POST",
+      headers:{"Content-Type":"application/json",Prefer:"resolution=merge-duplicates"},
+      body:JSON.stringify({key:cloudKey(),value:payload})});
+    if(!pr.ok)throw new Error("HTTP "+pr.status);
+    syncState="ok";save();
+    if(manual)toast(t().syncOk);
+  }catch(e){
+    syncState="fail";save();
+    if(manual)toast(t().syncFail);
+  }
+  if(tab==="account")renderAccount();else if(tab==="entry")renderEntry();
+}
+function scheduleSync(){
+  if(!DB.auth)return;
+  clearTimeout(syncTimer);syncTimer=setTimeout(()=>cloudSync(false),1500);
+}
+function exportBackup(){
+  const blob=new Blob([JSON.stringify({records:DB.records,nextNo:DB.nextNo,header:DB.header},null,1)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="pig-report-backup-"+todayStr()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+function importBackup(input){
+  const f=input.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{try{
+    const d=JSON.parse(rd.result);mergeRecords(d.records||d);
+    save();toast(t().restored);renderAccount();scheduleSync();
+  }catch(e){toast("⚠️ "+e.message)}};
+  rd.readAsText(f);
+}
+window.addEventListener("online",()=>scheduleSync());
+render();
+if(DB.auth)cloudSync(false);
+</script>
+</body>
+</html>
