@@ -119,6 +119,10 @@ footer{color:#8f7261;font-size:12.5px;text-align:center;padding:22px 8px 4px;lin
 .numgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .scanprev{max-width:100%;border-radius:14px;margin-top:10px;display:none}
 .v2tag{font-size:11px;background:linear-gradient(135deg,var(--org),#e84e1b);color:#fff;padding:2px 9px;border-radius:99px;font-weight:900;vertical-align:2px}
+
+.vaultgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.vaultgrid figure{margin:0;background:#2b1d16;border-radius:14px;padding:8px}.vaultgrid img{width:100%;height:110px;object-fit:cover;border-radius:10px}.vaultgrid figcaption{font-size:12.5px;margin-top:6px;word-break:break-word}
+.tline{border-left:3px solid var(--org);margin:8px 0 8px 8px;padding-left:16px}.tline div{position:relative;padding:8px 0}.tline div:before{content:'';position:absolute;left:-23px;top:14px;width:11px;height:11px;border-radius:50%;background:var(--org)}
+.news{border-left:4px solid var(--org)}.chatlog{white-space:pre-wrap;line-height:1.75;font-size:15px;background:#211712;border-radius:14px;padding:12px;margin-top:10px;max-height:420px;overflow:auto}
 @media print{nav,.search,.lang,.btn,.btnrow{display:none!important}body{background:#fff;color:#000}.wrap{padding-bottom:20px}.page{display:block!important}.topic .tbody{max-height:none!important}}
 </style></head><body><div class="wrap">
 <header><div class="logo">🧭</div><div><h1 data-my="မြန်မာလမ်းညွှန်" data-en="Myanmar Guide">မြန်မာလမ်းညွှန်</h1><div class="tag" data-my="ထိုင်းရောက် မြန်မာများအတွက် • အကုန်ရှင်းပြ" data-en="For Myanmar people in Thailand • Everything explained">ထိုင်းရောက် မြန်မာများအတွက် • အကုန်ရှင်းပြ</div></div>
@@ -214,7 +218,14 @@ footer{color:#8f7261;font-size:12.5px;text-align:center;padding:22px 8px 4px;lin
 <div id="faqList"></div>
 </section>
 
-<footer data-my="မြန်မာလမ်းညွှန် v2 • အထွေထွေ အချက်အလက်သာ ဖြစ်ပါတယ် — တရားဝင် စည်းမျဉ်းအတွက် Immigration (ตม.)၊ အလုပ်သမားဌာန၊ မြန်မာသံရုံး၊ ကိုယ့်သူဌေးဆီ အတည်ပြုပါ။" data-en="Myanmar Guide • General information only — for official rules confirm with Immigration (ตม.), Labour office, Myanmar Embassy, or your employer.">မြန်မာလမ်းညွှန် • အထွေထွေ အချက်အလက်သာ ဖြစ်ပါတယ် — တရားဝင် စည်းမျဉ်းအတွက် Immigration (ตม.)၊ အလုပ်သမားဌာန၊ မြန်မာသံရုံး၊ ကိုယ့်သူဌေးဆီ အတည်ပြုပါ။</footer>
+
+<!-- V3 ACCOUNT / NEWS / AI -->
+<section class="page" id="page-more">
+<div class="hero"><h2>☁️ အကောင့် • ကြေညာချက် • AI <span class="v2tag">v3</span></h2>
+<p>Gmail နဲ့ ဝင်ထားရင် စာရွက်စာရင်း cloud မှာ သိမ်းပေးမယ် — ဖုန်းအသစ်မှာ ပြန်ဝင်ရင် မပျောက်ဘူး။</p></div>
+<div id="v3Box"></div>
+</section>
+<footer data-my="မြန်မာလမ်းညွှန် v3 • အထွေထွေ အချက်အလက်သာ ဖြစ်ပါတယ် — တရားဝင် စည်းမျဉ်းအတွက် Immigration (ตม.)၊ အလုပ်သမားဌာန၊ မြန်မာသံရုံး၊ ကိုယ့်သူဌေးဆီ အတည်ပြုပါ။" data-en="Myanmar Guide • General information only — for official rules confirm with Immigration (ตม.), Labour office, Myanmar Embassy, or your employer.">မြန်မာလမ်းညွှန် • အထွေထွေ အချက်အလက်သာ ဖြစ်ပါတယ် — တရားဝင် စည်းမျဉ်းအတွက် Immigration (ตม.)၊ အလုပ်သမားဌာန၊ မြန်မာသံရုံး၊ ကိုယ့်သူဌေးဆီ အတည်ပြုပါ။</footer>
 </div>
 
 <nav id="bottomNav"></nav>
@@ -374,7 +385,7 @@ const CHECKS=[
 ['Payslip လတိုင်း ဓာတ်ပုံ သိမ်းတယ်','Payslip photo saved every month'],
 ['မိသားစုဆီ စာရွက်မိတ္တူ ပို့ထားတယ်','Document copies sent to family']];
 
-const NAV=[['home','🏠','ပင်မ','Home'],['docs','🪪','စာရွက်','Docs'],['guide','🧭','လမ်းညွှန်','Guide'],['life','🏠','နေ့စဉ်','Life'],['tools','🛠️','ကိရိယာ','Tools']];
+const NAV=[['home','🏠','ပင်မ','Home'],['docs','🪪','စာရွက်','Docs'],['more','☁️','အကောင့်','Account'],['guide','🧭','လမ်းညွှန်','Guide'],['life','🏠','နေ့စဉ်','Life'],['tools','🛠️','ကိရိယာ','Tools']];
 const QUICK=[
 ['docs','🪪','စာရွက် သက်တမ်း','Document expiry','ရက်ကျန် စစ်ပါ','Check days left'],
 ['guide','🧭','ငါ ဘယ်အုပ်စုလဲ','Which group am I?','MOU / ပန်းရောင် / စာရွက်မရှိ','MOU / Pink / none'],
@@ -504,7 +515,7 @@ function saveDoc(){
  const date=$('dDate').value;
  if(!date){toast(t('⚠️ သက်တမ်းကုန်ရက် ရွေးပါ','⚠️ Pick the expiry date'));return}
  const rec={id:editId||('d'+Date.now()),type:$('dType').value,
-  name:$('dName').value.trim()||dtypeLabel($('dType').value),date,note:$('dNote').value.trim()};
+  name:$('dName').value.trim()||dtypeLabel($('dType').value),date,note:$('dNote').value.trim(),ts:Date.now()};
  if(editId){docs=docs.map(d=>d.id===editId?rec:d)}else{docs.push(rec)}
  saveDocsLS();cancelEditFn();renderDocs();
  toast(t('✅ သိမ်းပြီးပြီ — မပျောက်တော့ဘူး','✅ Saved — it will not be lost'));
@@ -518,7 +529,7 @@ function editDoc(id){
 function cancelEditFn(){editId=null;$('dName').value='';$('dDate').value='';$('dNote').value='';
  $('formTitle').textContent=t('➕ စာရွက်အသစ် ထည့်မယ်','➕ Add a document');$('cancelEdit').style.display='none'}
 function delDoc(id){if(!confirm(t('ဒီစာရွက် ဖျက်မလား?','Delete this document?')))return;
- docs=docs.filter(d=>d.id!==id);saveDocsLS();renderDocs();toast(t('ဖျက်ပြီးပြီ','Deleted'))}
+ docs=docs.filter(d=>d.id!==id);try{let del=JSON.parse(localStorage.getItem('guide_deleted')||'[]');del.push(id);localStorage.setItem('guide_deleted',JSON.stringify(del))}catch(e){} saveDocsLS();renderDocs();toast(t('ဖျက်ပြီးပြီ','Deleted'))}
 function removeSamples(){docs=docs.filter(d=>!d.sample);saveDocsLS();renderDocs();toast(t('🧹 နမူနာတွေ ဖျက်ပြီးပြီ','🧹 Samples removed'))}
 function docsText(){return '🪪 '+t('ကျွန်တော့် စာရွက်စာတမ်း','My documents')+'\n'+
  [...docs].sort((a,b)=>a.date<b.date?-1:1).map(d=>`• ${d.name||dtypeLabel(d.type)} — ${fmtDate(d.date)} (${daysLabel(daysLeft(d.date))})`).join('\n')}
@@ -544,7 +555,7 @@ function renderDash(){
  const today=new Date().toLocaleDateString(LANG==='my'?'my-MM':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  const todos=[...alerts.slice(0,3).map(d=>`🔔 ${esc(d.name||dtypeLabel(d.type))} — ${daysLabel(daysLeft(d.date))} (${fmtDate(d.date)})`),
    ...undone.map(c=>'☐ '+esc(t(c[0],c[1])))];
- $('dashBox').innerHTML=`<div class="dash"><h3>🌅 ${t('ဒီနေ့ အခြေအနေ','Today at a glance')} <span class="v2tag">v2</span></h3><div class="dt">${today}</div>
+ $('dashBox').innerHTML=`<div class="dash"><h3>🌅 ${t('ဒီနေ့ အခြေအနေ','Today at a glance')} <span class="v2tag">v3</span></h3><div class="dt">${today}</div>
  <div class="dashgrid">
  <div class="dstat"><span>${t('အနီးဆုံး သက်တမ်းကုန်','Nearest expiry')}</span><b>${near?esc(near.name||dtypeLabel(near.type)):'—'}</b><span>${near?fmtDate(near.date)+' • '+daysLabel(daysLeft(near.date)):t('စာရွက် ထည့်ပါ','Add a document')}</span></div>
  <div class="dstat"><span>${t('သတိပေးချက် (ရက် ၉၀ အတွင်း)','Alerts (within 90 days)')}</span><b>${alerts.length} ${t('ခု','items')}</b><span>${alerts.length?t('အောက်မှာ ကြည့်ပါ','See below'):t('အေးဆေးပါ ✅','All clear ✅')}</span></div>
@@ -790,6 +801,201 @@ const _renderDocs=renderDocs;renderDocs=function(){_renderDocs();renderDash();sc
 renderV2();scheduleReminders();checkNotify();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.AndroidGuide){
  navigator.serviceWorker.register('guide-sw.js').catch(()=>{})}
+
+/* ===== v3: account cloud sync, vault, timeline, news, AI ===== */
+const guideV3=true;
+const SB_URL="https://mrsawemgwhxituvomapj.supabase.co";
+const SB_KEY="sb_publishable_xg9RuyiXv8QjPRwh9EHMhQ_Xr0PN8Te";
+let AUTH=null;try{AUTH=JSON.parse(localStorage.getItem('guide_auth')||'null')}catch(e){}
+let syncState=AUTH?'idle':'off',syncTimer=null,newsItems=[];
+function saveAuth(){if(AUTH)localStorage.setItem('guide_auth',JSON.stringify(AUTH));else localStorage.removeItem('guide_auth')}
+function cloudKey(){return 'guide_docs_'+(AUTH&&AUTH.uid?AUTH.uid:'kyaw')}
+async function refreshToken(){if(!AUTH||!AUTH.refresh)return false;
+ try{const r=await fetch(SB_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:AUTH.refresh})});
+ const d=await r.json();if(!r.ok||!d.access_token)return false;AUTH.token=d.access_token;AUTH.refresh=d.refresh_token||AUTH.refresh;saveAuth();return true}catch(e){return false}}
+async function cloudFetch(path,opts){opts=opts||{};opts.headers=Object.assign({apikey:SB_KEY,Authorization:'Bearer '+AUTH.token},opts.headers||{});
+ let r=await fetch(SB_URL+path,opts);
+ if(r.status===401&&await refreshToken()){opts.headers.Authorization='Bearer '+AUTH.token;r=await fetch(SB_URL+path,opts)}return r}
+function deletedIds(){try{return JSON.parse(localStorage.getItem('guide_deleted')||'[]')}catch(e){return[]}}
+function mergeRemote(v){if(!v)return;
+ const del=new Set([...deletedIds(),...(v.deleted||[])]);
+ localStorage.setItem('guide_deleted',JSON.stringify([...del]));
+ let remote=(v.docs||[]).filter(d=>d&&d.id&&!del.has(d.id));
+ let local=docs.filter(d=>!del.has(d.id));
+ if(remote.length&&local.length&&local.every(d=>d.sample))local=[]; /* new phone: drop samples */
+ const by={};local.forEach(d=>by[d.id]=d);
+ remote.forEach(d=>{if(!by[d.id]||(d.ts||0)>=(by[d.id].ts||0))by[d.id]=d});
+ docs=Object.values(by);
+ if(v.tasks){try{const cur=JSON.parse(localStorage.getItem('guide_tasks')||'{}');localStorage.setItem('guide_tasks',JSON.stringify(Object.assign({},v.tasks,cur)))}catch(e){}}
+ if(v.remind)localStorage.setItem('guide_remind',JSON.stringify(v.remind));
+ saveDocsLSRaw();renderDocs();renderV3();}
+function saveDocsLSRaw(){localStorage.setItem('guide_docs_v1',JSON.stringify(docs))}
+async function cloudSync(manual){if(!AUTH)return;syncState='syncing';if(manual){toast(t('☁️ Sync လုပ်နေပါတယ်…','☁️ Syncing…'));renderV3()}
+ try{const gr=await cloudFetch('/rest/v1/app_config?select=value&key=eq.'+encodeURIComponent(cloudKey()));
+  if(gr.ok){const rows=await gr.json();if(rows.length&&rows[0].value)mergeRemote(rows[0].value)}
+  const payload={docs:docs.filter(d=>!d.sample),deleted:deletedIds(),
+   tasks:JSON.parse(localStorage.getItem('guide_tasks')||'{}'),remind:remSettings(),updatedAt:Date.now(),app:'guide-v3'};
+  const pr=await cloudFetch('/rest/v1/app_config?on_conflict=key',{method:'POST',
+   headers:{'Content-Type':'application/json',Prefer:'resolution=merge-duplicates'},
+   body:JSON.stringify({key:cloudKey(),value:payload})});
+  if(!pr.ok)throw new Error('HTTP '+pr.status);
+  syncState='ok';if(manual)toast(t('☁️ Cloud သိမ်းပြီးပြီ — ဖုန်းအသစ်မှာ ပြန်ဝင်ရင် ရမယ်','☁️ Saved to cloud — log in on a new phone to restore'));
+ }catch(e){syncState='fail';if(manual)toast(t('⚠️ Cloud မရောက်သေးဘူး — ဒီဖုန်းထဲမှာ လုံခြုံစွာ ရှိတယ်၊ internet စစ်ပြီး ပြန်စမ်းပါ','⚠️ Cloud not reached — data is safe on this phone; check internet and retry'))}
+ renderV3();}
+function scheduleSync(){if(!AUTH)return;clearTimeout(syncTimer);syncTimer=setTimeout(()=>cloudSync(false),1500)}
+const _saveDocsLS=saveDocsLS;saveDocsLS=function(){_saveDocsLS();scheduleSync()};
+async function authAction(mode){const email=($('authEmail').value||'').trim().toLowerCase();const password=$('authPass').value||'';
+ const msg=$('authMsg');if(!email||password.length<6){msg.textContent=t('⚠️ Gmail နဲ့ password (အနည်းဆုံး ၆ လုံး) ထည့်ပါ','⚠️ Enter Gmail and password (min 6 chars)');return}
+ msg.textContent=t('ခဏစောင့်ပါ…','Please wait…');
+ try{const url=mode==='login'?SB_URL+'/auth/v1/token?grant_type=password':SB_URL+'/auth/v1/signup';
+  const r=await fetch(url,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+  const d=await r.json();if(!r.ok)throw new Error(d.error_description||d.msg||d.message||('HTTP '+r.status));
+  if(!d.access_token){msg.textContent=t('📧 Email confirm လုပ်ပြီး ပြန်ဝင်ပါ','📧 Confirm your email, then log in');return}
+  AUTH={email,token:d.access_token,refresh:d.refresh_token||'',uid:(d.user&&d.user.id)||''};saveAuth();
+  toast(t('✅ ဝင်ပြီးပြီ','✅ Logged in'));renderV3();await cloudSync(true);
+ }catch(e){msg.textContent='⚠️ '+e.message+t(' — password မှားရင် worker app တွေမှာ သုံးတဲ့ password ပဲ သုံးပါ',' — use the same password as your other worker apps')}}
+function logoutGuide(){AUTH=null;syncState='off';saveAuth();renderV3();toast(t('ထွက်ပြီးပြီ — စာရင်းက ဒီဖုန်းထဲ ဆက်ရှိတယ်','Logged out — records stay on this phone'))}
+/* vault (photos local only) */
+function vault(){try{return JSON.parse(localStorage.getItem('guide_vault')||'{}')}catch(e){return{}}}
+function vaultAdd(input){const f=input.files&&input.files[0];const id=$('vaultDoc').value;if(!f||!id)return;
+ const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const sc=Math.min(1,900/img.width);
+  c.width=img.width*sc;c.height=img.height*sc;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  const v=vault();v[id]={img:c.toDataURL('image/jpeg',0.72),ts:Date.now()};
+  try{localStorage.setItem('guide_vault',JSON.stringify(v));toast(t('🗄️ Vault မှာ သိမ်းပြီးပြီ (ဒီဖုန်းထဲပဲ)','🗄️ Saved in vault (this phone only)'))}
+  catch(e){toast(t('⚠️ ဖုန်းနေရာ ပြည့်နေတယ် — ပုံဟောင်း ဖျက်ပါ','⚠️ Storage full — delete old photos'))}
+  renderV3()};img.src=URL.createObjectURL(f)}
+function vaultDel(id){const v=vault();delete v[id];localStorage.setItem('guide_vault',JSON.stringify(v));renderV3()}
+/* renewal tasks */
+const TASKMAP={visa:['သူဌေး/HR ကို သက်တမ်းတိုး မေးပါ','Passport/CI + Work Permit မိတ္တူ ပြင်ပါ','TM30 လိပ်စာ မှန်မမှန် စစ်ပါ','ရက်မကုန်ခင် Immigration သွားပါ'],
+wp:['သူဌေးကို DOE/e-WorkPermit လုပ်ခိုင်းပါ','ဆေးစစ်လက်မှတ် လိုမလို မေးပါ','Passport/CI သက်တမ်း အရင် စစ်ပါ','ပြေစာ/ကတ်အသစ် ဓာတ်ပုံရိုက် သိမ်းပါ'],
+passport:['သံရုံး appointment/ကြေညာချက် စစ်ပါ','CI/Passport အဟောင်း + ကတ်တွေ ပြင်ပါ','ဓာတ်ပုံနဲ့ အခကြေးငွေ အတည်ပြုပါ','အသစ်ရရင် Visa/WP အချက်အလက် တိုက်စစ်ပါ'],
+pink:['သူဌေး/ရပ်ကွက်ရုံး မေးပါ','လိပ်စာ TM30 မှန်မမှန် စစ်ပါ','ကတ်အဟောင်း မိတ္တူ သိမ်းပါ'],
+tm47:['TM47 form / online report ပြင်ပါ','Passport + TM30 မိတ္တူ ယူသွားပါ','နောက်ရက် ၉၀ ကို app ထဲ ထည့်ပါ'],
+tm30:['အိမ်ရှင်/သူဌေးကို TM30 တင်ခိုင်းပါ','ပြေစာ ဓာတ်ပုံ တောင်းသိမ်းပါ']};
+function taskState(){try{return JSON.parse(localStorage.getItem('guide_tasks')||'{}')}catch(e){return{}}}
+function toggleTask(k,v){const s=taskState();s[k]=v;localStorage.setItem('guide_tasks',JSON.stringify(s));scheduleSync();renderV3()}
+function addFamilyDoc(){const person=$('famPerson').value.trim(),date=$('famDate').value,type=$('famType').value;
+ if(!person||!date){toast(t('⚠️ အမည်နဲ့ ကုန်ရက် ထည့်ပါ','⚠️ Enter name and expiry date'));return}
+ docs.push({id:'d'+Date.now(),type,name:person+' — '+dtypeLabel(type),date,note:t('မိသားစု','Family'),ts:Date.now()});
+ saveDocsLS();renderDocs();renderV3();toast(t('✅ မိသားစု စာရွက် ထည့်ပြီးပြီ','✅ Family document added'))}
+function backupExport(){const data={app:'guide-v3',exportedAt:new Date().toISOString(),docs,deleted:deletedIds(),
+ tasks:taskState(),remind:remSettings(),chk:JSON.parse(localStorage.getItem('guide_chk')||'[]')};
+ const blob=new Blob([JSON.stringify(data,null,1)],{type:'application/json'});const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download='guide-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast(t('⬇️ Backup ထုတ်ပြီးပြီ (ပုံတွေ မပါပါ)','⬇️ Backup exported (photos not included)'))}
+function backupImport(input){const f=input.files&&input.files[0];if(!f)return;const rd=new FileReader();
+ rd.onload=()=>{try{const d=JSON.parse(rd.result);mergeRemote(d);scheduleSync();toast(t('✅ Backup ပြန်သွင်းပြီးပြီ','✅ Backup restored'))}
+ catch(e){toast('⚠️ '+e.message)}};rd.readAsText(f)}
+/* announcements */
+const OFFICIAL=[['🏛️ DOE — အလုပ်သမားဌာန (กรมการจัดหางาน)','https://www.doe.go.th'],
+['💼 e-WorkPermit (DOE online)','https://eworkpermit.doe.go.th'],
+['🛂 Immigration (ตม.)','https://www.immigration.go.th'],
+['🏢 Ministry of Labour (กระทรวงแรงงาน)','https://www.mol.go.th'],
+['🇲🇲 မြန်မာသံရုံး ဘန်ကောက်','https://www.myanmarembassybkk.com']];
+const CURATED=[
+{date:'2025-10-13',src:'DOE / Ministry of Labour',title:t('e-WorkPermit online စနစ် စတင်','e-WorkPermit online system launched'),
+ body:t('Work Permit ကိစ္စတွေ eworkpermit.doe.go.th ကနေ online လုပ်လို့ရပြီ။ သူဌေးက လုပ်ပေးရတာမို့ ကိုယ့်သူဌေးကို မေးပါ။ Hotline 1506 (2 နှိပ်) / 1694။','Work-permit matters can be done online at eworkpermit.doe.go.th, usually by the employer — ask yours. Hotline 1506 (press 2) / 1694.'),url:'https://eworkpermit.doe.go.th'},
+{date:'',src:'DOE',title:t('ပွဲစားလိမ် သတိထား','Beware fake agents'),
+ body:t('DOE တရားဝင် ကြေညာချက်မဟုတ်ရင် ငွေအရင် မလွှဲပါနဲ့။ သံသယရှိရင် 1694 / 1506 ကို ဖုန်းဆက် အတည်ပြုပါ။','Never transfer money first for unofficial announcements. Verify via 1694 / 1506.'),url:'https://www.doe.go.th'}];
+async function loadNews(){try{const r=await fetch(SB_URL+'/rest/v1/app_config?select=value&key=eq.guide_announcements',
+ {headers:{apikey:SB_KEY}});if(r.ok){const rows=await r.json();
+  if(rows.length&&Array.isArray(rows[0].value))newsItems=rows[0].value}}catch(e){}
+ renderV3()}
+async function postNews(){const txt=$('newsText').value.trim();if(!txt)return;
+ const item={date:new Date().toISOString().slice(0,10),src:'ကျော် (Owner)',title:txt.split('\n')[0].slice(0,90),body:txt,url:''};
+ const arr=[item,...newsItems].slice(0,30);
+ try{const r=await cloudFetch('/rest/v1/app_config?on_conflict=key',{method:'POST',
+  headers:{'Content-Type':'application/json',Prefer:'resolution=merge-duplicates'},
+  body:JSON.stringify({key:'guide_announcements',value:arr})});
+  if(!r.ok)throw new Error('HTTP '+r.status);newsItems=arr;toast(t('📣 ကြေညာချက် တင်ပြီးပြီ','📣 Announcement posted'));renderV3()}
+ catch(e){toast(t('⚠️ တင်မရပါ (RLS ပိတ်ထားနိုင်) — SQL လိုနိုင်ပါတယ်','⚠️ Could not post (RLS may block) — SQL may be needed'))}}
+function openUrl(u){if(window.AndroidGuide&&AndroidGuide.openUrl){AndroidGuide.openUrl(u);return}window.open(u,'_blank')}
+/* AI */
+function aiKey(){return localStorage.getItem('guide_gemini_key')||''}
+function saveAiKey(){const k=$('aiKey').value.trim();if(k)localStorage.setItem('guide_gemini_key',k);
+ $('aiKey').value='';renderV3();toast(t('🔑 Key သိမ်းပြီးပြီ — ဒီဖုန်းထဲပဲ၊ ဘယ်မှ မပို့ပါ','🔑 Key saved on this phone only'))}
+function offlineAnswer(q){q=q.toLowerCase();
+ const hit=TOPICS.find(x=>(x.myT+x.enT+x.my.join(' ')).toLowerCase().split(/\s+/).some(w=>w.length>3&&q.includes(w)));
+ const faq=FAQ.find(f=>q.split(/\s+/).some(w=>w.length>3&&(f.myQ+f.myA).includes(w)));
+ if(faq)return faq.myA;if(hit)return hit.myT+'\n• '+hit.my.join('\n• ');
+ return t('ဒီမေးခွန်းကို offline မှာ အတိအကျ မဖြေနိုင်ပါ။ DOE 1694 / 1506 (2 နှိပ်)၊ Immigration၊ သံရုံးဆီ အတည်ပြုပါ။ AI key ထည့်ရင် ပိုဖြေနိုင်ပါတယ်။','Cannot answer this offline exactly. Verify with DOE 1694 / 1506 (press 2), Immigration, or the Embassy. Add an AI key for fuller answers.')}
+async function askAI(){const q=$('aiQ').value.trim();if(!q)return;const out=$('aiOut');
+ out.textContent=t('🤖 စဉ်းစားနေပါတယ်…','🤖 Thinking…');
+ const consent=$('aiConsent').checked;
+ const ctx=consent?docs.filter(d=>!d.sample).map(d=>`${d.name||dtypeLabel(d.type)}: expires ${d.date} (${daysLeft(d.date)} days left)`).join('; '):'(not shared)';
+ const key=aiKey();
+ if(!key){out.textContent='📴 Offline အဖြေ:\n'+offlineAnswer(q)+'\n\n⚠️ '+t('နောက်ဆုံး policy အတည်ပြုရန် DOE/Immigration/သံရုံး စစ်ပါ။','Verify latest policy with DOE/Immigration/Embassy.');return}
+ const prompt=`You are a Burmese assistant for Myanmar migrant workers in Thailand, focused on documents (visa, work permit, MOU, pink card, CI/passport, TM47 90-day, TM30) and Thai government/DOE policy. Today is ${new Date().toISOString().slice(0,10)}. Answer in simple Burmese, step by step. Use the latest Thai migrant-worker policy you know; if unsure or policy may have changed, say so clearly and tell the user to verify with DOE (doe.go.th, hotline 1694 / 1506 press 2), Immigration (immigration.go.th), or the Myanmar Embassy Bangkok. Never invent fees or deadlines; mark them "အတည်ပြုပါ". Warn about fake agents. User document expiries: ${ctx}. Question: ${q}`;
+ try{const model=localStorage.getItem('guide_ai_model')||'gemini-3.5-flash-lite';
+  const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',
+   {method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},
+    body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
+  const d=await r.json();if(!r.ok)throw new Error((d.error&&d.error.message)||('HTTP '+r.status));
+  const txt=d.candidates&&d.candidates[0]&&d.candidates[0].content.parts.map(p=>p.text||'').join('');
+  out.textContent=(txt||offlineAnswer(q))+'\n\n🔗 DOE: doe.go.th • e-WorkPermit: eworkpermit.doe.go.th • Immigration: immigration.go.th\n⚠️ '+t('AI က နောက်ဆုံး ကြေညာချက်ကို မသိနိုင်ပါ — အရေးကြီးရင် တရားဝင်ဌာနမှာ အတည်ပြုပါ။','AI may not know the newest announcement — verify important matters officially.');
+ }catch(e){out.textContent='⚠️ AI မရပါ ('+e.message+')\n\n📴 Offline အဖြေ:\n'+offlineAnswer(q)}}
+function renderV3(){const box=$('v3Box');if(!box)return;
+ const sorted=[...docs].filter(d=>!d.sample).sort((a,b)=>a.date<b.date?-1:1);
+ const v=vault();const tasks=taskState();const isOwner=AUTH&&['1999kzt999@gmail.com','www.1999kzt999@gmail.com'].includes((AUTH.email||'').toLowerCase());
+ box.innerHTML=`
+ <div class="card"><h4>🔐 ${t('Gmail နဲ့ ဝင်ရန် (cloud sync)','Log in with Gmail (cloud sync)')}</h4>
+ ${AUTH?`<p>✅ <b>${esc(AUTH.email)}</b> • ${syncState==='ok'?t('☁️ Cloud သိမ်းပြီး','☁️ Synced'):syncState==='fail'?t('⚠️ Sync မရသေး','⚠️ Sync pending'):t('☁️ Sync အဆင်သင့်','☁️ Ready to sync')}</p>
+ <div class="btnrow"><button class="btn sm" onclick="cloudSync(true)">☁️ ${t('အခု sync','Sync now')}</button>
+ <button class="btn sm ghost" onclick="logoutGuide()">${t('ထွက်မယ်','Log out')}</button></div>`
+ :`<label>Gmail</label><input id="authEmail" type="email" value="1999kzt999@gmail.com" autocomplete="email">
+ <label>Password</label><input id="authPass" type="password" autocomplete="current-password" placeholder="${t('worker app တွေမှာ သုံးတဲ့ password','same password as your worker apps')}">
+ <div class="btnrow"><button class="btn sm" onclick="authAction('login')">🔐 ${t('ဝင်မယ်','Log in')}</button>
+ <button class="btn sm ghost" onclick="authAction('signup')">${t('အကောင့်အသစ်','Create account')}</button></div>
+ <div id="authMsg" style="font-size:13.5px;color:var(--mut);margin-top:6px"></div>`}
+ <p style="color:var(--mut);font-size:13px">${t('မဝင်ထားလည်း စာရင်းက ဒီဖုန်းထဲ မပျောက်ဘူး။ ဝင်ထားရင် ဖုန်းအသစ်မှာ Gmail တူတူနဲ့ ပြန်ဝင်ရုံနဲ့ စာရင်းပြန်ရမယ်။ Password ကို ဘယ်သူ့ကိုမှ မပို့ပါနဲ့။','Without login, records stay safe on this phone. With login, the same Gmail on a new phone restores them. Never send your password to anyone.')}</p>
+ <div class="btnrow"><button class="btn sm ghost" onclick="backupExport()">⬇️ Backup JSON</button>
+ <label class="btn sm ghost" style="text-align:center;cursor:pointer">⬆️ ${t('Backup ပြန်သွင်း','Restore backup')}<input type="file" accept=".json,application/json" style="display:none" onchange="backupImport(this)"></label></div></div>
+
+ <div class="card"><h4>🗄️ ${t('စာရွက် Vault (ဓာတ်ပုံ)','Document vault (photos)')}</h4>
+ <p style="color:var(--mut);font-size:13px">${t('စာရွက်ပုံတွေ ဒီဖုန်းထဲပဲ သိမ်းတယ် — cloud ကို မတင်ပါ (အရွယ်ကြီးလို့ + လုံခြုံရေးအတွက်)။ ဖုန်းပြောင်းရင် ပုံတွေ ပြန်ရိုက်ရမယ်၊ ရက်စွဲစာရင်းကတော့ cloud က ပြန်ရမယ်။','Photos stay on this phone only — not uploaded (size + safety). On a new phone, retake photos; expiry records restore from cloud.')}</p>
+ <select id="vaultDoc">${sorted.map(d=>`<option value="${d.id}">${esc(d.name||dtypeLabel(d.type))}</option>`).join('')}</select>
+ <input type="file" accept="image/*" capture="environment" onchange="vaultAdd(this)" ${sorted.length?'':'disabled'}>
+ <div class="vaultgrid">${Object.keys(v).map(id=>{const d=docs.find(x=>x.id===id);return `<figure><img src="${v[id].img}" alt=""><figcaption>${esc(d?d.name||dtypeLabel(d.type):id)}<br><button class="btn sm ghost" onclick="vaultDel('${id}')">🗑️</button></figcaption></figure>`}).join('')}</div></div>
+
+ <div class="card"><h4>👨‍👩‍👧 ${t('မိသားစု စာရွက် ထည့်မယ်','Add family document')}</h4>
+ <div class="numgrid"><div><label>${t('အမည်','Name')}</label><input id="famPerson" placeholder="${t('ဥပမာ — အမေ','e.g. Mother')}"></div>
+ <div><label>${t('အမျိုးအစား','Type')}</label><select id="famType">${DOCTYPES.map(d=>`<option value="${d[0]}">${esc(t(d[1],d[2]))}</option>`).join('')}</select></div>
+ <div><label>${t('ကုန်ရက်','Expiry')}</label><input id="famDate" type="date"></div></div>
+ <button class="btn full" onclick="addFamilyDoc()">➕ ${t('ထည့်မယ်','Add')}</button></div>
+
+ <div class="card"><h4>🗓️ ${t('သက်တမ်း Timeline + သက်တမ်းတိုး လုပ်ရမှာ','Expiry timeline + renewal tasks')}</h4>
+ ${sorted.length?`<div class="tline">${sorted.map(d=>`<div><b>${esc(d.name||dtypeLabel(d.type))}</b> — ${fmtDate(d.date)} (${daysLabel(daysLeft(d.date))})
+  ${(TASKMAP[d.type]||[]).map((task,i)=>{const k=d.id+':'+i;return `<label class="chk ${tasks[k]?'done':''}"><input type="checkbox" ${tasks[k]?'checked':''} onchange="toggleTask('${k}',this.checked)"><span>${esc(task)}</span></label>`}).join('')}
+  </div>`).join('')}</div>`:t('စာရွက် အရင် ထည့်ပါ','Add a document first')}
+ <div class="btnrow"><button class="btn sm ghost" onclick="familyShare()">👨‍👩‍👧 ${t('အနှစ်ချုပ် မျှဝေ','Share summary')}</button>
+ <button class="btn sm ghost" onclick="lineShare(docsText())">💚 LINE</button></div></div>
+
+ <div class="card"><h4>📣 ${t('ထိုင်းအစိုးရ / DOE ကြေညာချက်များ','Thai government / DOE announcements')}</h4>
+ <p style="color:var(--mut);font-size:13px">${t('အမှန်ပြောရရင် — အစိုးရကြေညာချက် ထွက်တာနဲ့ တန်းသိအောင် push ပို့ဖို့ server လိုပါတယ်၊ အခု မရှိသေးပါ။ App ဖွင့်တိုင်း ဒီမှာ စစ်ပေးပြီး တရားဝင် link တွေ ထားပေးထားတယ် — အရေးကြီးရင် “နောက်ဆုံး စစ်မယ်” နှိပ်ပါ။','Honestly: instant push for government announcements needs a server, which we do not have yet. This section checks on open and links official sources — tap “check latest” for important matters.')}</p>
+ ${[...newsItems,...CURATED].map(n=>`<div class="card news"><b>${esc(n.title)}</b><div style="color:var(--mut);font-size:12.5px">${esc(n.date||'')} • ${esc(n.src||'')}</div><p style="font-size:14.5px;line-height:1.7">${esc(n.body)}</p>${n.url?`<button class="btn sm ghost" onclick="openUrl('${n.url}')">🔗 ${t('တရားဝင် ကြည့်မယ်','Official source')}</button>`:''}</div>`).join('')}
+ <h4 style="margin-top:14px">🔗 ${t('တရားဝင် website များ','Official websites')}</h4>
+ <div class="btnrow">${OFFICIAL.map(o=>`<button class="btn sm ghost" onclick="openUrl('${o[1]}')">${o[0]}</button>`).join('')}</div>
+ <button class="btn full" onclick="loadNews();toast('${t('🔍 နောက်ဆုံး ကြေညာချက် စစ်နေပါတယ်…','🔍 Checking latest…')}')">🔍 ${t('နောက်ဆုံး စစ်မယ်','Check latest')}</button>
+ ${isOwner?`<h4 style="margin-top:14px">👑 Owner — ${t('ကြေညာချက် တင်မယ်','Post announcement')}</h4>
+ <textarea id="newsText" rows="3" placeholder="${t('ကြေညာချက် ရေးပါ (ပထမစာကြောင်း = ခေါင်းစဉ်)','Write announcement (first line = title)')}" style="width:100%"></textarea>
+ <button class="btn full" onclick="postNews()">📣 ${t('တင်မယ်','Post')}</button>`:''}</div>
+
+ <div class="card"><h4>🤖 ${t('AI ကို မေးမယ် (စာရွက်စာတမ်း / policy)','Ask AI (documents / policy)')}</h4>
+ <p style="color:var(--mut);font-size:13px">${t('ကိုယ့် Gemini API key ကို ဒီဖုန်းထဲပဲ သိမ်းတယ် — ငါတို့ဆီ မပို့ပါ၊ chat ထဲလည်း မပို့ပါနဲ့။ Key မရှိရင် offline FAQ နဲ့ ဖြေပေးမယ်။ AI က နောက်ဆုံး policy ကို မသိနိုင်လို့ အရေးကြီးတာ DOE/Immigration/သံရုံးမှာ အတည်ပြုပါ။','Your Gemini API key stays on this phone only — never send it to us or in chat. Without a key, offline FAQ answers. AI may not know the newest policy; verify important matters with DOE/Immigration/Embassy.')}</p>
+ ${aiKey()?`<p>🔑 ${t('Key ထည့်ထားပြီ','Key saved')} <button class="btn sm ghost" onclick="localStorage.removeItem('guide_gemini_key');renderV3()">${t('ဖျက်မယ်','Remove')}</button></p>`
+ :`<label>Gemini API key</label><input id="aiKey" type="password" placeholder="AIza…">
+ <button class="btn sm" onclick="saveAiKey()">🔑 ${t('Key သိမ်းမယ်','Save key')}</button>`}
+ <label style="margin-top:10px">${t('မေးခွန်း','Question')}</label>
+ <textarea id="aiQ" rows="3" style="width:100%" placeholder="${t('ဥပမာ — MOU သက်တမ်းကုန်ခါနီး ဘာလုပ်ရမလဲ','e.g. My MOU expires soon, what do I do?')}"></textarea>
+ <label class="chk"><input type="checkbox" id="aiConsent" checked><span>${t('ကျွန်တော့် စာရွက်ကုန်ရက်တွေကို AI အဖြေအတွက် သုံးခွင့်ပြုတယ်','Allow using my document expiry dates in the AI answer')}</span></label>
+ <button class="btn full" onclick="askAI()">🤖 ${t('မေးမယ်','Ask')}</button>
+ <div class="chatlog" id="aiOut">${t('အဖြေ ဒီမှာ ပေါ်မယ်','Answer will appear here')}</div></div>`;
+}
+const _setLang3=setLang;setLang=function(l){_setLang3(l);renderV3()};
+const _renderDocs3=renderDocs;renderDocs=function(){_renderDocs3();renderV3()};
+renderV3();loadNews();
+if(AUTH)cloudSync(false);
+window.addEventListener('online',scheduleSync);
 
 </script>
 </body></html>
