@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="my"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>🪚 လွှ Blade Report — รายงานการใช้ใบเลื่อย</title>
+<meta name="theme-color" content="#0b1220">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0b1220;--card:#141e33;--card2:#1a2742;--txt:#eef3ff;--mut:#93a4c4;--acc:#ffb020;--acc2:#ff6b35;--grn:#2ee59d;--red:#ff5d73;--blu:#4da3ff;--line:#26365a}
+body{margin:0;font-family:system-ui,-apple-system,Roboto,"Noto Sans Myanmar","Noto Sans Thai",sans-serif;background:radial-gradient(900px 500px at 80% -10%,#27406e 0,transparent 60%),radial-gradient(700px 420px at -10% 10%,#3a2a12 0,transparent 55%),var(--bg);color:var(--txt);padding-bottom:92px}
+header{position:sticky;top:0;z-index:20;background:rgba(11,18,32,.88);backdrop-filter:blur(12px);padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:22px}.sub{color:var(--mut);font-size:13px;margin-top:2px}
+.langs{position:absolute;right:14px;top:14px;display:flex;gap:6px}
+.langs button{background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-weight:800;cursor:pointer}
+.langs button.on{background:linear-gradient(120deg,var(--acc),var(--acc2));color:#201304;border:0}
+main{max-width:860px;margin:0 auto;padding:14px 14px 20px}
+.tab{display:none}.tab.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.saw{display:inline-block;animation:spin 7s linear infinite}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 14px;box-shadow:0 10px 28px rgba(0,0,0,.35);animation:pop .35s ease}
+.card h3{margin:0 0 10px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(4,1fr)}}
+.stat{background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:16px;padding:13px;text-align:center}
+.stat b{font-size:26px;display:block;background:linear-gradient(120deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--mut);font-size:12.5px}
+.big{font-size:40px!important}
+.up{color:var(--grn);font-weight:900}.down{color:var(--red);font-weight:900}.flat{color:var(--mut);font-weight:900}
+label{display:block;color:var(--mut);font-size:13px;font-weight:700;margin:12px 0 6px}
+input,select,textarea{width:100%;background:#0d1628;color:var(--txt);border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;font-size:17px;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px}
+.chip{background:#0d1628;border:1.5px solid var(--line);color:var(--txt);border-radius:999px;padding:10px 16px;font-size:16px;font-weight:800;cursor:pointer;transition:.15s}
+.chip:active{transform:scale(.93)}
+.chip.on{background:linear-gradient(120deg,var(--acc),var(--acc2));color:#201304;border-color:transparent;box-shadow:0 6px 16px rgba(255,140,40,.35)}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font-size:18px;font-weight:900;color:#201304;background:linear-gradient(120deg,var(--acc),var(--acc2));cursor:pointer;margin-top:14px;box-shadow:0 8px 20px rgba(255,140,40,.3)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line);box-shadow:none}
+.btn.green{background:linear-gradient(120deg,#06c755,#00a63f);color:#fff}
+.btn.sm{padding:11px;font-size:15px;margin-top:8px}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(13,22,40,.95);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{background:none;border:0;color:var(--mut);font-size:11.5px;font-weight:800;padding:7px 2px;border-radius:14px;cursor:pointer;font-family:inherit}
+nav button i{display:block;font-size:21px;font-style:normal;margin-bottom:2px}
+nav button.on{color:var(--acc);background:rgba(255,176,32,.12)}
+.bar-row{display:grid;grid-template-columns:92px 1fr 64px;align-items:center;gap:10px;margin:9px 0;font-size:14px}
+.bar{height:20px;background:#0d1628;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--blu),var(--grn));transition:width .7s ease}
+.bar.gold i{background:linear-gradient(90deg,var(--acc),var(--acc2))}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-size:12.5px}
+.medal{font-size:19px}
+.rec{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 10px}
+.rec b{font-size:16px}.rec .meta{color:var(--mut);font-size:13px;margin-top:3px;line-height:1.6}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;background:rgba(77,163,255,.16);color:#9cc9ff}
+.pill.s{background:rgba(255,176,32,.16);color:#ffd27a}.pill.sample{background:rgba(255,93,115,.18);color:#ffb3bf}
+.iconbtn{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:8px 12px;font-weight:800;cursor:pointer}
+#toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(20px);background:#1d2c4d;color:#fff;border:1px solid var(--line);padding:13px 20px;border-radius:999px;font-weight:800;opacity:0;pointer-events:none;transition:.3s;z-index:60;max-width:92vw;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+#toast.show{opacity:1;transform:translateX(-50%)}
+.note{color:var(--mut);font-size:13px;line-height:1.7}
+pre{white-space:pre-wrap;background:#0d1628;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14.5px;line-height:1.75;font-family:inherit}
+@media print{body{background:#fff;color:#000;padding:0}header,nav,.noprint{display:none!important}.tab{display:none!important}#tab-report{display:block!important}.card{box-shadow:none;border:1px solid #999;background:#fff;color:#000}pre{background:#fff;color:#000;border:1px solid #999}th,td{border-color:#bbb}th{color:#333}}
+</style></head><body>
+<header>
+<h1><span class="saw">🪚</span> <span id="appTitle">လွှ Blade Report</span></h1>
+<div class="sub" id="appSub">รายงานการเช็คจำนวนการใช้ใบเลื่อยประจำเดือน</div>
+<div class="langs">
+<button data-lang="my" onclick="setLang('my')">🇲🇲</button>
+<button data-lang="th" onclick="setLang('th')">🇹🇭</button>
+<button data-lang="en" onclick="setLang('en')">🇬🇧</button>
+</div>
+</header>
+<main>
+<section class="tab on" id="tab-dash"></section>
+<section class="tab" id="tab-entry"></section>
+<section class="tab" id="tab-history"></section>
+<section class="tab" id="tab-report"></section>
+<section class="tab" id="tab-settings"></section>
+</main>
+<nav id="bottomNav"></nav>
+<div id="toast"></div>
+<script>
+"use strict";
+const SB_URL="https://mrsawemgwhxituvomapj.supabase.co";
+const SB_KEY="sb_publishable_xg9RuyiXv8QjPRwh9EHMhQ_Xr0PN8Te";
+let lang=localStorage.getItem('blade_lang')||'my';
+const L={
+title:{my:'လွှ Blade Report',th:'รายงานใบเลื่อย',en:'Saw Blade Report'},
+dash:{my:'ဘုတ်',th:'แดชบอร์ด',en:'Board'},entry:{my:'မှတ်မယ်',th:'บันทึก',en:'Entry'},
+history:{my:'မှတ်တမ်း',th:'ประวัติ',en:'History'},report:{my:'အစီရင်ခံ',th:'รายงาน',en:'Report'},
+settings:{my:'ဆက်တင်',th:'ตั้งค่า',en:'Settings'},
+today:{my:'ဒီနေ့ လွှသုံးအကောင်',th:'หมูวันนี้',en:'Pigs today'},
+bladesToday:{my:'ဒီနေ့ လွှ',th:'ใบเลื่อยวันนี้',en:'Blades today'},
+avgBlade:{my:'လွှ ၁ ချောင်း ပျမ်းမျှ',th:'เฉลี่ย/ใบ',en:'Avg / blade'},
+monthPigs:{my:'ဒီလ စုစုပေါင်း',th:'รวมเดือนนี้',en:'This month'},
+vsYday:{my:'မနေ့ကနဲ့ နှိုင်း',th:'เทียบเมื่อวาน',en:'vs yesterday'},
+vsAvg:{my:'၇ ရက် ပျမ်းမျှနဲ့ နှိုင်း',th:'เทียบเฉลี่ย 7 วัน',en:'vs 7-day avg'},
+more:{my:'ပိုရ',th:'มากกว่า',en:'more'},less:{my:'ပိုနည်း',th:'น้อยกว่า',en:'less'},same:{my:'အတူတူ',th:'เท่ากัน',en:'same'},
+leader:{my:'🏆 လွှသမား နှိုင်းယှဉ်ဘုတ် (ဒီလ)',th:'🏆 อันดับคนเลื่อย (เดือนนี้)',en:'🏆 Cutter leaderboard (this month)'},
+byFarm:{my:'🏭 Farm အလိုက် (ဒီလ)',th:'🏭 ตามฟาร์ม (เดือนนี้)',en:'🏭 By farm (this month)'},
+byShift:{my:'🕐 အလှည့်အလိုက် (ဒီလ)',th:'🕐 ตามกะ (เดือนนี้)',en:'🕐 By shift (this month)'},
+last14:{my:'📈 နောက်ဆုံး ၁၄ ရက်',th:'📈 14 วันล่าสุด',en:'📈 Last 14 days'},
+monthCmp:{my:'📅 လနှိုင်းယှဉ်',th:'📅 เทียบเดือน',en:'📅 Month compare'},
+best:{my:'🥇 အကောင်းဆုံး လွှ',th:'🥇 ใบที่ดีที่สุด',en:'🥇 Best blade'},
+worst:{my:'⚠️ အနည်းဆုံး လွှ',th:'⚠️ ใบที่น้อยที่สุด',en:'⚠️ Lowest blade'},
+date:{my:'ရက်စွဲ',th:'วันที่',en:'Date'},time:{my:'လွှလဲချိန်',th:'เวลาเปลี่ยนใบเลื่อย',en:'Time changed'},
+farm:{my:'Farm',th:'ฟาร์ม',en:'Farm'},pigNo:{my:'ဝက်အမှတ် (ตัวที่)',th:'ตัวที่',en:'Pig no.'},
+cutter:{my:'လွှသမားအမည်',th:'ชื่อคนเลื่อย',en:'Cutter name'},
+shift:{my:'အလှည့်',th:'กะ',en:'Shift'},
+pigs:{my:'ဒီလွှနဲ့ ရတဲ့အကောင်',th:'เลื่อยหมูได้ (ตัว)',en:'Pigs cut (per blade)'},
+note:{my:'မှတ်ချက် (လွှဟောင်း/အသစ်)',th:'หมายเหตุ (ใบเก่า/ใหม่)',en:'Note (old/new blade)'},
+saveNext:{my:'💾 သိမ်းပြီး နောက်တစ်ခု',th:'💾 บันทึก + รายการถัดไป',en:'💾 Save + next'},
+saved:{my:'✅ သိမ်းပြီးပြီ',th:'✅ บันทึกแล้ว',en:'✅ Saved'},
+fillAll:{my:'⚠️ Farm / လွှသမား / အကောင်ရေ ဖြည့်ပါ',th:'⚠️ กรอกฟาร์ม/คนเลื่อย/จำนวนหมู',en:'⚠️ Fill farm / cutter / pigs'},
+search:{my:'🔍 ရှာမယ် (အမည်/Farm/ရက်)',th:'🔍 ค้นหา',en:'🔍 Search'},
+from:{my:'မှ',th:'จาก',en:'From'},to:{my:'ထိ',th:'ถึง',en:'To'},
+edit:{my:'ပြင်',th:'แก้',en:'Edit'},del:{my:'ဖျက်',th:'ลบ',en:'Delete'},
+confirmDel:{my:'ဒီမှတ်တမ်း ဖျက်မလား?',th:'ลบรายการนี้?',en:'Delete this record?'},
+sample:{my:'နမူနာ',th:'ตัวอย่าง',en:'Sample'},
+delSamples:{my:'နမူနာတွေ ဖျက်မယ်',th:'ลบตัวอย่าง',en:'Delete samples'},
+noData:{my:'မှတ်တမ်း မရှိသေးဘူး — “မှတ်မယ်” မှာ စမှတ်ပါ',th:'ยังไม่มีข้อมูล — เริ่มบันทึก',en:'No records yet — start in Entry'},
+cutters:{my:'👷 လွှသမား အမည်တွေ (ပြောင်း/ထည့်/ဖျက်လို့ရ)',th:'👷 ชื่อคนเลื่อย (แก้/เพิ่ม/ลบได้)',en:'👷 Cutter names (rename/add/delete)'},
+addCutter:{my:'➕ လွှသမား ထည့်မယ်',th:'➕ เพิ่มคนเลื่อย',en:'➕ Add cutter'},
+newName:{my:'အမည်အသစ်',th:'ชื่อใหม่',en:'New name'},
+rename:{my:'အမည်ပြောင်း',th:'เปลี่ยนชื่อ',en:'Rename'},
+account:{my:'☁️ Gmail နဲ့ ဝင်ရန် (cloud sync)',th:'☁️ เข้าสู่ระบบ Gmail',en:'☁️ Gmail login (cloud sync)'},
+login:{my:'🔐 ဝင်မယ်',th:'🔐 เข้าสู่ระบบ',en:'🔐 Log in'},
+signup:{my:'အကောင့်အသစ်',th:'สมัครใหม่',en:'Create account'},
+logout:{my:'ထွက်မယ်',th:'ออก',en:'Log out'},syncNow:{my:'☁️ အခု sync',th:'☁️ Sync ตอนนี้',en:'☁️ Sync now'},
+reportMonth:{my:'အစီရင်ခံမယ့်လ',th:'เดือนรายงาน',en:'Report month'},
+lineSend:{my:'💚 LINE နဲ့ ပို့ရန်',th:'💚 ส่ง LINE',en:'💚 Send via LINE'},
+copy:{my:'📋 ကူးယူရန်',th:'📋 คัดลอก',en:'📋 Copy'},copied:{my:'✅ ကူးပြီးပြီ',th:'✅ คัดลอกแล้ว',en:'✅ Copied'},
+csv:{my:'⬇️ CSV ထုတ်ရန်',th:'⬇️ ดาวน์โหลด CSV',en:'⬇️ Download CSV'},
+print:{my:'🖨️ ပုံနှိပ်ရန် (လူကြီးပေး)',th:'🖨️ พิมพ์ (ให้หัวหน้า)',en:'🖨️ Print (for bosses)'},
+total:{my:'စုစုပေါင်း',th:'รวม',en:'Total'},pigsUnit:{my:'ကောင်',th:'ตัว',en:'pigs'},
+bladesUnit:{my:'ချောင်း',th:'ใบ',en:'blades'}
+};
+function t(k){return (L[k]&&L[k][lang])||k}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2600)}
+function todayStr(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function nowTime(){const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function addDays(s,n){const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return todayStr(d)}
+function fmt(n){return Math.round(n).toLocaleString('en-US')}
+function fmt1(n){return (Math.round(n*10)/10).toLocaleString('en-US')}
+/* data */
+function load(k,f){try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(f))}catch(e){return f}}
+let records=load('blade_records_v1',null);
+let cutters=load('blade_cutters_v1',null);
+let deleted=load('blade_deleted_v1',[]);
+if(!cutters){cutters=[{id:'c1',name:'กะ 1 — คนที่ 1',shift:'กะ 1'},{id:'c2',name:'กะ 2 — คนที่ 1',shift:'กะ 2'}];saveCutters()}
+if(!records){
+ records=[
+  {id:'s1',date:'2026-12-28',time:'08:05',farm:'F1',pigNo:'130',cutter:'กะ 1 — คนที่ 1',shift:'กะ 1',pigs:130,note:'ใบเก่า (old blade)',sample:true,ts:1},
+  {id:'s2',date:'2026-12-28',time:'17:39',farm:'F3',pigNo:'30',cutter:'กะ 2 — คนที่ 1',shift:'กะ 2',pigs:1003,note:'',sample:true,ts:2},
+  {id:'s3',date:'2026-12-28',time:'00:30',farm:'F5',pigNo:'161',cutter:'กะ 1 — คนที่ 1',shift:'กะ 1',pigs:150,note:'',sample:true,ts:3},
+  {id:'s4',date:'2026-12-29',time:'00:00',farm:'F1',pigNo:'401',cutter:'กะ 2 — คนที่ 1',shift:'กะ 2',pigs:551,note:'150+401',sample:true,ts:4}
+ ];saveRecords();
+}
+function saveRecords(){localStorage.setItem('blade_records_v1',JSON.stringify(records));scheduleSync()}
+function saveCutters(){localStorage.setItem('blade_cutters_v1',JSON.stringify(cutters));scheduleSync()}
+function saveDeleted(){localStorage.setItem('blade_deleted_v1',JSON.stringify(deleted))}
+/* stats */
+function sum(rs){return rs.reduce((a,r)=>a+(+r.pigs||0),0)}
+function avg(rs){return rs.length?sum(rs)/rs.length:0}
+function inMonth(r,m){return r.date.slice(0,7)===m}
+function cmpHtml(now,base){
+ if(!base)return '<span class="flat">—</span>';
+ const diff=now-base,pct=Math.round(diff/base*100);
+ if(diff>0)return `<span class="up">▲ +${fmt(diff)} (+${pct}%) ${t('more')}</span>`;
+ if(diff<0)return `<span class="down">▼ ${fmt(diff)} (${pct}%) ${t('less')}</span>`;
+ return `<span class="flat">● ${t('same')}</span>`;
+}
+function group(rs,key){const m={};rs.forEach(r=>{const k=r[key]||'-';(m[k]=m[k]||[]).push(r)});return Object.entries(m).map(([k,v])=>({k,rs:v,total:sum(v),avg:avg(v),n:v.length})).sort((a,b)=>b.total-a.total)}
+function bars(groups,gold){
+ if(!groups.length)return `<p class="note">${t('noData')}</p>`;
+ const max=Math.max(...groups.map(g=>g.total),1);
+ return groups.map(g=>`<div class="bar-row"><span>${esc(g.k)}</span><div class="bar ${gold?'gold':''}"><i style="width:${Math.round(g.total/max*100)}%"></i></div><b>${fmt(g.total)}</b></div>
+ <div class="note" style="margin:-4px 0 6px 102px">${g.n} ${t('bladesUnit')} • ${t('avgBlade')} ${fmt1(g.avg)}</div>`).join('');
+}
+/* render dash */
+function renderDash(){
+ const today=todayStr(),yday=addDays(today,-1),month=today.slice(0,7);
+ const prevD=new Date(today+'T12:00:00');prevD.setMonth(prevD.getMonth()-1);const prevMonth=todayStr(prevD).slice(0,7);
+ const td=records.filter(r=>r.date===today),yd=records.filter(r=>r.date===yday);
+ const mo=records.filter(r=>inMonth(r,month)),pm=records.filter(r=>inMonth(r,prevMonth));
+ const last7=[];for(let i=1;i<=7;i++)last7.push(sum(records.filter(r=>r.date===addDays(today,-i))));
+ const avg7=last7.reduce((a,b)=>a+b,0)/7;
+ const leaders=group(mo,'cutter');
+ const medals=['🥇','🥈','🥉'];
+ const sorted=[...records].sort((a,b)=>b.pigs-a.pigs);
+ const best=sorted[0],worst=sorted[sorted.length-1];
+ const days=[];for(let i=13;i>=0;i--){const d=addDays(today,-i);days.push({d,total:sum(records.filter(r=>r.date===d))})}
+ document.getElementById('tab-dash').innerHTML=`
+ <div class="card"><h3>📊 ${t('today')} — ${today}</h3>
+  <div class="grid">
+   <div class="stat"><b class="big">${fmt(sum(td))}</b><span>${t('pigsUnit')}</span></div>
+   <div class="stat"><b>${td.length}</b><span>${t('bladesToday')}</span></div>
+   <div class="stat"><b>${fmt1(avg(td))}</b><span>${t('avgBlade')}</span></div>
+   <div class="stat"><b>${fmt(sum(mo))}</b><span>${t('monthPigs')} (${month})</span></div>
+  </div>
+  <p style="font-size:16px;line-height:2">
+   ${t('vsYday')} (${fmt(sum(yd))}): ${cmpHtml(sum(td),sum(yd))}<br>
+   ${t('vsAvg')} (${fmt(avg7)}): ${cmpHtml(sum(td),avg7)}<br>
+   ${t('avgBlade')} ${t('vsYday')}: ${cmpHtml(Math.round(avg(td)),Math.round(avg(yd)))}
+  </p></div>
+ <div class="card"><h3>${t('leader')}</h3>
+  ${leaders.length?`<table><tr><th>#</th><th>${t('cutter')}</th><th>${t('total')}</th><th>${t('bladesUnit')}</th><th>${t('avgBlade')}</th></tr>
+  ${leaders.map((g,i)=>`<tr><td class="medal">${medals[i]||(i+1)}</td><td><b>${esc(g.k)}</b></td><td><b>${fmt(g.total)}</b></td><td>${g.n}</td><td>${fmt1(g.avg)}</td></tr>`).join('')}</table>`:bars(leaders,true)}
+  ${bars(leaders,true)}</div>
+ <div class="grid" style="grid-template-columns:1fr 1fr">
+  <div class="card"><h3>${t('best')}</h3>${best?`<div class="stat"><b>${fmt(best.pigs)}</b><span>${esc(best.cutter)} • ${esc(best.farm)} • ${best.date}</span></div>`:'—'}</div>
+  <div class="card"><h3>${t('worst')}</h3>${worst?`<div class="stat"><b>${fmt(worst.pigs)}</b><span>${esc(worst.cutter)} • ${esc(worst.farm)} • ${worst.date}</span></div>`:'—'}</div>
+ </div>
+ <div class="card"><h3>${t('byFarm')}</h3>${bars(group(mo,'farm'))}</div>
+ <div class="card"><h3>${t('byShift')}</h3>${bars(group(mo,'shift'),true)}</div>
+ <div class="card"><h3>${t('last14')}</h3>${bars(days.map(d=>({k:d.d.slice(5),total:d.total,n:records.filter(r=>r.date===d.d).length,avg:avg(records.filter(r=>r.date===d.d))})))}</div>
+ <div class="card"><h3>${t('monthCmp')}</h3>
+  <p style="font-size:16px;line-height:2">${month}: <b>${fmt(sum(mo))}</b> ${t('pigsUnit')} / ${mo.length} ${t('bladesUnit')} / ${t('avgBlade')} ${fmt1(avg(mo))}<br>
+  ${prevMonth}: <b>${fmt(sum(pm))}</b> ${t('pigsUnit')} / ${pm.length} ${t('bladesUnit')} / ${t('avgBlade')} ${fmt1(avg(pm))}<br>
+  ${cmpHtml(sum(mo),sum(pm))}</p></div>`;
+}
+/* entry */
+let entry={farm:'F1',cutter:'',shift:'กะ 1',editId:null};
+function renderEntry(){
+ const farms=['F1','F2','F3','F4','F5','F6'];
+ document.getElementById('tab-entry').innerHTML=`
+ <div class="card"><h3>🪚 ${entry.editId?t('edit'):t('entry')} — รายงานการใช้ใบเลื่อย</h3>
+  <div class="row">
+   <div><label>${t('date')} (วันที่)</label><input type="date" id="fDate" value="${todayStr()}"></div>
+   <div><label>${t('time')}</label><input type="time" id="fTime" value="${nowTime()}"></div>
+  </div>
+  <label>${t('farm')} (ฟาร์ม)</label>
+  <div class="chips" id="farmChips">${farms.map(f=>`<button class="chip ${entry.farm===f?'on':''}" onclick="pickFarm('${f}')">${f}</button>`).join('')}</div>
+  <label>${t('pigNo')}</label><input id="fPigNo" inputmode="numeric" placeholder="130" onkeydown="if(event.key==='Enter')document.getElementById('fPigs').focus()">
+  <label>${t('cutter')} (ชื่อคนเลื่อย)</label>
+  <div class="chips" id="cutterChips">${cutters.map(c=>`<button class="chip ${entry.cutter===c.name?'on':''}" onclick="pickCutter('${esc(c.name).replace(/'/g,"\\'")}','${esc(c.shift)}')">${esc(c.name)}</button>`).join('')}</div>
+  <label>${t('shift')} (กะ)</label>
+  <div class="chips">${['กะ 1','กะ 2'].map(s=>`<button class="chip ${entry.shift===s?'on':''}" onclick="entry.shift='${s}';renderEntryKeep()">${s}</button>`).join('')}</div>
+  <label>${t('pigs')} (เลื่อยหมูได้ ตัว)</label>
+  <input id="fPigs" type="number" inputmode="numeric" min="0" placeholder="551" style="font-size:26px;font-weight:900;text-align:center"
+   onkeydown="if(event.key==='Enter')saveEntry()">
+  <div class="chips">${[100,150,200,300,400,500,600,800,1000].map(n=>`<button class="chip" onclick="document.getElementById('fPigs').value=${n}">${n}</button>`).join('')}</div>
+  <label>${t('note')}</label>
+  <div class="chips">${['ใบเก่า','ใบใหม่','ใบเก่า+ใบใหม่'].map(n=>`<button class="chip" onclick="document.getElementById('fNote').value='${n}'">${n}</button>`).join('')}</div>
+  <input id="fNote" placeholder="ใบเก่า / ใบใหม่">
+  <button class="btn" onclick="saveEntry()">${t('saveNext')}</button>
+  ${entry.editId?`<button class="btn ghost sm" onclick="entry.editId=null;renderEntry()">✖ ${t('entry')}</button>`:''}
+ </div>`;
+}
+function renderEntryKeep(){
+ const v={d:document.getElementById('fDate').value,tm:document.getElementById('fTime').value,pn:document.getElementById('fPigNo').value,pg:document.getElementById('fPigs').value,nt:document.getElementById('fNote').value};
+ renderEntry();
+ document.getElementById('fDate').value=v.d;document.getElementById('fTime').value=v.tm;
+ document.getElementById('fPigNo').value=v.pn;document.getElementById('fPigs').value=v.pg;document.getElementById('fNote').value=v.nt;
+}
+function pickFarm(f){entry.farm=f;renderEntryKeep();document.getElementById('fPigNo').focus()}
+function pickCutter(name,shift){entry.cutter=name;entry.shift=shift||entry.shift;renderEntryKeep();document.getElementById('fPigs').focus()}
+function saveEntry(){
+ const pigs=parseInt(document.getElementById('fPigs').value,10);
+ if(!entry.farm||!entry.cutter||!(pigs>0)){toast(t('fillAll'));return}
+ const rec={id:entry.editId||('r'+Date.now()),date:document.getElementById('fDate').value||todayStr(),
+  time:document.getElementById('fTime').value||nowTime(),farm:entry.farm,
+  pigNo:document.getElementById('fPigNo').value.trim(),cutter:entry.cutter,shift:entry.shift,
+  pigs,note:document.getElementById('fNote').value.trim(),ts:Date.now()};
+ if(entry.editId){records=records.map(r=>r.id===entry.editId?rec:r);entry.editId=null}
+ else records.push(rec);
+ saveRecords();toast(t('saved')+` — ${rec.farm} • ${fmt(pigs)} ${t('pigsUnit')}`);
+ renderEntry();renderDash();renderHistory();renderReport();
+ setTimeout(()=>{const e=document.getElementById('fPigNo');if(e)e.focus()},60);
+}
+/* history */
+let hist={q:'',from:'',to:''};
+function renderHistory(){
+ let rs=[...records].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+ if(hist.q){const q=hist.q.toLowerCase();rs=rs.filter(r=>(r.cutter+r.farm+r.date+r.pigNo+r.note).toLowerCase().includes(q))}
+ if(hist.from)rs=rs.filter(r=>r.date>=hist.from);
+ if(hist.to)rs=rs.filter(r=>r.date<=hist.to);
+ document.getElementById('tab-history').innerHTML=`
+ <div class="card"><h3>📋 ${t('history')} — ${rs.length} • ${t('total')} ${fmt(sum(rs))} ${t('pigsUnit')} • ${t('avgBlade')} ${fmt1(avg(rs))}</h3>
+  <input placeholder="${t('search')}" value="${esc(hist.q)}" oninput="hist.q=this.value;renderHistoryList()">
+  <div class="row"><div><label>${t('from')}</label><input type="date" value="${hist.from}" onchange="hist.from=this.value;renderHistory()"></div>
+  <div><label>${t('to')}</label><input type="date" value="${hist.to}" onchange="hist.to=this.value;renderHistory()"></div></div>
+  ${records.some(r=>r.sample)?`<button class="btn ghost sm" onclick="delSamples()">🗑️ ${t('delSamples')}</button>`:''}
+  <div id="histList" style="margin-top:14px">${histListHtml(rs)}</div></div>`;
+}
+function histListHtml(rs){
+ if(!rs.length)return `<p class="note">${t('noData')}</p>`;
+ return rs.map(r=>`<div class="rec"><b>${r.date} ${esc(r.time)}</b> <span class="pill">${esc(r.farm)}</span> <span class="pill s">${esc(r.shift)}</span>
+  ${r.sample?`<span class="pill sample">${t('sample')}</span>`:''}
+  <div class="meta">👷 ${esc(r.cutter)} • ${t('pigNo')} ${esc(r.pigNo||'-')} • 🐷 <b style="color:var(--acc);font-size:17px">${fmt(r.pigs)}</b> ${t('pigsUnit')}${r.note?' • '+esc(r.note):''}</div>
+  <div style="margin-top:8px;display:flex;gap:8px"><button class="iconbtn" onclick="editRec('${r.id}')">✏️ ${t('edit')}</button>
+  <button class="iconbtn" onclick="delRec('${r.id}')">🗑️ ${t('del')}</button></div></div>`).join('');
+}
+function renderHistoryList(){
+ let rs=[...records].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+ if(hist.q){const q=hist.q.toLowerCase();rs=rs.filter(r=>(r.cutter+r.farm+r.date+r.pigNo+r.note).toLowerCase().includes(q))}
+ if(hist.from)rs=rs.filter(r=>r.date>=hist.from);
+ if(hist.to)rs=rs.filter(r=>r.date<=hist.to);
+ document.getElementById('histList').innerHTML=histListHtml(rs);
+}
+function editRec(id){const r=records.find(x=>x.id===id);if(!r)return;
+ entry={farm:r.farm,cutter:r.cutter,shift:r.shift,editId:id};showTab('entry');renderEntry();
+ document.getElementById('fDate').value=r.date;document.getElementById('fTime').value=r.time;
+ document.getElementById('fPigNo').value=r.pigNo;document.getElementById('fPigs').value=r.pigs;
+ document.getElementById('fNote').value=r.note||'';}
+function delRec(id){if(!confirm(t('confirmDel')))return;
+ records=records.filter(r=>r.id!==id);deleted.push(id);saveDeleted();saveRecords();
+ renderDash();renderHistory();renderReport();toast('🗑️ '+t('del'))}
+function delSamples(){records.filter(r=>r.sample).forEach(r=>deleted.push(r.id));
+ records=records.filter(r=>!r.sample);saveDeleted();saveRecords();renderAll();toast('🗑️ '+t('delSamples'))}
+/* report */
+let reportMonth=todayStr().slice(0,7);
+function thaiReport(){
+ const rs=records.filter(r=>inMonth(r,reportMonth)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ const byC=group(rs,'cutter'),byF=group(rs,'farm');
+ let s=`🪚 รายงานการเช็คจำนวนการใช้ใบเลื่อยประจำเดือน ${reportMonth}\n`;
+ s+=`รวมหมู ${fmt(sum(rs))} ตัว • ใบเลื่อย ${rs.length} ใบ • เฉลี่ย ${fmt1(avg(rs))} ตัว/ใบ\n\n`;
+ s+=`👷 ตามคนเลื่อย:\n`+byC.map((g,i)=>`${i+1}. ${g.k} — ${fmt(g.total)} ตัว (${g.n} ใบ, เฉลี่ย ${fmt1(g.avg)}/ใบ)`).join('\n');
+ s+=`\n\n🏭 ตามฟาร์ม:\n`+byF.map(g=>`${g.k} — ${fmt(g.total)} ตัว (${g.n} ใบ, เฉลี่ย ${fmt1(g.avg)}/ใบ)`).join('\n');
+ s+=`\n\n📋 รายการ:\n`+rs.map((r,i)=>`${i+1}. ${r.date} ${r.time} ${r.farm} ตัวที่ ${r.pigNo||'-'} ${r.cutter} (${r.shift}) — ${fmt(r.pigs)} ตัว${r.note?' '+r.note:''}`).join('\n');
+ return s;
+}
+function renderReport(){
+ const rs=records.filter(r=>inMonth(r,reportMonth)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ document.getElementById('tab-report').innerHTML=`
+ <div class="card"><h3 class="noprint">📤 ${t('report')}</h3>
+  <label class="noprint">${t('reportMonth')}</label>
+  <input class="noprint" type="month" value="${reportMonth}" onchange="reportMonth=this.value;renderReport()">
+  <h3 style="text-align:center;margin-top:16px">รายงานการเช็คจำนวนการใช้ใบเลื่อยประจำเดือน ${reportMonth}</h3>
+  <p style="text-align:center" class="note">${t('total')} <b>${fmt(sum(rs))}</b> ${t('pigsUnit')} • ${rs.length} ${t('bladesUnit')} • ${t('avgBlade')} <b>${fmt1(avg(rs))}</b></p>
+  <div style="overflow-x:auto"><table><tr><th>ลำดับ</th><th>วันที่</th><th>เวลาเปลี่ยนใบเลื่อย</th><th>ฟาร์ม</th><th>ตัวที่</th><th>ชื่อคนเลื่อย</th><th>กะ</th><th>เลื่อยหมูได้ (ตัว)</th><th>หมายเหตุ</th></tr>
+  ${rs.map((r,i)=>`<tr><td>${i+1}</td><td>${r.date}</td><td>${esc(r.time)}</td><td>${esc(r.farm)}</td><td>${esc(r.pigNo)}</td><td>${esc(r.cutter)}</td><td>${esc(r.shift)}</td><td><b>${fmt(r.pigs)}</b></td><td>${esc(r.note)}</td></tr>`).join('')}
+  <tr><td colspan="7"><b>รวม</b></td><td><b>${fmt(sum(rs))}</b></td><td></td></tr></table></div>
+  <pre class="noprint">${esc(thaiReport())}</pre>
+  <button class="btn green noprint" onclick="shareLine()">${t('lineSend')}</button>
+  <div class="btnrow noprint"><button class="btn ghost" onclick="copyReport()">${t('copy')}</button>
+  <button class="btn ghost" onclick="downloadCsv()">${t('csv')}</button></div>
+  <button class="btn ghost noprint" onclick="window.print()">${t('print')}</button>
+ </div>`;
+}
+function shareText(txt){
+ if(window.AndroidBlade&&AndroidBlade.share){AndroidBlade.share(txt);return true}
+ return false;
+}
+function shareLine(){
+ const txt=thaiReport();
+ if(shareText(txt))return;
+ window.open('https://line.me/R/msg/text/?'+encodeURIComponent(txt),'_blank');
+}
+async function copyReport(){
+ try{await navigator.clipboard.writeText(thaiReport());toast(t('copied'))}
+ catch(e){toast('⚠️ Copy ไม่ได้')}
+}
+function downloadCsv(){
+ const rs=records.filter(r=>inMonth(r,reportMonth)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ const csv='﻿วันที่,เวลาเปลี่ยนใบเลื่อย,ฟาร์ม,ตัวที่,ชื่อคนเลื่อย,กะ,เลื่อยหมูได้(ตัว),หมายเหตุ\n'+
+  rs.map(r=>[r.date,r.time,r.farm,r.pigNo,'"'+String(r.cutter).replace(/"/g,'""')+'"',r.shift,r.pigs,'"'+String(r.note||'').replace(/"/g,'""')+'"'].join(',')).join('\n');
+ const name='blade-report-'+reportMonth+'.csv';
+ if(window.AndroidBlade&&AndroidBlade.saveFile){AndroidBlade.saveFile(name,csv);toast('⬇️ Downloads/'+name);return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+ a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+/* settings + account */
+let AUTH=load('blade_auth',null),syncState=AUTH?'idle':'off',syncTimer=null;
+function saveAuth(){if(AUTH)localStorage.setItem('blade_auth',JSON.stringify(AUTH));else localStorage.removeItem('blade_auth')}
+function cloudKey(){return 'blade_data_'+(AUTH&&AUTH.uid?AUTH.uid:'kyaw')}
+async function refreshToken(){if(!AUTH||!AUTH.refresh)return false;
+ try{const r=await fetch(SB_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:AUTH.refresh})});
+ const d=await r.json();if(!r.ok||!d.access_token)return false;AUTH.token=d.access_token;AUTH.refresh=d.refresh_token||AUTH.refresh;saveAuth();return true}catch(e){return false}}
+async function cloudFetch(path,opts){opts=opts||{};opts.headers=Object.assign({apikey:SB_KEY,Authorization:'Bearer '+AUTH.token},opts.headers||{});
+ let r=await fetch(SB_URL+path,opts);
+ if(r.status===401&&await refreshToken()){opts.headers.Authorization='Bearer '+AUTH.token;r=await fetch(SB_URL+path,opts)}return r}
+function mergeRemote(v){if(!v)return;
+ const del=new Set([...deleted,...(v.deleted||[])]);deleted=[...del];saveDeleted();
+ let remote=(v.records||[]).filter(r=>r&&r.id&&!del.has(r.id));
+ let local=records.filter(r=>!del.has(r.id));
+ if(remote.length&&local.length&&local.every(r=>r.sample))local=[];
+ const by={};local.forEach(r=>by[r.id]=r);
+ remote.forEach(r=>{if(!by[r.id]||(r.ts||0)>=(by[r.id].ts||0))by[r.id]=r});
+ records=Object.values(by);
+ if(v.cutters&&v.cutters.length){const cm={};cutters.forEach(c=>cm[c.id]=c);v.cutters.forEach(c=>cm[c.id]=c);cutters=Object.values(cm)}
+ localStorage.setItem('blade_records_v1',JSON.stringify(records));
+ localStorage.setItem('blade_cutters_v1',JSON.stringify(cutters));
+ renderAll();}
+async function cloudSync(manual){if(!AUTH)return;syncState='syncing';if(manual)renderSettings();
+ try{const gr=await cloudFetch('/rest/v1/app_config?select=value&key=eq.'+encodeURIComponent(cloudKey()));
+  if(gr.ok){const rows=await gr.json();if(rows.length&&rows[0].value)mergeRemote(rows[0].value)}
+  const payload={records:records.filter(r=>!r.sample),cutters,deleted,updatedAt:Date.now(),app:'blade-v1'};
+  const pr=await cloudFetch('/rest/v1/app_config?on_conflict=key',{method:'POST',
+   headers:{'Content-Type':'application/json',Prefer:'resolution=merge-duplicates'},
+   body:JSON.stringify({key:cloudKey(),value:payload})});
+  if(!pr.ok)throw new Error('HTTP '+pr.status);
+  syncState='ok';if(manual)toast('☁️ Sync OK');
+ }catch(e){syncState='fail';if(manual)toast('⚠️ Cloud ไม่ได้ — ข้อมูลปลอดภัยในเครื่องนี้')}
+ renderSettings();}
+function scheduleSync(){if(!AUTH)return;clearTimeout(syncTimer);syncTimer=setTimeout(()=>cloudSync(false),1500)}
+async function authAction(mode){
+ const email=(document.getElementById('authEmail').value||'').trim().toLowerCase();
+ const password=document.getElementById('authPass').value||'';
+ const msg=document.getElementById('authMsg');
+ if(!email||password.length<6){msg.textContent='⚠️ Gmail + password (≥6)';return}
+ msg.textContent='…';
+ try{const url=mode==='login'?SB_URL+'/auth/v1/token?grant_type=password':SB_URL+'/auth/v1/signup';
+  const r=await fetch(url,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+  const d=await r.json();if(!r.ok)throw new Error(d.error_description||d.msg||d.message||('HTTP '+r.status));
+  if(!d.access_token){msg.textContent='📧 Confirm email แล้วเข้าสู่ระบบอีกครั้ง';return}
+  AUTH={email,token:d.access_token,refresh:d.refresh_token||'',uid:(d.user&&d.user.id)||''};saveAuth();
+  toast('✅ '+email);renderSettings();await cloudSync(true);
+ }catch(e){msg.textContent='⚠️ '+e.message}}
+function logoutBlade(){AUTH=null;syncState='off';saveAuth();renderSettings()}
+function renderSettings(){
+ document.getElementById('tab-settings').innerHTML=`
+ <div class="card"><h3>${t('cutters')}</h3>
+  ${cutters.map(c=>`<div class="rec"><b>${esc(c.name)}</b> <span class="pill s">${esc(c.shift)}</span>
+   <div class="row" style="margin-top:8px"><input id="rn-${c.id}" value="${esc(c.name)}">
+   <select id="rs-${c.id}"><option ${c.shift==='กะ 1'?'selected':''}>กะ 1</option><option ${c.shift==='กะ 2'?'selected':''}>กะ 2</option></select></div>
+   <div style="display:flex;gap:8px;margin-top:8px">
+    <button class="iconbtn" onclick="renameCutter('${c.id}')">✏️ ${t('rename')}</button>
+    <button class="iconbtn" onclick="delCutter('${c.id}')">🗑️ ${t('del')}</button></div></div>`).join('')}
+  <label>${t('newName')}</label>
+  <div class="row"><input id="newCutter" placeholder="ชื่อคนเลื่อย">
+  <select id="newShift"><option>กะ 1</option><option>กะ 2</option></select></div>
+  <button class="btn sm" onclick="addCutter()">${t('addCutter')}</button></div>
+ <div class="card"><h3>${t('account')}</h3>
+  ${AUTH?`<p>✅ <b>${esc(AUTH.email)}</b> • ${syncState==='ok'?'☁️ Synced':syncState==='fail'?'⚠️ Sync pending':'☁️ Ready'}</p>
+   <div class="btnrow"><button class="btn sm" onclick="cloudSync(true)">${t('syncNow')}</button>
+   <button class="btn sm ghost" onclick="logoutBlade()">${t('logout')}</button></div>`
+  :`<label>Gmail</label><input id="authEmail" type="email" value="1999kzt999@gmail.com" autocomplete="email">
+   <label>Password</label><input id="authPass" type="password" autocomplete="current-password">
+   <div class="btnrow"><button class="btn sm" onclick="authAction('login')">${t('login')}</button>
+   <button class="btn sm ghost" onclick="authAction('signup')">${t('signup')}</button></div>
+   <div id="authMsg" class="note" style="margin-top:8px"></div>`}
+  <p class="note">မဝင်ထားလည်း မှတ်တမ်း ဒီဖုန်းထဲ မပျောက်ဘူး။ ဝင်ထားရင် ဖုန်းအသစ်မှာ Gmail တူတူနဲ့ ပြန်ဝင်ရုံနဲ့ ပြန်ရမယ်။ Password ဘယ်သူ့ကိုမှ မပို့ပါနဲ့။<br>
+  ไม่เข้าสู่ระบบข้อมูลก็ปลอดภัยในเครื่องนี้ เข้าสู่ระบบแล้วเปลี่ยนเครื่องใช้ Gmail เดิมกู้คืนได้</p></div>
+ <div class="card"><h3>🪚 Blade Report v1.0</h3>
+  <p class="note">🌐 Website: kyaw5064.github.io/worker-helper-web/blade.html<br>
+  📱 APK: blade-download.html (LINE ပို့ရန် link)</p></div>`;
+}
+function addCutter(){const name=document.getElementById('newCutter').value.trim();if(!name)return;
+ cutters.push({id:'c'+Date.now(),name,shift:document.getElementById('newShift').value});
+ saveCutters();renderSettings();renderEntry();toast('✅ '+name)}
+function renameCutter(id){const c=cutters.find(x=>x.id===id);if(!c)return;
+ const name=document.getElementById('rn-'+id).value.trim();const shift=document.getElementById('rs-'+id).value;
+ if(!name)return;const old=c.name;c.name=name;c.shift=shift;
+ records.forEach(r=>{if(r.cutter===old){r.cutter=name;r.shift=shift;r.ts=Date.now()}});
+ if(entry.cutter===old)entry.cutter=name;
+ saveCutters();saveRecords();renderAll();toast('✏️ '+name)}
+function delCutter(id){if(!confirm(t('confirmDel')))return;
+ cutters=cutters.filter(c=>c.id!==id);saveCutters();renderSettings();renderEntry()}
+/* nav */
+const TABS=[['dash','📊'],['entry','🪚'],['history','📋'],['report','📤'],['settings','⚙️']];
+function showTab(id){
+ TABS.forEach(([k])=>document.getElementById('tab-'+k).classList.toggle('on',k===id));
+ document.querySelectorAll('#bottomNav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===id));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderNav(){
+ document.getElementById('bottomNav').innerHTML=TABS.map(([k,icon])=>
+  `<button data-tab="${k}" onclick="showTab('${k}')"><i>${icon}</i>${t(k)}</button>`).join('');
+ const cur=document.querySelector('.tab.on');if(cur)showTab(cur.id.replace('tab-',''));
+}
+function setLang(l){lang=l;localStorage.setItem('blade_lang',l);renderAll()}
+function renderAll(){
+ document.getElementById('appTitle').textContent=t('title');
+ document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
+ renderNav();renderDash();renderEntry();renderHistory();renderReport();renderSettings();
+}
+renderAll();
+if(AUTH)setTimeout(()=>cloudSync(false),800);
+</script></body></html>
