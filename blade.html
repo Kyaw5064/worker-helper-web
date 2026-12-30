@@ -62,10 +62,45 @@ th{color:var(--mut);font-size:12.5px}
 #toast.show{opacity:1;transform:translateX(-50%)}
 .note{color:var(--mut);font-size:13px;line-height:1.7}
 pre{white-space:pre-wrap;background:#0d1628;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14.5px;line-height:1.75;font-family:inherit}
+
+/* v3 board-centered premium */
+header{background:linear-gradient(120deg,#ff4d8d,#a855f7 55%,#4f46e5);border-bottom:0;box-shadow:0 8px 28px rgba(168,85,247,.35)}
+header .sub{color:rgba(255,255,255,.88)}
+.langs button{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35);color:#fff}
+.langs button.on{background:#fff;color:#d6336c}
+.vpill{background:rgba(255,255,255,.28);border-radius:999px;padding:3px 11px;font-size:13px;font-weight:900;vertical-align:middle}
+.hero{background:linear-gradient(135deg,#ff4d8d,#a855f7 55%,#4f46e5);border:0;border-radius:26px;padding:22px 18px;text-align:center;color:#fff;box-shadow:0 16px 40px rgba(168,85,247,.4);position:relative;overflow:hidden}
+.hero:before{content:"🪚";position:absolute;right:-8px;top:-18px;font-size:110px;opacity:.16;transform:rotate(18deg)}
+.hero .hlabel{font-size:15px;font-weight:800;opacity:.92}
+.hero .hbig{font-size:64px;font-weight:950;line-height:1.05;text-shadow:0 4px 18px rgba(0,0,0,.25)}
+.hero .hsub{font-size:15px;font-weight:800}
+.hero .hpill{display:inline-block;background:rgba(255,255,255,.24);border-radius:999px;padding:6px 16px;margin-top:10px;font-weight:900;font-size:15px}
+.hero .up{color:#7CFFB2}.hero .down{color:#FFD1DC}.hero .flat{color:#fff}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
+.bcard{background:linear-gradient(165deg,#1c2a4a,#131f38);border:1px solid var(--line);border-radius:20px;padding:16px 8px 13px;text-align:center;box-shadow:0 10px 24px rgba(0,0,0,.32);animation:rise .5s ease both}
+.bcard:nth-child(2){animation-delay:.06s}.bcard:nth-child(3){animation-delay:.12s}
+.bcard:nth-child(4){animation-delay:.18s}.bcard:nth-child(5){animation-delay:.24s}.bcard:nth-child(6){animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.96)}}
+.bcard b{font-size:30px;display:block;line-height:1.15}
+.bcard .ic{font-size:20px;display:block;margin:2px 0}
+.bcard span{color:var(--mut);font-size:12.5px;font-weight:700;line-height:1.45;display:block}
+.bcard .num{background:linear-gradient(120deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bcard.pink .num{background:linear-gradient(120deg,#ff6ba9,#a855f7);-webkit-background-clip:text;background-clip:text}
+.bcard.green .num{background:linear-gradient(120deg,#2ee59d,#4da3ff);-webkit-background-clip:text;background-clip:text}
+.bcard.red .num{background:linear-gradient(120deg,#ff5d73,#ffb020);-webkit-background-clip:text;background-clip:text}
+.brokenBtn{display:block;width:100%;border:0;border-radius:20px;padding:19px;font-size:20px;font-weight:950;color:#fff;background:linear-gradient(120deg,#ff3355,#ff6b35);cursor:pointer;margin:0 0 14px;box-shadow:0 12px 30px rgba(255,51,85,.4);animation:pulse 2.2s ease-in-out infinite;font-family:inherit}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.018);box-shadow:0 14px 38px rgba(255,51,85,.55)}}
+.brokenBtn:active{transform:scale(.97)}
+.brokenCard{border:1.5px solid rgba(255,93,115,.55);background:linear-gradient(165deg,#2b1830,#181a33)}
+.chip.big{padding:14px 22px;font-size:18px}
+.chip.onred{background:linear-gradient(120deg,#ff3355,#ff6b35);color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(255,51,85,.4)}
+.pill.broken{background:rgba(255,51,85,.2);color:#ffb3c0}
+.bar i{width:0}
+nav button.on{background:linear-gradient(120deg,rgba(255,77,141,.25),rgba(168,85,247,.25));color:#ff8fbf}
 @media print{body{background:#fff;color:#000;padding:0}header,nav,.noprint{display:none!important}.tab{display:none!important}#tab-report{display:block!important}.card{box-shadow:none;border:1px solid #999;background:#fff;color:#000}pre{background:#fff;color:#000;border:1px solid #999}th,td{border-color:#bbb}th{color:#333}}
 </style></head><body>
 <header>
-<h1><span class="saw">🪚</span> <span id="appTitle">လွှ Blade Report</span></h1>
+<h1><span class="saw">🪚</span> <span id="appTitle">လွှ Blade Report</span> <span class="vpill">v3.0</span></h1>
 <div class="sub" id="appSub">รายงานการเช็คจำนวนการใช้ใบเลื่อยประจำเดือน</div>
 <div class="langs">
 <button data-lang="my" onclick="setLang('my')">🇲🇲</button>
@@ -139,7 +174,19 @@ copy:{my:'📋 ကူးယူရန်',th:'📋 คัดลอก',en:'📋 C
 csv:{my:'⬇️ CSV ထုတ်ရန်',th:'⬇️ ดาวน์โหลด CSV',en:'⬇️ Download CSV'},
 print:{my:'🖨️ ပုံနှိပ်ရန် (လူကြီးပေး)',th:'🖨️ พิมพ์ (ให้หัวหน้า)',en:'🖨️ Print (for bosses)'},
 total:{my:'စုစုပေါင်း',th:'รวม',en:'Total'},pigsUnit:{my:'ကောင်',th:'ตัว',en:'pigs'},
-bladesUnit:{my:'ချောင်း',th:'ใบ',en:'blades'}
+bladesUnit:{my:'ချောင်း',th:'ใบ',en:'blades'},
+broken:{my:'လွှကျိုး',th:'ใบเลื่อยหัก',en:'Broken blade'},
+brokenToday:{my:'ဒီနေ့ လွှကျိုး',th:'ใบหักวันนี้',en:'Broken today'},
+brokenMonth:{my:'ဒီလ လွှကျိုး',th:'ใบหักเดือนนี้',en:'Broken this month'},
+brokenRate:{my:'ကျိုးနှုန်း',th:'อัตราหัก',en:'Broken rate'},
+brokenQuick:{my:'💥 လွှကျိုးပြီ — တစ်ချက်နှိပ် မှတ်မယ်',th:'💥 ใบเลื่อยหัก — แตะเดียวบันทึก',en:'💥 Blade broke — one-tap record'},
+brokenSave:{my:'💥 လွှကျိုး သိမ်းမယ် (တစ်ချက်နှိပ်)',th:'💥 บันทึกใบหัก (แตะเดียว)',en:'💥 Save broken blade (one tap)'},
+brokenSaved:{my:'💥 လွှကျိုး သိမ်းပြီးပြီ',th:'💥 บันทึกใบหักแล้ว',en:'💥 Broken blade saved'},
+brokenPigs:{my:'ကျိုးချိန် ရပြီးအကောင် (မထည့်လည်းရ)',th:'หมูที่ได้ตอนหัก (ไม่บังคับ)',en:'Pigs done when broke (optional)'},
+brokenByCutter:{my:'💥 လွှကျိုး လူအလိုက် (ဒီလ)',th:'💥 ใบหักตามคน (เดือนนี้)',en:'💥 Broken by cutter (this month)'},
+brokenByShift:{my:'💥 လွှကျိုး အလှည့်အလိုက် (ဒီလ)',th:'💥 ใบหักตามกะ (เดือนนี้)',en:'💥 Broken by shift (this month)'},
+bestCutter:{my:'အကောင်းဆုံး လွှသမား (ဒီလ)',th:'คนเลื่อยดีสุด (เดือนนี้)',en:'Best cutter (this month)'},
+autoFilled:{my:'နောက်ဆုံးသုံးထားသူ အလိုအလျောက် ဖြည့်ထားတယ် — ပြောင်းချင်ရင် နှိပ်ပါ',th:'เติมคนล่าสุดอัตโนมัติ — แตะเพื่อเปลี่ยน',en:'Last used auto-filled — tap to change'}
 };
 function t(k){return (L[k]&&L[k][lang])||k}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -154,6 +201,9 @@ function load(k,f){try{return JSON.parse(localStorage.getItem(k)||JSON.stringify
 let records=load('blade_records_v1',null);
 let cutters=load('blade_cutters_v1',null);
 let deleted=load('blade_deleted_v1',[]);
+let broken=load('blade_broken_v1',[]);
+let deletedBroken=load('blade_deleted_broken_v1',[]);
+let lastSel=load('blade_last_v1',{});
 if(!cutters){cutters=[{id:'c1',name:'กะ 1 — คนที่ 1',shift:'กะ 1'},{id:'c2',name:'กะ 2 — คนที่ 1',shift:'กะ 2'}];saveCutters()}
 if(!records){
  records=[
@@ -166,6 +216,9 @@ if(!records){
 function saveRecords(){localStorage.setItem('blade_records_v1',JSON.stringify(records));scheduleSync()}
 function saveCutters(){localStorage.setItem('blade_cutters_v1',JSON.stringify(cutters));scheduleSync()}
 function saveDeleted(){localStorage.setItem('blade_deleted_v1',JSON.stringify(deleted))}
+function saveBroken(){localStorage.setItem('blade_broken_v1',JSON.stringify(broken));scheduleSync()}
+function saveDeletedBroken(){localStorage.setItem('blade_deleted_broken_v1',JSON.stringify(deletedBroken))}
+function saveLast(){localStorage.setItem('blade_last_v1',JSON.stringify(lastSel))}
 /* stats */
 function sum(rs){return rs.reduce((a,r)=>a+(+r.pigs||0),0)}
 function avg(rs){return rs.length?sum(rs)/rs.length:0}
@@ -181,56 +234,125 @@ function group(rs,key){const m={};rs.forEach(r=>{const k=r[key]||'-';(m[k]=m[k]|
 function bars(groups,gold){
  if(!groups.length)return `<p class="note">${t('noData')}</p>`;
  const max=Math.max(...groups.map(g=>g.total),1);
- return groups.map(g=>`<div class="bar-row"><span>${esc(g.k)}</span><div class="bar ${gold?'gold':''}"><i style="width:${Math.round(g.total/max*100)}%"></i></div><b>${fmt(g.total)}</b></div>
+ return groups.map(g=>`<div class="bar-row"><span>${esc(g.k)}</span><div class="bar ${gold?'gold':''}"><i data-w="${Math.round(g.total/max*100)}"></i></div><b>${fmt(g.total)}</b></div>
  <div class="note" style="margin:-4px 0 6px 102px">${g.n} ${t('bladesUnit')} • ${t('avgBlade')} ${fmt1(g.avg)}</div>`).join('');
 }
+function animateBoard(){
+ document.querySelectorAll('#tab-dash .bar i[data-w]').forEach(el=>{requestAnimationFrame(()=>{el.style.width=el.dataset.w+'%'})});
+ document.querySelectorAll('#tab-dash [data-count]').forEach(el=>{
+  const target=parseFloat(el.dataset.count)||0,dec=el.dataset.dec==='1';
+  const t0=performance.now(),dur=800;
+  function step(now){const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3),v=target*e;
+   el.textContent=dec?fmt1(v):fmt(v);if(p<1)requestAnimationFrame(step)}
+  requestAnimationFrame(step)});
+}
+function brokenIn(list){return list}
+function brokenRate(bladesUsed,brokenN){const tot=bladesUsed+brokenN;return tot?brokenN/tot*100:0}
 /* render dash */
 function renderDash(){
  const today=todayStr(),yday=addDays(today,-1),month=today.slice(0,7);
  const prevD=new Date(today+'T12:00:00');prevD.setMonth(prevD.getMonth()-1);const prevMonth=todayStr(prevD).slice(0,7);
  const td=records.filter(r=>r.date===today),yd=records.filter(r=>r.date===yday);
  const mo=records.filter(r=>inMonth(r,month)),pm=records.filter(r=>inMonth(r,prevMonth));
+ const bTd=broken.filter(r=>r.date===today),bMo=broken.filter(r=>inMonth(r,month));
  const last7=[];for(let i=1;i<=7;i++)last7.push(sum(records.filter(r=>r.date===addDays(today,-i))));
  const avg7=last7.reduce((a,b)=>a+b,0)/7;
  const leaders=group(mo,'cutter');
  const medals=['🥇','🥈','🥉'];
  const sorted=[...records].sort((a,b)=>b.pigs-a.pigs);
  const best=sorted[0],worst=sorted[sorted.length-1];
+ const bestCutter=leaders[0];
  const days=[];for(let i=13;i>=0;i--){const d=addDays(today,-i);days.push({d,total:sum(records.filter(r=>r.date===d))})}
+ const brokenByC=group(bMo.map(r=>({...r,pigs:1})),'cutter');
+ const brokenByS=group(bMo.map(r=>({...r,pigs:1})),'shift');
  document.getElementById('tab-dash').innerHTML=`
- <div class="card"><h3>📊 ${t('today')} — ${today}</h3>
-  <div class="grid">
-   <div class="stat"><b class="big">${fmt(sum(td))}</b><span>${t('pigsUnit')}</span></div>
-   <div class="stat"><b>${td.length}</b><span>${t('bladesToday')}</span></div>
-   <div class="stat"><b>${fmt1(avg(td))}</b><span>${t('avgBlade')}</span></div>
-   <div class="stat"><b>${fmt(sum(mo))}</b><span>${t('monthPigs')} (${month})</span></div>
-  </div>
-  <p style="font-size:16px;line-height:2">
-   ${t('vsYday')} (${fmt(sum(yd))}): ${cmpHtml(sum(td),sum(yd))}<br>
+ <div class="card hero">
+  <div class="hlabel">📊 ${t('today')} — ${today}</div>
+  <div class="hbig" data-count="${sum(td)}">0</div>
+  <div class="hsub">🐷 ${t('pigsUnit')} • 🪚 ${td.length} ${t('bladesUnit')} • ${t('avgBlade')} ${fmt1(avg(td))}</div>
+  <div class="hpill">${t('vsYday')} (${fmt(sum(yd))}): ${cmpHtml(sum(td),sum(yd))}</div>
+ </div>
+ <button class="brokenBtn" onclick="goBroken()">${t('brokenQuick')}</button>
+ <div class="board">
+  <div class="bcard pink"><b class="num" data-count="${sum(td)}">0</b><span class="ic">🐷</span><span>${t('today')}</span></div>
+  <div class="bcard"><b class="num" data-count="${td.length}">0</b><span class="ic">🪚</span><span>${t('bladesToday')}</span></div>
+  <div class="bcard red"><b class="num" data-count="${bTd.length}">0</b><span class="ic">💥</span><span>${t('brokenToday')}</span></div>
+  <div class="bcard green"><b class="num" data-count="${avg(td)}" data-dec="1">0</b><span class="ic">📏</span><span>${t('avgBlade')}</span></div>
+  <div class="bcard pink"><b class="num" data-count="${sum(mo)}">0</b><span class="ic">📅</span><span>${t('monthPigs')} (${month})</span></div>
+  <div class="bcard red"><b class="num" data-count="${brokenRate(mo.length,bMo.length)}" data-dec="1">0</b><span class="ic">💥%</span><span>${t('brokenRate')} (${bMo.length}/${mo.length+bMo.length})</span></div>
+ </div>
+ <div class="card"><h3>👑 ${t('bestCutter')}</h3>
+  ${bestCutter?`<div class="stat"><b style="font-size:24px">🥇 ${esc(bestCutter.k)}</b><span>${fmt(bestCutter.total)} ${t('pigsUnit')} • ${bestCutter.n} ${t('bladesUnit')} • ${t('avgBlade')} ${fmt1(bestCutter.avg)}</span></div>`:`<p class="note">${t('noData')}</p>`}
+  <p style="font-size:16px;line-height:2;margin:12px 0 0">
    ${t('vsAvg')} (${fmt(avg7)}): ${cmpHtml(sum(td),avg7)}<br>
-   ${t('avgBlade')} ${t('vsYday')}: ${cmpHtml(Math.round(avg(td)),Math.round(avg(yd)))}
+   ${t('avgBlade')} ${t('vsYday')}: ${cmpHtml(Math.round(avg(td)),Math.round(avg(yd)))}<br>
+   💥 ${t('brokenMonth')}: <b>${bMo.length}</b> • ${t('brokenRate')} <b>${fmt1(brokenRate(mo.length,bMo.length))}%</b>
   </p></div>
  <div class="card"><h3>${t('leader')}</h3>
-  ${leaders.length?`<table><tr><th>#</th><th>${t('cutter')}</th><th>${t('total')}</th><th>${t('bladesUnit')}</th><th>${t('avgBlade')}</th></tr>
-  ${leaders.map((g,i)=>`<tr><td class="medal">${medals[i]||(i+1)}</td><td><b>${esc(g.k)}</b></td><td><b>${fmt(g.total)}</b></td><td>${g.n}</td><td>${fmt1(g.avg)}</td></tr>`).join('')}</table>`:bars(leaders,true)}
+  ${leaders.length?`<table><tr><th>#</th><th>${t('cutter')}</th><th>${t('total')}</th><th>${t('bladesUnit')}</th><th>${t('avgBlade')}</th><th>💥</th></tr>
+  ${leaders.map((g,i)=>`<tr><td class="medal">${medals[i]||(i+1)}</td><td><b>${esc(g.k)}</b></td><td><b>${fmt(g.total)}</b></td><td>${g.n}</td><td>${fmt1(g.avg)}</td><td><b style="color:var(--red)">${bMo.filter(r=>r.cutter===g.k).length}</b></td></tr>`).join('')}</table>`:bars(leaders,true)}
   ${bars(leaders,true)}</div>
  <div class="grid" style="grid-template-columns:1fr 1fr">
   <div class="card"><h3>${t('best')}</h3>${best?`<div class="stat"><b>${fmt(best.pigs)}</b><span>${esc(best.cutter)} • ${esc(best.farm)} • ${best.date}</span></div>`:'—'}</div>
   <div class="card"><h3>${t('worst')}</h3>${worst?`<div class="stat"><b>${fmt(worst.pigs)}</b><span>${esc(worst.cutter)} • ${esc(worst.farm)} • ${worst.date}</span></div>`:'—'}</div>
  </div>
+ <div class="card brokenCard"><h3>${t('brokenByCutter')}</h3>${bars(brokenByC)}
+  <h3 style="margin-top:14px">${t('brokenByShift')}</h3>${bars(brokenByS,true)}</div>
  <div class="card"><h3>${t('byFarm')}</h3>${bars(group(mo,'farm'))}</div>
  <div class="card"><h3>${t('byShift')}</h3>${bars(group(mo,'shift'),true)}</div>
  <div class="card"><h3>${t('last14')}</h3>${bars(days.map(d=>({k:d.d.slice(5),total:d.total,n:records.filter(r=>r.date===d.d).length,avg:avg(records.filter(r=>r.date===d.d))})))}</div>
  <div class="card"><h3>${t('monthCmp')}</h3>
-  <p style="font-size:16px;line-height:2">${month}: <b>${fmt(sum(mo))}</b> ${t('pigsUnit')} / ${mo.length} ${t('bladesUnit')} / ${t('avgBlade')} ${fmt1(avg(mo))}<br>
-  ${prevMonth}: <b>${fmt(sum(pm))}</b> ${t('pigsUnit')} / ${pm.length} ${t('bladesUnit')} / ${t('avgBlade')} ${fmt1(avg(pm))}<br>
+  <p style="font-size:16px;line-height:2">${month}: <b>${fmt(sum(mo))}</b> ${t('pigsUnit')} / ${mo.length} ${t('bladesUnit')} / ${t('avgBlade')} ${fmt1(avg(mo))} / 💥 ${bMo.length}<br>
+  ${prevMonth}: <b>${fmt(sum(pm))}</b> ${t('pigsUnit')} / ${pm.length} ${t('bladesUnit')} / ${t('avgBlade')} ${fmt1(avg(pm))} / 💥 ${broken.filter(r=>inMonth(r,prevMonth)).length}<br>
   ${cmpHtml(sum(mo),sum(pm))}</p></div>`;
+ animateBoard();
 }
 /* entry */
-let entry={farm:'F1',cutter:'',shift:'กะ 1',editId:null};
+let entry={farm:lastSel.farm||'F1',cutter:lastSel.cutter||'',shift:lastSel.shift||'กะ 1',editId:null};
+let brokenSel={farm:lastSel.farm||'F1',cutter:lastSel.cutter||'',shift:lastSel.shift||'กะ 1'};
+function goBroken(){
+ brokenSel={farm:lastSel.farm||entry.farm||'F1',cutter:lastSel.cutter||entry.cutter||(cutters[0]&&cutters[0].name)||'',shift:lastSel.shift||entry.shift||'กะ 1'};
+ showTab('entry');renderEntry();
+ setTimeout(()=>{const e=document.getElementById('brokenCard');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},80);
+}
+function pickBrokenShift(sh){brokenSel.shift=sh;
+ const c=cutters.find(x=>x.shift===sh);if(c&&(!brokenSel.cutter||cutters.find(x=>x.name===brokenSel.cutter&&x.shift!==sh)))brokenSel.cutter=c.name;
+ renderEntryKeep()}
+function pickBrokenCutter(name,shift){brokenSel.cutter=name;brokenSel.shift=shift||brokenSel.shift;renderEntryKeep()}
+function pickBrokenFarm(f){brokenSel.farm=f;renderEntryKeep()}
+function saveBrokenEvent(){
+ if(!brokenSel.cutter){toast(t('fillAll'));return}
+ const pigsEl=document.getElementById('bPigs');
+ const rec={id:'b'+Date.now(),date:todayStr(),time:nowTime(),farm:brokenSel.farm||'F1',
+  cutter:brokenSel.cutter,shift:brokenSel.shift,pigs:pigsEl?parseInt(pigsEl.value,10)||0:0,
+  note:'ใบเลื่อยหัก',ts:Date.now(),broken:true};
+ broken.push(rec);
+ lastSel={farm:rec.farm,cutter:rec.cutter,shift:rec.shift};saveLast();
+ entry.farm=rec.farm;entry.cutter=rec.cutter;entry.shift=rec.shift;
+ saveBroken();toast(t('brokenSaved')+` — ${rec.shift} • ${rec.cutter} • ${rec.time}`);
+ if(navigator.vibrate)navigator.vibrate([80,40,80]);
+ renderAll();showTab('dash');
+}
+function delBroken(id){if(!confirm(t('confirmDel')))return;
+ broken=broken.filter(r=>r.id!==id);deletedBroken.push(id);saveDeletedBroken();saveBroken();
+ renderAll();toast('🗑️ '+t('del'))}
 function renderEntry(){
  const farms=['F1','F2','F3','F4','F5','F6'];
+ const farmsB=['F1','F2','F3','F4','F5','F6'];
  document.getElementById('tab-entry').innerHTML=`
+ <div class="card brokenCard" id="brokenCard"><h3>💥 ${t('broken')} — ใบเลื่อยหัก</h3>
+  <p class="note">${t('autoFilled')}</p>
+  <label>${t('shift')} (กะ)</label>
+  <div class="chips">${['กะ 1','กะ 2'].map(sh=>`<button class="chip big ${brokenSel.shift===sh?'onred':''}" onclick="pickBrokenShift('${sh}')">${sh}</button>`).join('')}</div>
+  <label>${t('cutter')} (ชื่อคนเลื่อย)</label>
+  <div class="chips">${cutters.map(c=>`<button class="chip big ${brokenSel.cutter===c.name?'onred':''}" onclick="pickBrokenCutter('${esc(c.name).replace(/'/g,"\'")}','${esc(c.shift)}')">${esc(c.name)}</button>`).join('')}</div>
+  <label>${t('farm')} (ฟาร์ม)</label>
+  <div class="chips">${farmsB.map(f=>`<button class="chip ${brokenSel.farm===f?'onred':''}" onclick="pickBrokenFarm('${f}')">${f}</button>`).join('')}</div>
+  <label>${t('brokenPigs')}</label>
+  <input id="bPigs" type="number" inputmode="numeric" min="0" placeholder="0" style="text-align:center;font-size:22px;font-weight:900">
+  <button class="brokenBtn" style="margin:16px 0 2px" onclick="saveBrokenEvent()">${t('brokenSave')}</button>
+  <p class="note" style="text-align:center">🕐 ${todayStr()} ${nowTime()} • ${esc(brokenSel.shift)} • ${esc(brokenSel.cutter||'-')} • ${esc(brokenSel.farm)}</p>
+ </div>
  <div class="card"><h3>🪚 ${entry.editId?t('edit'):t('entry')} — รายงานการใช้ใบเลื่อย</h3>
   <div class="row">
    <div><label>${t('date')} (วันที่)</label><input type="date" id="fDate" value="${todayStr()}"></div>
@@ -255,13 +377,14 @@ function renderEntry(){
  </div>`;
 }
 function renderEntryKeep(){
- const v={d:document.getElementById('fDate').value,tm:document.getElementById('fTime').value,pn:document.getElementById('fPigNo').value,pg:document.getElementById('fPigs').value,nt:document.getElementById('fNote').value};
+ const g=id=>{const e=document.getElementById(id);return e?e.value:''};
+ const v={d:g('fDate'),tm:g('fTime'),pn:g('fPigNo'),pg:g('fPigs'),nt:g('fNote'),bp:g('bPigs')};
  renderEntry();
- document.getElementById('fDate').value=v.d;document.getElementById('fTime').value=v.tm;
- document.getElementById('fPigNo').value=v.pn;document.getElementById('fPigs').value=v.pg;document.getElementById('fNote').value=v.nt;
+ const set=(id,val)=>{const e=document.getElementById(id);if(e&&val!=='')e.value=val};
+ set('fDate',v.d);set('fTime',v.tm);set('fPigNo',v.pn);set('fPigs',v.pg);set('fNote',v.nt);set('bPigs',v.bp);
 }
-function pickFarm(f){entry.farm=f;renderEntryKeep();document.getElementById('fPigNo').focus()}
-function pickCutter(name,shift){entry.cutter=name;entry.shift=shift||entry.shift;renderEntryKeep();document.getElementById('fPigs').focus()}
+function pickFarm(f){entry.farm=f;brokenSel.farm=f;renderEntryKeep();document.getElementById('fPigNo').focus()}
+function pickCutter(name,shift){entry.cutter=name;entry.shift=shift||entry.shift;brokenSel.cutter=name;brokenSel.shift=entry.shift;renderEntryKeep();document.getElementById('fPigs').focus()}
 function saveEntry(){
  const pigs=parseInt(document.getElementById('fPigs').value,10);
  if(!entry.farm||!entry.cutter||!(pigs>0)){toast(t('fillAll'));return}
@@ -271,6 +394,7 @@ function saveEntry(){
   pigs,note:document.getElementById('fNote').value.trim(),ts:Date.now()};
  if(entry.editId){records=records.map(r=>r.id===entry.editId?rec:r);entry.editId=null}
  else records.push(rec);
+ lastSel={farm:rec.farm,cutter:rec.cutter,shift:rec.shift};saveLast();brokenSel={farm:rec.farm,cutter:rec.cutter,shift:rec.shift};
  saveRecords();toast(t('saved')+` — ${rec.farm} • ${fmt(pigs)} ${t('pigsUnit')}`);
  renderEntry();renderDash();renderHistory();renderReport();
  setTimeout(()=>{const e=document.getElementById('fPigNo');if(e)e.focus()},60);
@@ -288,7 +412,9 @@ function renderHistory(){
   <div class="row"><div><label>${t('from')}</label><input type="date" value="${hist.from}" onchange="hist.from=this.value;renderHistory()"></div>
   <div><label>${t('to')}</label><input type="date" value="${hist.to}" onchange="hist.to=this.value;renderHistory()"></div></div>
   ${records.some(r=>r.sample)?`<button class="btn ghost sm" onclick="delSamples()">🗑️ ${t('delSamples')}</button>`:''}
-  <div id="histList" style="margin-top:14px">${histListHtml(rs)}</div></div>`;
+  <div id="histList" style="margin-top:14px">${histListHtml(rs)}</div>
+  <h3 style="margin-top:20px">💥 ${t('broken')} — ${brokenFiltered().length}</h3>
+  <div id="brokenHistList">${brokenHistHtml()}</div></div>`;
 }
 function histListHtml(rs){
  if(!rs.length)return `<p class="note">${t('noData')}</p>`;
@@ -298,12 +424,27 @@ function histListHtml(rs){
   <div style="margin-top:8px;display:flex;gap:8px"><button class="iconbtn" onclick="editRec('${r.id}')">✏️ ${t('edit')}</button>
   <button class="iconbtn" onclick="delRec('${r.id}')">🗑️ ${t('del')}</button></div></div>`).join('');
 }
+function brokenFiltered(){
+ let rs=[...broken].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+ if(hist.q){const q=hist.q.toLowerCase();rs=rs.filter(r=>(r.cutter+r.farm+r.date+r.shift).toLowerCase().includes(q))}
+ if(hist.from)rs=rs.filter(r=>r.date>=hist.from);
+ if(hist.to)rs=rs.filter(r=>r.date<=hist.to);
+ return rs;
+}
+function brokenHistHtml(){
+ const rs=brokenFiltered();
+ if(!rs.length)return `<p class="note">💥 ${t('noData')}</p>`;
+ return rs.map(r=>`<div class="rec" style="border-color:rgba(255,93,115,.5)"><b>💥 ${r.date} ${esc(r.time)}</b> <span class="pill">${esc(r.farm)}</span> <span class="pill s">${esc(r.shift)}</span> <span class="pill broken">${t('broken')}</span>
+  <div class="meta">👷 ${esc(r.cutter)}${r.pigs?' • 🐷 '+fmt(r.pigs)+' '+t('pigsUnit'):''}</div>
+  <div style="margin-top:8px"><button class="iconbtn" onclick="delBroken('${r.id}')">🗑️ ${t('del')}</button></div></div>`).join('');
+}
 function renderHistoryList(){
  let rs=[...records].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
  if(hist.q){const q=hist.q.toLowerCase();rs=rs.filter(r=>(r.cutter+r.farm+r.date+r.pigNo+r.note).toLowerCase().includes(q))}
  if(hist.from)rs=rs.filter(r=>r.date>=hist.from);
  if(hist.to)rs=rs.filter(r=>r.date<=hist.to);
  document.getElementById('histList').innerHTML=histListHtml(rs);
+ const bh=document.getElementById('brokenHistList');if(bh)bh.innerHTML=brokenHistHtml();
 }
 function editRec(id){const r=records.find(x=>x.id===id);if(!r)return;
  entry={farm:r.farm,cutter:r.cutter,shift:r.shift,editId:id};showTab('entry');renderEntry();
@@ -320,11 +461,17 @@ let reportMonth=todayStr().slice(0,7);
 function thaiReport(){
  const rs=records.filter(r=>inMonth(r,reportMonth)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
  const byC=group(rs,'cutter'),byF=group(rs,'farm');
+ const brs=broken.filter(r=>inMonth(r,reportMonth)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ const byBC=group(brs.map(r=>({...r,pigs:1})),'cutter'),byBS=group(brs.map(r=>({...r,pigs:1})),'shift');
  let s=`🪚 รายงานการเช็คจำนวนการใช้ใบเลื่อยประจำเดือน ${reportMonth}\n`;
- s+=`รวมหมู ${fmt(sum(rs))} ตัว • ใบเลื่อย ${rs.length} ใบ • เฉลี่ย ${fmt1(avg(rs))} ตัว/ใบ\n\n`;
+ s+=`รวมหมู ${fmt(sum(rs))} ตัว • ใบเลื่อย ${rs.length} ใบ • เฉลี่ย ${fmt1(avg(rs))} ตัว/ใบ\n`;
+ s+=`💥 ใบเลื่อยหัก ${brs.length} ใบ • อัตราหัก ${fmt1(brokenRate(rs.length,brs.length))}%\n\n`;
+ if(brs.length){s+=`💥 ใบหักตามคน: `+byBC.map(g=>`${g.k} ${g.n} ใบ`).join(' • ')+`\n`;
+ s+=`💥 ใบหักตามกะ: `+byBS.map(g=>`${g.k} ${g.n} ใบ`).join(' • ')+`\n\n`;}
  s+=`👷 ตามคนเลื่อย:\n`+byC.map((g,i)=>`${i+1}. ${g.k} — ${fmt(g.total)} ตัว (${g.n} ใบ, เฉลี่ย ${fmt1(g.avg)}/ใบ)`).join('\n');
  s+=`\n\n🏭 ตามฟาร์ม:\n`+byF.map(g=>`${g.k} — ${fmt(g.total)} ตัว (${g.n} ใบ, เฉลี่ย ${fmt1(g.avg)}/ใบ)`).join('\n');
  s+=`\n\n📋 รายการ:\n`+rs.map((r,i)=>`${i+1}. ${r.date} ${r.time} ${r.farm} ตัวที่ ${r.pigNo||'-'} ${r.cutter} (${r.shift}) — ${fmt(r.pigs)} ตัว${r.note?' '+r.note:''}`).join('\n');
+ if(brs.length)s+=`\n\n💥 รายการใบเลื่อยหัก:\n`+brs.map((r,i)=>`${i+1}. ${r.date} ${r.time} ${r.farm} ${r.cutter} (${r.shift})${r.pigs?' — '+fmt(r.pigs)+' ตัว':''}`).join('\n');
  return s;
 }
 function renderReport(){
@@ -334,10 +481,14 @@ function renderReport(){
   <label class="noprint">${t('reportMonth')}</label>
   <input class="noprint" type="month" value="${reportMonth}" onchange="reportMonth=this.value;renderReport()">
   <h3 style="text-align:center;margin-top:16px">รายงานการเช็คจำนวนการใช้ใบเลื่อยประจำเดือน ${reportMonth}</h3>
-  <p style="text-align:center" class="note">${t('total')} <b>${fmt(sum(rs))}</b> ${t('pigsUnit')} • ${rs.length} ${t('bladesUnit')} • ${t('avgBlade')} <b>${fmt1(avg(rs))}</b></p>
+  <p style="text-align:center" class="note">${t('total')} <b>${fmt(sum(rs))}</b> ${t('pigsUnit')} • ${rs.length} ${t('bladesUnit')} • ${t('avgBlade')} <b>${fmt1(avg(rs))}</b> • 💥 ${t('broken')} <b>${broken.filter(r=>inMonth(r,reportMonth)).length}</b> (${fmt1(brokenRate(rs.length,broken.filter(r=>inMonth(r,reportMonth)).length))}%)</p>
   <div style="overflow-x:auto"><table><tr><th>ลำดับ</th><th>วันที่</th><th>เวลาเปลี่ยนใบเลื่อย</th><th>ฟาร์ม</th><th>ตัวที่</th><th>ชื่อคนเลื่อย</th><th>กะ</th><th>เลื่อยหมูได้ (ตัว)</th><th>หมายเหตุ</th></tr>
   ${rs.map((r,i)=>`<tr><td>${i+1}</td><td>${r.date}</td><td>${esc(r.time)}</td><td>${esc(r.farm)}</td><td>${esc(r.pigNo)}</td><td>${esc(r.cutter)}</td><td>${esc(r.shift)}</td><td><b>${fmt(r.pigs)}</b></td><td>${esc(r.note)}</td></tr>`).join('')}
   <tr><td colspan="7"><b>รวม</b></td><td><b>${fmt(sum(rs))}</b></td><td></td></tr></table></div>
+  ${broken.filter(r=>inMonth(r,reportMonth)).length?`<h3 style="margin-top:18px">💥 รายการใบเลื่อยหัก (${broken.filter(r=>inMonth(r,reportMonth)).length})</h3>
+  <div style="overflow-x:auto"><table><tr><th>ลำดับ</th><th>วันที่</th><th>เวลา</th><th>ฟาร์ม</th><th>ชื่อคนเลื่อย</th><th>กะ</th><th>หมูที่ได้ (ตัว)</th></tr>
+  ${broken.filter(r=>inMonth(r,reportMonth)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map((r,i)=>`<tr><td>${i+1}</td><td>${r.date}</td><td>${esc(r.time)}</td><td>${esc(r.farm)}</td><td>${esc(r.cutter)}</td><td>${esc(r.shift)}</td><td>${r.pigs?fmt(r.pigs):'-'}</td></tr>`).join('')}
+  </table></div>`:''}
   <pre class="noprint">${esc(thaiReport())}</pre>
   <button class="btn green noprint" onclick="shareLine()">${t('lineSend')}</button>
   <div class="btnrow noprint"><button class="btn ghost" onclick="copyReport()">${t('copy')}</button>
@@ -361,7 +512,10 @@ async function copyReport(){
 function downloadCsv(){
  const rs=records.filter(r=>inMonth(r,reportMonth)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
  const csv='﻿วันที่,เวลาเปลี่ยนใบเลื่อย,ฟาร์ม,ตัวที่,ชื่อคนเลื่อย,กะ,เลื่อยหมูได้(ตัว),หมายเหตุ\n'+
-  rs.map(r=>[r.date,r.time,r.farm,r.pigNo,'"'+String(r.cutter).replace(/"/g,'""')+'"',r.shift,r.pigs,'"'+String(r.note||'').replace(/"/g,'""')+'"'].join(',')).join('\n');
+  rs.map(r=>[r.date,r.time,r.farm,r.pigNo,'"'+String(r.cutter).replace(/"/g,'""')+'"',r.shift,r.pigs,'"'+String(r.note||'').replace(/"/g,'""')+'"'].join(',')).join('\n')
+  +'\n\nใบเลื่อยหัก (Broken blades)\nวันที่,เวลา,ฟาร์ม,ชื่อคนเลื่อย,กะ,หมูที่ได้(ตัว)\n'
+  +broken.filter(r=>inMonth(r,reportMonth)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))
+   .map(r=>[r.date,r.time,r.farm,'"'+String(r.cutter).replace(/"/g,'""')+'"',r.shift,r.pigs||0].join(',')).join('\n');
  const name='blade-report-'+reportMonth+'.csv';
  if(window.AndroidBlade&&AndroidBlade.saveFile){AndroidBlade.saveFile(name,csv);toast('⬇️ Downloads/'+name);return}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
@@ -385,13 +539,17 @@ function mergeRemote(v){if(!v)return;
  remote.forEach(r=>{if(!by[r.id]||(r.ts||0)>=(by[r.id].ts||0))by[r.id]=r});
  records=Object.values(by);
  if(v.cutters&&v.cutters.length){const cm={};cutters.forEach(c=>cm[c.id]=c);v.cutters.forEach(c=>cm[c.id]=c);cutters=Object.values(cm)}
+ const delB=new Set([...deletedBroken,...(v.deletedBroken||[])]);deletedBroken=[...delB];saveDeletedBroken();
+ const bb={};broken.filter(r=>!delB.has(r.id)).forEach(r=>bb[r.id]=r);
+ (v.broken||[]).filter(r=>r&&r.id&&!delB.has(r.id)).forEach(r=>{if(!bb[r.id]||(r.ts||0)>=(bb[r.id].ts||0))bb[r.id]=r});
+ broken=Object.values(bb);localStorage.setItem('blade_broken_v1',JSON.stringify(broken));
  localStorage.setItem('blade_records_v1',JSON.stringify(records));
  localStorage.setItem('blade_cutters_v1',JSON.stringify(cutters));
  renderAll();}
 async function cloudSync(manual){if(!AUTH)return;syncState='syncing';if(manual)renderSettings();
  try{const gr=await cloudFetch('/rest/v1/app_config?select=value&key=eq.'+encodeURIComponent(cloudKey()));
   if(gr.ok){const rows=await gr.json();if(rows.length&&rows[0].value)mergeRemote(rows[0].value)}
-  const payload={records:records.filter(r=>!r.sample),cutters,deleted,updatedAt:Date.now(),app:'blade-v1'};
+  const payload={records:records.filter(r=>!r.sample),cutters,deleted,broken,deletedBroken,updatedAt:Date.now(),app:'blade-v3'};
   const pr=await cloudFetch('/rest/v1/app_config?on_conflict=key',{method:'POST',
    headers:{'Content-Type':'application/json',Prefer:'resolution=merge-duplicates'},
    body:JSON.stringify({key:cloudKey(),value:payload})});
@@ -438,7 +596,7 @@ function renderSettings(){
    <div id="authMsg" class="note" style="margin-top:8px"></div>`}
   <p class="note">မဝင်ထားလည်း မှတ်တမ်း ဒီဖုန်းထဲ မပျောက်ဘူး။ ဝင်ထားရင် ဖုန်းအသစ်မှာ Gmail တူတူနဲ့ ပြန်ဝင်ရုံနဲ့ ပြန်ရမယ်။ Password ဘယ်သူ့ကိုမှ မပို့ပါနဲ့။<br>
   ไม่เข้าสู่ระบบข้อมูลก็ปลอดภัยในเครื่องนี้ เข้าสู่ระบบแล้วเปลี่ยนเครื่องใช้ Gmail เดิมกู้คืนได้</p></div>
- <div class="card"><h3>🪚 Blade Report v1.0</h3>
+ <div class="card"><h3>🪚 Blade Report v3.0</h3>
   <p class="note">🌐 Website: kyaw5064.github.io/worker-helper-web/blade.html<br>
   📱 APK: blade-download.html (LINE ပို့ရန် link)</p></div>`;
 }
@@ -449,12 +607,16 @@ function renameCutter(id){const c=cutters.find(x=>x.id===id);if(!c)return;
  const name=document.getElementById('rn-'+id).value.trim();const shift=document.getElementById('rs-'+id).value;
  if(!name)return;const old=c.name;c.name=name;c.shift=shift;
  records.forEach(r=>{if(r.cutter===old){r.cutter=name;r.shift=shift;r.ts=Date.now()}});
+ broken.forEach(r=>{if(r.cutter===old){r.cutter=name;r.shift=shift;r.ts=Date.now()}});
+ if(brokenSel.cutter===old){brokenSel.cutter=name;brokenSel.shift=shift}
+ if(lastSel.cutter===old){lastSel.cutter=name;lastSel.shift=shift;saveLast()}
+ localStorage.setItem('blade_broken_v1',JSON.stringify(broken));
  if(entry.cutter===old)entry.cutter=name;
  saveCutters();saveRecords();renderAll();toast('✏️ '+name)}
 function delCutter(id){if(!confirm(t('confirmDel')))return;
  cutters=cutters.filter(c=>c.id!==id);saveCutters();renderSettings();renderEntry()}
 /* nav */
-const TABS=[['dash','📊'],['entry','🪚'],['history','📋'],['report','📤'],['settings','⚙️']];
+const TABS=[['dash','📊'],['entry','💥'],['history','📋'],['report','📤'],['settings','⚙️']];
 function showTab(id){
  TABS.forEach(([k])=>document.getElementById('tab-'+k).classList.toggle('on',k===id));
  document.querySelectorAll('#bottomNav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===id));
