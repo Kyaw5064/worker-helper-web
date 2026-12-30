@@ -98,10 +98,31 @@ header .sub{color:rgba(255,255,255,.88)}
 .bar i{width:0}
 nav button.on{background:linear-gradient(120deg,rgba(255,77,141,.25),rgba(168,85,247,.25));color:#ff8fbf}
 @media print{body{background:#fff;color:#000;padding:0}header,nav,.noprint{display:none!important}.tab{display:none!important}#tab-report{display:block!important}.card{box-shadow:none;border:1px solid #999;background:#fff;color:#000}pre{background:#fff;color:#000;border:1px solid #999}th,td{border-color:#bbb}th{color:#333}}
+
+/* v4 profile/farms/stock animated color */
+header{background:linear-gradient(120deg,#ff4d8d,#a855f7,#2563eb,#06b6d4,#ff4d8d);background-size:300% 300%;animation:gradMove 9s ease infinite}
+.hero{background:linear-gradient(135deg,#ff4d8d,#a855f7,#2563eb,#06b6d4,#ff8a00);background-size:300% 300%;animation:gradMove 10s ease infinite}
+@keyframes gradMove{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.headProfile{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(255,255,255,.2);color:#fff;font-size:20px;cursor:pointer;overflow:hidden;padding:0;flex:0 0 auto}
+.headProfile img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;vertical-align:middle;overflow:hidden;background:linear-gradient(135deg,#ff4d8d,#a855f7,#2563eb);color:#fff;font-weight:950;font-size:15px;border:2px solid rgba(255,255,255,.55);margin-right:7px;flex:0 0 auto}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar.lg{width:78px;height:78px;font-size:32px;margin:0}
+.avatar.sm{width:26px;height:26px;font-size:12px;margin-right:5px}
+.chip{display:inline-flex;align-items:center;gap:2px}
+.profileBanner{display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,rgba(255,77,141,.18),rgba(37,99,235,.18));border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:10px 0}
+.profileBanner b{font-size:18px}.profileBanner span{color:var(--mut);font-size:13px;display:block}
+.ringWrap{display:flex;align-items:center;gap:16px}
+.ring{transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:11;stroke-linecap:round}
+.ring .bgc{stroke:#22345c}.ring .fgc{stroke:url(#ringGrad);transition:stroke-dashoffset 1s ease}
+.stockLow{border-color:rgba(255,93,115,.8)!important;background:linear-gradient(165deg,#3a1626,#1a1a33)!important;animation:pulse 1.8s ease-in-out infinite}
+.farmRow{display:flex;gap:8px;align-items:center;margin:0 0 8px}.farmRow input{flex:1}
+input[type=file]{padding:11px;font-size:14px}
 </style></head><body>
 <header>
-<h1><span class="saw">🪚</span> <span id="appTitle">လွှ Blade Report</span> <span class="vpill">v3.0</span></h1>
+<h1><span class="saw">🪚</span> <span id="appTitle">လွှ Blade Report</span> <span class="vpill">v4.0</span></h1>
 <div class="sub" id="appSub">รายงานการเช็คจำนวนการใช้ใบเลื่อยประจำเดือน</div>
+<button id="headProfile" class="headProfile" onclick="showTab('settings')" title="Profile">👤</button>
 <div class="langs">
 <button data-lang="my" onclick="setLang('my')">🇲🇲</button>
 <button data-lang="th" onclick="setLang('th')">🇹🇭</button>
@@ -186,7 +207,23 @@ brokenPigs:{my:'ကျိုးချိန် ရပြီးအကောင်
 brokenByCutter:{my:'💥 လွှကျိုး လူအလိုက် (ဒီလ)',th:'💥 ใบหักตามคน (เดือนนี้)',en:'💥 Broken by cutter (this month)'},
 brokenByShift:{my:'💥 လွှကျိုး အလှည့်အလိုက် (ဒီလ)',th:'💥 ใบหักตามกะ (เดือนนี้)',en:'💥 Broken by shift (this month)'},
 bestCutter:{my:'အကောင်းဆုံး လွှသမား (ဒီလ)',th:'คนเลื่อยดีสุด (เดือนนี้)',en:'Best cutter (this month)'},
-autoFilled:{my:'နောက်ဆုံးသုံးထားသူ အလိုအလျောက် ဖြည့်ထားတယ် — ပြောင်းချင်ရင် နှိပ်ပါ',th:'เติมคนล่าสุดอัตโนมัติ — แตะเพื่อเปลี่ยน',en:'Last used auto-filled — tap to change'}
+autoFilled:{my:'နောက်ဆုံးသုံးထားသူ အလိုအလျောက် ဖြည့်ထားတယ် — ပြောင်းချင်ရင် နှိပ်ပါ',th:'เติมคนล่าสุดอัตโนมัติ — แตะเพื่อเปลี่ยน',en:'Last used auto-filled — tap to change'},
+profile:{my:'👤 ကိုယ့် Profile',th:'👤 โปรไฟล์ของฉัน',en:'👤 My profile'},
+profileName:{my:'နာမည်',th:'ชื่อ',en:'Name'},role:{my:'ရာထူး / အလုပ်',th:'ตำแหน่ง',en:'Role'},
+photo:{my:'📸 ပုံရွေးရန်',th:'📸 เลือกรูป',en:'📸 Choose photo'},
+saveProfile:{my:'💾 Profile သိမ်းမယ် (cloud sync)',th:'💾 บันทึกโปรไฟล์',en:'💾 Save profile (cloud sync)'},
+profileNote:{my:'Gmail နဲ့ ဝင်ထားရင် နာမည်+ပုံ cloud မှာ သိမ်းပြီး ဖုန်းအသစ်မှာ ပြန်ဝင်ရင် ပေါ်မယ်။ ပုံကို အသေးချုံ့ပြီး သိမ်းတယ်။',th:'เข้าสู่ระบบ Gmail แล้วชื่อ+รูปจะ sync เปลี่ยนเครื่องก็เห็น รูปถูกย่อขนาด',en:'With Gmail login, name+photo sync to cloud and appear on a new phone. Photo is compressed small.'},
+farms:{my:'🏭 Farm တွေ (F1–F10 + ကိုယ်တိုင်ထည့်)',th:'🏭 ฟาร์ม (F1–F10 + เพิ่มเอง)',en:'🏭 Farms (F1–F10 + custom)'},
+addFarm:{my:'➕ Farm ထည့်မယ် (F11, F12…)',th:'➕ เพิ่มฟาร์ม',en:'➕ Add farm'},
+stock:{my:'🪚 လွှလက်ကျန် (stock)',th:'🪚 ใบเลื่อยคงเหลือ',en:'🪚 Blade stock left'},
+lowStock:{my:'⚠️ လွှနည်းနေပြီ — ထပ်မှာပါ!',th:'⚠️ ใบเลื่อยเหลือน้อย สั่งเพิ่ม!',en:'⚠️ Low blade stock — reorder!'},
+bladePrice:{my:'လွှ ၁ ချောင်း ဈေး (฿, မထည့်လည်းရ)',th:'ราคาใบเลื่อย/ใบ (฿)',en:'Blade price each (฿, optional)'},
+costPig:{my:'ဝက် ၁ ကောင် လွှစရိတ်',th:'ต้นทุนใบ/หมู 1 ตัว',en:'Blade cost / pig'},
+dailyTarget:{my:'🎯 ဒီနေ့ ရည်မှန်းချက်',th:'🎯 เป้าหมายวันนี้',en:'🎯 Daily target'},
+targetPigs:{my:'တစ်နေ့ ရည်မှန်းအကောင်',th:'เป้าหมู/วัน',en:'Target pigs/day'},
+extra:{my:'📦 Stock / ဈေး / ရည်မှန်းချက်',th:'📦 สต็อก/ราคา/เป้าหมาย',en:'📦 Stock / price / target'},
+saveExtra:{my:'💾 သိမ်းမယ်',th:'💾 บันทึก',en:'💾 Save'},
+restock:{my:'လွှအသစ် ထပ်ဖြည့်မယ့်အရေအတွက်',th:'เติมใบเลื่อยใหม่',en:'Restock amount'}
 };
 function t(k){return (L[k]&&L[k][lang])||k}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -204,6 +241,11 @@ let deleted=load('blade_deleted_v1',[]);
 let broken=load('blade_broken_v1',[]);
 let deletedBroken=load('blade_deleted_broken_v1',[]);
 let lastSel=load('blade_last_v1',{});
+let farms=load('blade_farms_v1',null);
+if(!farms||!farms.length)farms=['F1','F2','F3','F4','F5','F6','F7','F8','F9','F10'];
+let farmsTs=load('blade_farms_ts_v1',0);
+let profile=load('blade_profile_v1',{name:'ကျော် (Kyaw)',role:'',shift:'กะ 1',photo:'',ts:0});
+let extra=load('blade_extra_v1',{stock:0,price:0,target:1000,ts:0});
 if(!cutters){cutters=[{id:'c1',name:'กะ 1 — คนที่ 1',shift:'กะ 1'},{id:'c2',name:'กะ 2 — คนที่ 1',shift:'กะ 2'}];saveCutters()}
 if(!records){
  records=[
@@ -219,6 +261,24 @@ function saveDeleted(){localStorage.setItem('blade_deleted_v1',JSON.stringify(de
 function saveBroken(){localStorage.setItem('blade_broken_v1',JSON.stringify(broken));scheduleSync()}
 function saveDeletedBroken(){localStorage.setItem('blade_deleted_broken_v1',JSON.stringify(deletedBroken))}
 function saveLast(){localStorage.setItem('blade_last_v1',JSON.stringify(lastSel))}
+function saveFarms(){farmsTs=Date.now();localStorage.setItem('blade_farms_v1',JSON.stringify(farms));localStorage.setItem('blade_farms_ts_v1',JSON.stringify(farmsTs));scheduleSync()}
+function saveProfileData(){profile.ts=Date.now();localStorage.setItem('blade_profile_v1',JSON.stringify(profile));scheduleSync()}
+function saveExtra(){extra.ts=Date.now();localStorage.setItem('blade_extra_v1',JSON.stringify(extra));scheduleSync()}
+function q(s){return "'"+String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'")+"'"}
+function initials(name){const w=String(name||'?').trim();return esc(w.slice(0,1).toUpperCase()||'?')}
+function avatarHtml(name,photo,cls){return photo?`<span class="avatar ${cls||''}"><img src="${photo}" alt=""></span>`:`<span class="avatar ${cls||''}">${initials(name)}</span>`}
+function cutterObj(name){return cutters.find(c=>c.name===name)||{name:name||'-',shift:'',photo:''}}
+function cutterAvatar(name,cls){const c=cutterObj(name);return avatarHtml(c.name,c.photo,cls)}
+function renderHeadProfile(){const e=document.getElementById('headProfile');if(!e)return;
+ e.innerHTML=profile.photo?`<img src="${profile.photo}" alt="">`:initials(profile.name)}
+function compressPhoto(file,cb){if(!file)return;const rd=new FileReader();
+ rd.onload=()=>{const img=new Image();img.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=160;
+  const x=c.getContext('2d'),m=Math.min(img.width,img.height);
+  x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,160,160);
+  cb(c.toDataURL('image/jpeg',0.72))}catch(e){toast('⚠️ Photo error')}};
+  img.src=rd.result};rd.readAsDataURL(file)}
+function onProfilePhoto(input){compressPhoto(input.files&&input.files[0],url=>{profile.photo=url;saveProfileData();renderAll();toast('📸 '+t('saved'))})}
+function onCutterPhoto(id,input){compressPhoto(input.files&&input.files[0],url=>{const c=cutters.find(x=>x.id===id);if(c){c.photo=url;saveCutters();renderAll();toast('📸 '+c.name)}})}
 /* stats */
 function sum(rs){return rs.reduce((a,r)=>a+(+r.pigs||0),0)}
 function avg(rs){return rs.length?sum(rs)/rs.length:0}
@@ -282,15 +342,26 @@ function renderDash(){
   <div class="bcard red"><b class="num" data-count="${brokenRate(mo.length,bMo.length)}" data-dec="1">0</b><span class="ic">💥%</span><span>${t('brokenRate')} (${bMo.length}/${mo.length+bMo.length})</span></div>
  </div>
  <div class="card"><h3>👑 ${t('bestCutter')}</h3>
-  ${bestCutter?`<div class="stat"><b style="font-size:24px">🥇 ${esc(bestCutter.k)}</b><span>${fmt(bestCutter.total)} ${t('pigsUnit')} • ${bestCutter.n} ${t('bladesUnit')} • ${t('avgBlade')} ${fmt1(bestCutter.avg)}</span></div>`:`<p class="note">${t('noData')}</p>`}
+  ${bestCutter?`<div class="stat">${cutterAvatar(bestCutter.k,'lg')}<b style="font-size:24px">🥇 ${esc(bestCutter.k)}</b><span>${fmt(bestCutter.total)} ${t('pigsUnit')} • ${bestCutter.n} ${t('bladesUnit')} • ${t('avgBlade')} ${fmt1(bestCutter.avg)}</span></div>`:`<p class="note">${t('noData')}</p>`}
   <p style="font-size:16px;line-height:2;margin:12px 0 0">
    ${t('vsAvg')} (${fmt(avg7)}): ${cmpHtml(sum(td),avg7)}<br>
    ${t('avgBlade')} ${t('vsYday')}: ${cmpHtml(Math.round(avg(td)),Math.round(avg(yd)))}<br>
    💥 ${t('brokenMonth')}: <b>${bMo.length}</b> • ${t('brokenRate')} <b>${fmt1(brokenRate(mo.length,bMo.length))}%</b>
   </p></div>
+ <div class="card ${extra.stock>0&&extra.stock<=5?'stockLow':''}"><h3>${t('dailyTarget')} • ${t('stock')}</h3>
+  <div class="ringWrap">
+   <svg class="ring" width="104" height="104" viewBox="0 0 104 104"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d8d"/><stop offset=".55" stop-color="#a855f7"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs>
+   <circle class="bgc" cx="52" cy="52" r="44"></circle>
+   <circle class="fgc" cx="52" cy="52" r="44" stroke-dasharray="276" stroke-dashoffset="${276-Math.min(1,extra.target?sum(td)/extra.target:0)*276}"></circle></svg>
+   <div style="flex:1;font-size:16px;line-height:1.9">
+    🎯 <b>${fmt(sum(td))}</b> / ${fmt(extra.target||0)} ${t('pigsUnit')} (${extra.target?Math.round(sum(td)/extra.target*100):0}%)<br>
+    🪚 ${t('stock')}: <b style="font-size:22px">${fmt(extra.stock||0)}</b> ${t('bladesUnit')}
+    ${extra.stock>0&&extra.stock<=5?`<br><span class="down">${t('lowStock')}</span>`:''}
+    ${extra.price&&avg(mo)?`<br>💰 ${t('costPig')}: <b>฿${fmt1(extra.price/avg(mo))}</b>`:''}
+   </div></div></div>
  <div class="card"><h3>${t('leader')}</h3>
   ${leaders.length?`<table><tr><th>#</th><th>${t('cutter')}</th><th>${t('total')}</th><th>${t('bladesUnit')}</th><th>${t('avgBlade')}</th><th>💥</th></tr>
-  ${leaders.map((g,i)=>`<tr><td class="medal">${medals[i]||(i+1)}</td><td><b>${esc(g.k)}</b></td><td><b>${fmt(g.total)}</b></td><td>${g.n}</td><td>${fmt1(g.avg)}</td><td><b style="color:var(--red)">${bMo.filter(r=>r.cutter===g.k).length}</b></td></tr>`).join('')}</table>`:bars(leaders,true)}
+  ${leaders.map((g,i)=>`<tr><td class="medal">${medals[i]||(i+1)}</td><td>${cutterAvatar(g.k,'sm')}<b>${esc(g.k)}</b></td><td><b>${fmt(g.total)}</b></td><td>${g.n}</td><td>${fmt1(g.avg)}</td><td><b style="color:var(--red)">${bMo.filter(r=>r.cutter===g.k).length}</b></td></tr>`).join('')}</table>`:bars(leaders,true)}
   ${bars(leaders,true)}</div>
  <div class="grid" style="grid-template-columns:1fr 1fr">
   <div class="card"><h3>${t('best')}</h3>${best?`<div class="stat"><b>${fmt(best.pigs)}</b><span>${esc(best.cutter)} • ${esc(best.farm)} • ${best.date}</span></div>`:'—'}</div>
@@ -326,7 +397,7 @@ function saveBrokenEvent(){
  const rec={id:'b'+Date.now(),date:todayStr(),time:nowTime(),farm:brokenSel.farm||'F1',
   cutter:brokenSel.cutter,shift:brokenSel.shift,pigs:pigsEl?parseInt(pigsEl.value,10)||0:0,
   note:'ใบเลื่อยหัก',ts:Date.now(),broken:true};
- broken.push(rec);
+ broken.push(rec);if(extra.stock>0){extra.stock--;saveExtra()}
  lastSel={farm:rec.farm,cutter:rec.cutter,shift:rec.shift};saveLast();
  entry.farm=rec.farm;entry.cutter=rec.cutter;entry.shift=rec.shift;
  saveBroken();toast(t('brokenSaved')+` — ${rec.shift} • ${rec.cutter} • ${rec.time}`);
@@ -337,32 +408,33 @@ function delBroken(id){if(!confirm(t('confirmDel')))return;
  broken=broken.filter(r=>r.id!==id);deletedBroken.push(id);saveDeletedBroken();saveBroken();
  renderAll();toast('🗑️ '+t('del'))}
 function renderEntry(){
- const farms=['F1','F2','F3','F4','F5','F6'];
- const farmsB=['F1','F2','F3','F4','F5','F6'];
+ const farmList=farms;const farmsB=farms;
  document.getElementById('tab-entry').innerHTML=`
  <div class="card brokenCard" id="brokenCard"><h3>💥 ${t('broken')} — ใบเลื่อยหัก</h3>
   <p class="note">${t('autoFilled')}</p>
   <label>${t('shift')} (กะ)</label>
   <div class="chips">${['กะ 1','กะ 2'].map(sh=>`<button class="chip big ${brokenSel.shift===sh?'onred':''}" onclick="pickBrokenShift('${sh}')">${sh}</button>`).join('')}</div>
   <label>${t('cutter')} (ชื่อคนเลื่อย)</label>
-  <div class="chips">${cutters.map(c=>`<button class="chip big ${brokenSel.cutter===c.name?'onred':''}" onclick="pickBrokenCutter('${esc(c.name).replace(/'/g,"\'")}','${esc(c.shift)}')">${esc(c.name)}</button>`).join('')}</div>
+  <div class="chips">${cutters.map(c=>`<button class="chip big ${brokenSel.cutter===c.name?'onred':''}" onclick="pickBrokenCutter(${q(c.name)},${q(c.shift)})">${avatarHtml(c.name,c.photo,'sm')}${esc(c.name)}</button>`).join('')}</div>
   <label>${t('farm')} (ฟาร์ม)</label>
-  <div class="chips">${farmsB.map(f=>`<button class="chip ${brokenSel.farm===f?'onred':''}" onclick="pickBrokenFarm('${f}')">${f}</button>`).join('')}</div>
+  <div class="chips">${farmsB.map(f=>`<button class="chip ${brokenSel.farm===f?'onred':''}" onclick="pickBrokenFarm(${q(f)})">${esc(f)}</button>`).join('')}</div>
   <label>${t('brokenPigs')}</label>
   <input id="bPigs" type="number" inputmode="numeric" min="0" placeholder="0" style="text-align:center;font-size:22px;font-weight:900">
   <button class="brokenBtn" style="margin:16px 0 2px" onclick="saveBrokenEvent()">${t('brokenSave')}</button>
   <p class="note" style="text-align:center">🕐 ${todayStr()} ${nowTime()} • ${esc(brokenSel.shift)} • ${esc(brokenSel.cutter||'-')} • ${esc(brokenSel.farm)}</p>
  </div>
  <div class="card"><h3>🪚 ${entry.editId?t('edit'):t('entry')} — รายงานการใช้ใบเลื่อย</h3>
+  <div class="profileBanner">${entry.cutter?cutterAvatar(entry.cutter,'lg'):avatarHtml(profile.name,profile.photo,'lg')}
+   <div><b>${esc(entry.cutter||profile.name||'-')}</b><span>${esc(entry.shift)} • ${esc(entry.farm)}${profile.name&&entry.cutter?' • 👤 '+esc(profile.name):''}</span></div></div>
   <div class="row">
    <div><label>${t('date')} (วันที่)</label><input type="date" id="fDate" value="${todayStr()}"></div>
    <div><label>${t('time')}</label><input type="time" id="fTime" value="${nowTime()}"></div>
   </div>
   <label>${t('farm')} (ฟาร์ม)</label>
-  <div class="chips" id="farmChips">${farms.map(f=>`<button class="chip ${entry.farm===f?'on':''}" onclick="pickFarm('${f}')">${f}</button>`).join('')}</div>
+  <div class="chips" id="farmChips">${farmList.map(f=>`<button class="chip ${entry.farm===f?'on':''}" onclick="pickFarm(${q(f)})">${esc(f)}</button>`).join('')}</div>
   <label>${t('pigNo')}</label><input id="fPigNo" inputmode="numeric" placeholder="130" onkeydown="if(event.key==='Enter')document.getElementById('fPigs').focus()">
   <label>${t('cutter')} (ชื่อคนเลื่อย)</label>
-  <div class="chips" id="cutterChips">${cutters.map(c=>`<button class="chip ${entry.cutter===c.name?'on':''}" onclick="pickCutter('${esc(c.name).replace(/'/g,"\\'")}','${esc(c.shift)}')">${esc(c.name)}</button>`).join('')}</div>
+  <div class="chips" id="cutterChips">${cutters.map(c=>`<button class="chip ${entry.cutter===c.name?'on':''}" onclick="pickCutter(${q(c.name)},${q(c.shift)})">${avatarHtml(c.name,c.photo,'sm')}${esc(c.name)}</button>`).join('')}</div>
   <label>${t('shift')} (กะ)</label>
   <div class="chips">${['กะ 1','กะ 2'].map(s=>`<button class="chip ${entry.shift===s?'on':''}" onclick="entry.shift='${s}';renderEntryKeep()">${s}</button>`).join('')}</div>
   <label>${t('pigs')} (เลื่อยหมูได้ ตัว)</label>
@@ -393,7 +465,7 @@ function saveEntry(){
   pigNo:document.getElementById('fPigNo').value.trim(),cutter:entry.cutter,shift:entry.shift,
   pigs,note:document.getElementById('fNote').value.trim(),ts:Date.now()};
  if(entry.editId){records=records.map(r=>r.id===entry.editId?rec:r);entry.editId=null}
- else records.push(rec);
+ else {records.push(rec);if(extra.stock>0){extra.stock--;saveExtra()}}
  lastSel={farm:rec.farm,cutter:rec.cutter,shift:rec.shift};saveLast();brokenSel={farm:rec.farm,cutter:rec.cutter,shift:rec.shift};
  saveRecords();toast(t('saved')+` — ${rec.farm} • ${fmt(pigs)} ${t('pigsUnit')}`);
  renderEntry();renderDash();renderHistory();renderReport();
@@ -420,7 +492,7 @@ function histListHtml(rs){
  if(!rs.length)return `<p class="note">${t('noData')}</p>`;
  return rs.map(r=>`<div class="rec"><b>${r.date} ${esc(r.time)}</b> <span class="pill">${esc(r.farm)}</span> <span class="pill s">${esc(r.shift)}</span>
   ${r.sample?`<span class="pill sample">${t('sample')}</span>`:''}
-  <div class="meta">👷 ${esc(r.cutter)} • ${t('pigNo')} ${esc(r.pigNo||'-')} • 🐷 <b style="color:var(--acc);font-size:17px">${fmt(r.pigs)}</b> ${t('pigsUnit')}${r.note?' • '+esc(r.note):''}</div>
+  <div class="meta">${cutterAvatar(r.cutter,'sm')}${esc(r.cutter)} • ${t('pigNo')} ${esc(r.pigNo||'-')} • 🐷 <b style="color:var(--acc);font-size:17px">${fmt(r.pigs)}</b> ${t('pigsUnit')}${r.note?' • '+esc(r.note):''}</div>
   <div style="margin-top:8px;display:flex;gap:8px"><button class="iconbtn" onclick="editRec('${r.id}')">✏️ ${t('edit')}</button>
   <button class="iconbtn" onclick="delRec('${r.id}')">🗑️ ${t('del')}</button></div></div>`).join('');
 }
@@ -435,7 +507,7 @@ function brokenHistHtml(){
  const rs=brokenFiltered();
  if(!rs.length)return `<p class="note">💥 ${t('noData')}</p>`;
  return rs.map(r=>`<div class="rec" style="border-color:rgba(255,93,115,.5)"><b>💥 ${r.date} ${esc(r.time)}</b> <span class="pill">${esc(r.farm)}</span> <span class="pill s">${esc(r.shift)}</span> <span class="pill broken">${t('broken')}</span>
-  <div class="meta">👷 ${esc(r.cutter)}${r.pigs?' • 🐷 '+fmt(r.pigs)+' '+t('pigsUnit'):''}</div>
+  <div class="meta">${cutterAvatar(r.cutter,'sm')}${esc(r.cutter)}${r.pigs?' • 🐷 '+fmt(r.pigs)+' '+t('pigsUnit'):''}</div>
   <div style="margin-top:8px"><button class="iconbtn" onclick="delBroken('${r.id}')">🗑️ ${t('del')}</button></div></div>`).join('');
 }
 function renderHistoryList(){
@@ -545,11 +617,15 @@ function mergeRemote(v){if(!v)return;
  broken=Object.values(bb);localStorage.setItem('blade_broken_v1',JSON.stringify(broken));
  localStorage.setItem('blade_records_v1',JSON.stringify(records));
  localStorage.setItem('blade_cutters_v1',JSON.stringify(cutters));
+ if(v.farms&&v.farms.length&&(v.farmsTs||0)>=farmsTs){farms=v.farms;farmsTs=v.farmsTs||farmsTs;
+  localStorage.setItem('blade_farms_v1',JSON.stringify(farms));localStorage.setItem('blade_farms_ts_v1',JSON.stringify(farmsTs))}
+ if(v.profile&&(v.profile.ts||0)>=(profile.ts||0)){profile=v.profile;localStorage.setItem('blade_profile_v1',JSON.stringify(profile))}
+ if(v.extra&&(v.extra.ts||0)>=(extra.ts||0)){extra=v.extra;localStorage.setItem('blade_extra_v1',JSON.stringify(extra))}
  renderAll();}
 async function cloudSync(manual){if(!AUTH)return;syncState='syncing';if(manual)renderSettings();
  try{const gr=await cloudFetch('/rest/v1/app_config?select=value&key=eq.'+encodeURIComponent(cloudKey()));
   if(gr.ok){const rows=await gr.json();if(rows.length&&rows[0].value)mergeRemote(rows[0].value)}
-  const payload={records:records.filter(r=>!r.sample),cutters,deleted,broken,deletedBroken,updatedAt:Date.now(),app:'blade-v3'};
+  const payload={records:records.filter(r=>!r.sample),cutters,deleted,broken,deletedBroken,farms,farmsTs,profile,extra,updatedAt:Date.now(),app:'blade-v4'};
   const pr=await cloudFetch('/rest/v1/app_config?on_conflict=key',{method:'POST',
    headers:{'Content-Type':'application/json',Prefer:'resolution=merge-duplicates'},
    body:JSON.stringify({key:cloudKey(),value:payload})});
@@ -574,10 +650,33 @@ async function authAction(mode){
 function logoutBlade(){AUTH=null;syncState='off';saveAuth();renderSettings()}
 function renderSettings(){
  document.getElementById('tab-settings').innerHTML=`
+ <div class="card"><h3>${t('profile')}</h3>
+  <div class="profileBanner">${avatarHtml(profile.name,profile.photo,'lg')}
+   <div><b>${esc(profile.name||'-')}</b><span>${esc(profile.role||'')} ${profile.shift?'• '+esc(profile.shift):''}</span>
+   <span>${AUTH?'✅ '+esc(AUTH.email):'☁️ '+t('account')}</span></div></div>
+  <label>${t('photo')}</label><input type="file" accept="image/*" onchange="onProfilePhoto(this)">
+  <label>${t('profileName')}</label><input id="profName" value="${esc(profile.name||'')}">
+  <div class="row"><div><label>${t('role')}</label><input id="profRole" value="${esc(profile.role||'')}" placeholder="Team leader"></div>
+  <div><label>${t('shift')}</label><select id="profShift"><option ${profile.shift==='กะ 1'?'selected':''}>กะ 1</option><option ${profile.shift==='กะ 2'?'selected':''}>กะ 2</option></select></div></div>
+  <button class="btn sm" onclick="saveProfileForm()">${t('saveProfile')}</button>
+  <p class="note">${t('profileNote')}</p></div>
+ <div class="card"><h3>${t('farms')}</h3>
+  ${farms.map((f,i)=>`<div class="farmRow"><input id="farm-${i}" value="${esc(f)}">
+   <button class="iconbtn" onclick="renameFarm(${i})">✏️</button>
+   <button class="iconbtn" onclick="delFarm(${i})">🗑️</button></div>`).join('')}
+  <div class="row"><input id="newFarm" placeholder="F11"><button class="btn sm" style="margin:0" onclick="addFarm()">${t('addFarm')}</button></div></div>
+ <div class="card"><h3>${t('extra')}</h3>
+  <div class="row"><div><label>${t('stock')}</label><input id="exStock" type="number" min="0" value="${extra.stock||0}"></div>
+  <div><label>${t('restock')}</label><input id="exRestock" type="number" min="0" value="0"></div></div>
+  <div class="row"><div><label>${t('bladePrice')}</label><input id="exPrice" type="number" min="0" step="0.01" value="${extra.price||0}"></div>
+  <div><label>${t('targetPigs')}</label><input id="exTarget" type="number" min="0" value="${extra.target||1000}"></div></div>
+  <button class="btn sm" onclick="saveExtraForm()">${t('saveExtra')}</button>
+  ${extra.stock>0&&extra.stock<=5?`<p class="down">${t('lowStock')}</p>`:''}</div>
  <div class="card"><h3>${t('cutters')}</h3>
-  ${cutters.map(c=>`<div class="rec"><b>${esc(c.name)}</b> <span class="pill s">${esc(c.shift)}</span>
+  ${cutters.map(c=>`<div class="rec">${avatarHtml(c.name,c.photo)}<b>${esc(c.name)}</b> <span class="pill s">${esc(c.shift)}</span>
    <div class="row" style="margin-top:8px"><input id="rn-${c.id}" value="${esc(c.name)}">
    <select id="rs-${c.id}"><option ${c.shift==='กะ 1'?'selected':''}>กะ 1</option><option ${c.shift==='กะ 2'?'selected':''}>กะ 2</option></select></div>
+   <label>${t('photo')}</label><input type="file" accept="image/*" onchange="onCutterPhoto('${c.id}',this)">
    <div style="display:flex;gap:8px;margin-top:8px">
     <button class="iconbtn" onclick="renameCutter('${c.id}')">✏️ ${t('rename')}</button>
     <button class="iconbtn" onclick="delCutter('${c.id}')">🗑️ ${t('del')}</button></div></div>`).join('')}
@@ -596,10 +695,27 @@ function renderSettings(){
    <div id="authMsg" class="note" style="margin-top:8px"></div>`}
   <p class="note">မဝင်ထားလည်း မှတ်တမ်း ဒီဖုန်းထဲ မပျောက်ဘူး။ ဝင်ထားရင် ဖုန်းအသစ်မှာ Gmail တူတူနဲ့ ပြန်ဝင်ရုံနဲ့ ပြန်ရမယ်။ Password ဘယ်သူ့ကိုမှ မပို့ပါနဲ့။<br>
   ไม่เข้าสู่ระบบข้อมูลก็ปลอดภัยในเครื่องนี้ เข้าสู่ระบบแล้วเปลี่ยนเครื่องใช้ Gmail เดิมกู้คืนได้</p></div>
- <div class="card"><h3>🪚 Blade Report v3.0</h3>
+ <div class="card"><h3>🪚 Blade Report v4.0</h3>
   <p class="note">🌐 Website: kyaw5064.github.io/worker-helper-web/blade.html<br>
   📱 APK: blade-download.html (LINE ပို့ရန် link)</p></div>`;
 }
+function saveProfileForm(){profile.name=document.getElementById('profName').value.trim()||profile.name;
+ profile.role=document.getElementById('profRole').value.trim();profile.shift=document.getElementById('profShift').value;
+ saveProfileData();renderAll();toast('👤 '+profile.name)}
+function addFarm(){const f=document.getElementById('newFarm').value.trim();if(!f)return;
+ if(farms.includes(f)){toast('⚠️ '+f);return}farms.push(f);saveFarms();renderAll();toast('🏭 '+f)}
+function renameFarm(i){const f=document.getElementById('farm-'+i).value.trim();if(!f)return;const old=farms[i];
+ if(f!==old&&farms.includes(f)){toast('⚠️ '+f);return}farms[i]=f;
+ records.forEach(r=>{if(r.farm===old)r.farm=f});broken.forEach(r=>{if(r.farm===old)r.farm=f});
+ if(entry.farm===old)entry.farm=f;if(brokenSel.farm===old)brokenSel.farm=f;
+ localStorage.setItem('blade_records_v1',JSON.stringify(records));localStorage.setItem('blade_broken_v1',JSON.stringify(broken));
+ saveFarms();renderAll();toast('🏭 '+f)}
+function delFarm(i){if(farms.length<=1||!confirm(t('confirmDel')))return;farms.splice(i,1);saveFarms();renderAll()}
+function saveExtraForm(){extra.stock=Math.max(0,parseInt(document.getElementById('exStock').value,10)||0)
+ +(Math.max(0,parseInt(document.getElementById('exRestock').value,10)||0));
+ extra.price=Math.max(0,parseFloat(document.getElementById('exPrice').value)||0);
+ extra.target=Math.max(0,parseInt(document.getElementById('exTarget').value,10)||0);
+ saveExtra();renderAll();toast('📦 '+t('saved'))}
 function addCutter(){const name=document.getElementById('newCutter').value.trim();if(!name)return;
  cutters.push({id:'c'+Date.now(),name,shift:document.getElementById('newShift').value});
  saveCutters();renderSettings();renderEntry();toast('✅ '+name)}
@@ -631,7 +747,7 @@ function setLang(l){lang=l;localStorage.setItem('blade_lang',l);renderAll()}
 function renderAll(){
  document.getElementById('appTitle').textContent=t('title');
  document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
- renderNav();renderDash();renderEntry();renderHistory();renderReport();renderSettings();
+ renderHeadProfile();renderNav();renderDash();renderEntry();renderHistory();renderReport();renderSettings();
 }
 renderAll();
 if(AUTH)setTimeout(()=>cloudSync(false),800);
