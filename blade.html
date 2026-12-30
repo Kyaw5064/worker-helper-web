@@ -7,10 +7,10 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#0b1220;--card:#141e33;--card2:#1a2742;--txt:#eef3ff;--mut:#93a4c4;--acc:#ffb020;--acc2:#ff6b35;--grn:#2ee59d;--red:#ff5d73;--blu:#4da3ff;--line:#26365a}
 body{margin:0;font-family:system-ui,-apple-system,Roboto,"Noto Sans Myanmar","Noto Sans Thai",sans-serif;background:radial-gradient(900px 500px at 80% -10%,#27406e 0,transparent 60%),radial-gradient(700px 420px at -10% 10%,#3a2a12 0,transparent 55%),var(--bg);color:var(--txt);padding-bottom:92px}
-header{position:sticky;top:0;z-index:20;background:rgba(11,18,32,.88);backdrop-filter:blur(12px);padding:14px 16px 10px;border-bottom:1px solid var(--line)}
-h1{margin:0;font-size:22px}.sub{color:var(--mut);font-size:13px;margin-top:2px}
-.langs{position:absolute;right:14px;top:14px;display:flex;gap:6px}
-.langs button{background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-weight:800;cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:rgba(11,18,32,.92);backdrop-filter:blur(12px);padding:12px 14px 10px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+h1{margin:0;font-size:20px;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sub{color:var(--mut);font-size:12.5px;flex:1 1 100%;order:3}
+.langs{display:flex;gap:6px;flex:0 0 auto;margin-left:auto}
+.langs button{background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:15px;font-weight:800;cursor:pointer}
 .langs button.on{background:linear-gradient(120deg,var(--acc),var(--acc2));color:#201304;border:0}
 main{max-width:860px;margin:0 auto;padding:14px 14px 20px}
 .tab{display:none}.tab.on{display:block;animation:fade .35s ease}
@@ -87,6 +87,9 @@ pre{white-space:pre-wrap;background:#0d1628;border:1px solid var(--line);border-
 const SB_URL="https://mrsawemgwhxituvomapj.supabase.co";
 const SB_KEY="sb_publishable_xg9RuyiXv8QjPRwh9EHMhQ_Xr0PN8Te";
 let lang=localStorage.getItem('blade_lang')||'my';
+let AUTH=null,syncState='off',syncTimer=null;
+try{AUTH=JSON.parse(localStorage.getItem('blade_auth')||'null')}catch(e){AUTH=null}
+syncState=AUTH?'idle':'off';
 const L={
 title:{my:'လွှ Blade Report',th:'รายงานใบเลื่อย',en:'Saw Blade Report'},
 dash:{my:'ဘုတ်',th:'แดชบอร์ด',en:'Board'},entry:{my:'မှတ်မယ်',th:'บันทึก',en:'Entry'},
@@ -365,7 +368,6 @@ function downloadCsv(){
  a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 /* settings + account */
-let AUTH=load('blade_auth',null),syncState=AUTH?'idle':'off',syncTimer=null;
 function saveAuth(){if(AUTH)localStorage.setItem('blade_auth',JSON.stringify(AUTH));else localStorage.removeItem('blade_auth')}
 function cloudKey(){return 'blade_data_'+(AUTH&&AUTH.uid?AUTH.uid:'kyaw')}
 async function refreshToken(){if(!AUTH||!AUTH.refresh)return false;
