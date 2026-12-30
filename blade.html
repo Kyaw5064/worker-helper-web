@@ -103,8 +103,18 @@ nav button.on{background:linear-gradient(120deg,rgba(255,77,141,.25),rgba(168,85
 header{background:linear-gradient(120deg,#ff4d8d,#a855f7,#2563eb,#06b6d4,#ff4d8d);background-size:300% 300%;animation:gradMove 9s ease infinite}
 .hero{background:linear-gradient(135deg,#ff4d8d,#a855f7,#2563eb,#06b6d4,#ff8a00);background-size:300% 300%;animation:gradMove 10s ease infinite}
 @keyframes gradMove{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-.headProfile{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(255,255,255,.2);color:#fff;font-size:20px;cursor:pointer;overflow:hidden;padding:0;flex:0 0 auto}
-.headProfile img{width:100%;height:100%;object-fit:cover;display:block}
+.headProfile{width:58px;height:58px;min-width:58px;min-height:58px;position:relative;box-shadow:0 0 0 3px rgba(255,255,255,.28),0 10px 24px rgba(0,0,0,.28);animation:profileGlow 2.4s ease-in-out infinite;touch-action:manipulation;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(255,255,255,.2);color:#fff;font-size:20px;cursor:pointer;overflow:hidden;padding:0;flex:0 0 auto}
+.headProfile img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.headProfile:active{transform:scale(.92)}
+.headProfile .editBadge{position:absolute;right:-3px;bottom:-3px;width:23px;height:23px;border-radius:50%;background:#fff;color:#d6336c;font-size:13px;line-height:23px;box-shadow:0 3px 10px rgba(0,0,0,.35);pointer-events:none}
+@keyframes profileGlow{0%,100%{box-shadow:0 0 0 3px rgba(255,255,255,.25),0 8px 20px rgba(0,0,0,.25)}50%{box-shadow:0 0 0 6px rgba(255,255,255,.42),0 12px 30px rgba(255,77,141,.55)}}
+.photoBtn{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;border:2px dashed rgba(255,139,191,.75);border-radius:18px;padding:16px;background:linear-gradient(120deg,rgba(255,77,141,.22),rgba(168,85,247,.22),rgba(37,99,235,.22));background-size:220% 220%;animation:gradMove 5s ease infinite;color:#fff;font-size:18px;font-weight:950;cursor:pointer;touch-action:manipulation;overflow:hidden}
+.photoBtn:active{transform:scale(.98)}
+.photoBtn input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.profileHero{cursor:pointer;touch-action:manipulation;position:relative;overflow:hidden}
+.profileHero:active{transform:scale(.985)}
+.profileHero .avatar.lg{width:92px;height:92px;box-shadow:0 0 0 4px rgba(255,255,255,.22),0 12px 28px rgba(168,85,247,.45);animation:profileGlow 2.6s ease-in-out infinite}
+.profileHero:after{content:'📸';position:absolute;right:14px;top:12px;font-size:26px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
 .avatar{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;vertical-align:middle;overflow:hidden;background:linear-gradient(135deg,#ff4d8d,#a855f7,#2563eb);color:#fff;font-weight:950;font-size:15px;border:2px solid rgba(255,255,255,.55);margin-right:7px;flex:0 0 auto}
 .avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .avatar.lg{width:78px;height:78px;font-size:32px;margin:0}
@@ -120,9 +130,9 @@ header{background:linear-gradient(120deg,#ff4d8d,#a855f7,#2563eb,#06b6d4,#ff4d8d
 input[type=file]{padding:11px;font-size:14px}
 </style></head><body>
 <header>
-<h1><span class="saw">🪚</span> <span id="appTitle">လွှ Blade Report</span> <span class="vpill">v4.0</span></h1>
+<h1><span class="saw">🪚</span> <span id="appTitle">လွှ Blade Report</span> <span class="vpill">v4.1</span></h1>
 <div class="sub" id="appSub">รายงานการเช็คจำนวนการใช้ใบเลื่อยประจำเดือน</div>
-<button id="headProfile" class="headProfile" onclick="showTab('settings')" title="Profile">👤</button>
+<button id="headProfile" class="headProfile" onclick="openProfile()" title="Profile" aria-label="Profile">👤</button>
 <div class="langs">
 <button data-lang="my" onclick="setLang('my')">🇲🇲</button>
 <button data-lang="th" onclick="setLang('th')">🇹🇭</button>
@@ -270,15 +280,21 @@ function avatarHtml(name,photo,cls){return photo?`<span class="avatar ${cls||''}
 function cutterObj(name){return cutters.find(c=>c.name===name)||{name:name||'-',shift:'',photo:''}}
 function cutterAvatar(name,cls){const c=cutterObj(name);return avatarHtml(c.name,c.photo,cls)}
 function renderHeadProfile(){const e=document.getElementById('headProfile');if(!e)return;
- e.innerHTML=profile.photo?`<img src="${profile.photo}" alt="">`:initials(profile.name)}
+ e.innerHTML=(profile.photo?`<img src="${profile.photo}" alt="">`:initials(profile.name))+'<span class="editBadge">✏️</span>'}
+function openProfile(){showTab('settings');setTimeout(()=>{const c=document.getElementById('profileCard');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});const n=document.getElementById('profName');if(n)n.focus({preventScroll:true})},80)}
+function pickPhoto(target){try{if(window.AndroidBlade&&AndroidBlade.pickPhoto){AndroidBlade.pickPhoto(target);return}}catch(e){}
+ const id=target==='profile'?'profilePhotoInput':'cutterPhotoInput-'+target.slice(7);const el=document.getElementById(id);if(el)el.click()}
+window.onNativePhoto=function(target,url){if(!url)return;
+ if(target==='profile'){profile.photo=url;saveProfileData();renderAll();openProfile();toast('📸 '+t('saved'));return}
+ if(target.indexOf('cutter:')===0){const c=cutters.find(x=>x.id===target.slice(7));if(c){c.photo=url;saveCutters();renderAll();openProfile();toast('📸 '+c.name)}}}
 function compressPhoto(file,cb){if(!file)return;const rd=new FileReader();
  rd.onload=()=>{const img=new Image();img.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=160;
   const x=c.getContext('2d'),m=Math.min(img.width,img.height);
   x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,160,160);
   cb(c.toDataURL('image/jpeg',0.72))}catch(e){toast('⚠️ Photo error')}};
   img.src=rd.result};rd.readAsDataURL(file)}
-function onProfilePhoto(input){compressPhoto(input.files&&input.files[0],url=>{profile.photo=url;saveProfileData();renderAll();toast('📸 '+t('saved'))})}
-function onCutterPhoto(id,input){compressPhoto(input.files&&input.files[0],url=>{const c=cutters.find(x=>x.id===id);if(c){c.photo=url;saveCutters();renderAll();toast('📸 '+c.name)}})}
+function onProfilePhoto(input){const f=input.files&&input.files[0];input.value='';compressPhoto(f,url=>{profile.photo=url;saveProfileData();renderAll();openProfile();toast('📸 '+t('saved'))})}
+function onCutterPhoto(id,input){const f=input.files&&input.files[0];input.value='';compressPhoto(f,url=>{const c=cutters.find(x=>x.id===id);if(c){c.photo=url;saveCutters();renderAll();openProfile();toast('📸 '+c.name)}})}
 /* stats */
 function sum(rs){return rs.reduce((a,r)=>a+(+r.pigs||0),0)}
 function avg(rs){return rs.length?sum(rs)/rs.length:0}
@@ -625,7 +641,7 @@ function mergeRemote(v){if(!v)return;
 async function cloudSync(manual){if(!AUTH)return;syncState='syncing';if(manual)renderSettings();
  try{const gr=await cloudFetch('/rest/v1/app_config?select=value&key=eq.'+encodeURIComponent(cloudKey()));
   if(gr.ok){const rows=await gr.json();if(rows.length&&rows[0].value)mergeRemote(rows[0].value)}
-  const payload={records:records.filter(r=>!r.sample),cutters,deleted,broken,deletedBroken,farms,farmsTs,profile,extra,updatedAt:Date.now(),app:'blade-v4'};
+  const payload={records:records.filter(r=>!r.sample),cutters,deleted,broken,deletedBroken,farms,farmsTs,profile,extra,updatedAt:Date.now(),app:'blade-v41'};
   const pr=await cloudFetch('/rest/v1/app_config?on_conflict=key',{method:'POST',
    headers:{'Content-Type':'application/json',Prefer:'resolution=merge-duplicates'},
    body:JSON.stringify({key:cloudKey(),value:payload})});
@@ -650,11 +666,11 @@ async function authAction(mode){
 function logoutBlade(){AUTH=null;syncState='off';saveAuth();renderSettings()}
 function renderSettings(){
  document.getElementById('tab-settings').innerHTML=`
- <div class="card"><h3>${t('profile')}</h3>
-  <div class="profileBanner">${avatarHtml(profile.name,profile.photo,'lg')}
+ <div class="card" id="profileCard"><h3>${t('profile')}</h3>
+  <div class="profileBanner profileHero" onclick="pickPhoto('profile')" role="button" aria-label="Choose profile photo">${avatarHtml(profile.name,profile.photo,'lg')}
    <div><b>${esc(profile.name||'-')}</b><span>${esc(profile.role||'')} ${profile.shift?'• '+esc(profile.shift):''}</span>
    <span>${AUTH?'✅ '+esc(AUTH.email):'☁️ '+t('account')}</span></div></div>
-  <label>${t('photo')}</label><input type="file" accept="image/*" onchange="onProfilePhoto(this)">
+  <label>${t('photo')}</label><button type="button" class="photoBtn" onclick="pickPhoto('profile')">📸 ${t('photo')}<input id="profilePhotoInput" type="file" accept="image/*" onchange="onProfilePhoto(this)" onclick="event.stopPropagation()"></button>
   <label>${t('profileName')}</label><input id="profName" value="${esc(profile.name||'')}">
   <div class="row"><div><label>${t('role')}</label><input id="profRole" value="${esc(profile.role||'')}" placeholder="Team leader"></div>
   <div><label>${t('shift')}</label><select id="profShift"><option ${profile.shift==='กะ 1'?'selected':''}>กะ 1</option><option ${profile.shift==='กะ 2'?'selected':''}>กะ 2</option></select></div></div>
@@ -676,7 +692,7 @@ function renderSettings(){
   ${cutters.map(c=>`<div class="rec">${avatarHtml(c.name,c.photo)}<b>${esc(c.name)}</b> <span class="pill s">${esc(c.shift)}</span>
    <div class="row" style="margin-top:8px"><input id="rn-${c.id}" value="${esc(c.name)}">
    <select id="rs-${c.id}"><option ${c.shift==='กะ 1'?'selected':''}>กะ 1</option><option ${c.shift==='กะ 2'?'selected':''}>กะ 2</option></select></div>
-   <label>${t('photo')}</label><input type="file" accept="image/*" onchange="onCutterPhoto('${c.id}',this)">
+   <label>${t('photo')}</label><button type="button" class="photoBtn" onclick="pickPhoto('cutter:${c.id}')">📸 ${t('photo')}<input id="cutterPhotoInput-${c.id}" type="file" accept="image/*" onchange="onCutterPhoto('${c.id}',this)" onclick="event.stopPropagation()"></button>
    <div style="display:flex;gap:8px;margin-top:8px">
     <button class="iconbtn" onclick="renameCutter('${c.id}')">✏️ ${t('rename')}</button>
     <button class="iconbtn" onclick="delCutter('${c.id}')">🗑️ ${t('del')}</button></div></div>`).join('')}
@@ -695,7 +711,7 @@ function renderSettings(){
    <div id="authMsg" class="note" style="margin-top:8px"></div>`}
   <p class="note">မဝင်ထားလည်း မှတ်တမ်း ဒီဖုန်းထဲ မပျောက်ဘူး။ ဝင်ထားရင် ဖုန်းအသစ်မှာ Gmail တူတူနဲ့ ပြန်ဝင်ရုံနဲ့ ပြန်ရမယ်။ Password ဘယ်သူ့ကိုမှ မပို့ပါနဲ့။<br>
   ไม่เข้าสู่ระบบข้อมูลก็ปลอดภัยในเครื่องนี้ เข้าสู่ระบบแล้วเปลี่ยนเครื่องใช้ Gmail เดิมกู้คืนได้</p></div>
- <div class="card"><h3>🪚 Blade Report v4.0</h3>
+ <div class="card"><h3>🪚 Blade Report v4.1</h3>
   <p class="note">🌐 Website: kyaw5064.github.io/worker-helper-web/blade.html<br>
   📱 APK: blade-download.html (LINE ပို့ရန် link)</p></div>`;
 }
