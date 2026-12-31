@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="my"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>🚗 ကားပို့ကြို Car Transport v1.0</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Roboto,"Noto Sans Myanmar","Noto Sans Thai",sans-serif;background:linear-gradient(180deg,#0b1e3a,#071426 340px,#0a1526);color:#eef4ff;padding-bottom:96px}
+header{padding:16px 16px 8px;max-width:760px;margin:0 auto}
+.hero{background:linear-gradient(120deg,#ff7a18,#ff2e88,#7b2ff7,#00c2ff);background-size:300% 300%;animation:grad 8s ease infinite;border-radius:26px;padding:18px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+@keyframes grad{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero h1{margin:0;font-size:27px}.hero p{margin:6px 0 0;opacity:.95}
+.carRun{font-size:34px;display:inline-block;animation:drive 3s ease-in-out infinite}@keyframes drive{0%,100%{transform:translateX(0)}50%{transform:translateX(14px)}}
+.langs{display:flex;gap:8px;margin-top:12px}.langs button{flex:1;border:2px solid rgba(255,255,255,.5);background:rgba(255,255,255,.18);color:#fff;border-radius:14px;padding:10px;font-weight:800;font-size:15px;cursor:pointer}
+.langs button.on{background:#fff;color:#d81b60}
+main{max-width:760px;margin:0 auto;padding:8px 14px}
+.tab{display:none}.tab.on{display:block;animation:rise .35s ease}@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.card{background:linear-gradient(160deg,#152a4d,#101f3a);border:1px solid #27406e;border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 8px 22px rgba(0,0,0,.35);animation:rise .4s ease}
+.card h3{margin:0 0 10px;font-size:18px}
+.big{font-size:40px;font-weight:900;line-height:1.1}.money{color:#ffd54f}.green{color:#35e08a}.red{color:#ff6b81}.cyan{color:#4dd8ff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.stat{background:#0d1c36;border:1px solid #223c6b;border-radius:18px;padding:13px;text-align:center}
+.stat b{font-size:23px;display:block}.stat span{color:#9db4d8;font-size:13.5px}
+label{display:block;color:#9db4d8;font-size:14px;margin:11px 0 5px;font-weight:700}
+input,select,textarea{width:100%;padding:13px;border-radius:14px;border:1.5px solid #2b4a82;background:#0a1830;color:#fff;font-size:17px}
+.row{display:flex;gap:9px}.row>*{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0}
+.chip{border:1.5px solid #2b4a82;background:#0d2147;color:#dbeaff;border-radius:999px;padding:9px 13px;font-weight:800;cursor:pointer;font-size:15px}
+.chip.on{background:linear-gradient(120deg,#ff7a18,#ff2e88);color:#fff;border-color:transparent}
+.btn{width:100%;border:0;border-radius:16px;padding:16px;font-size:18px;font-weight:900;color:#fff;background:linear-gradient(120deg,#06c755,#00a6a6);cursor:pointer;margin-top:14px;box-shadow:0 8px 20px rgba(6,199,85,.35)}
+.btn:active{transform:scale(.98)}.btn.orange{background:linear-gradient(120deg,#ff7a18,#ff2e88)}.btn.blue{background:linear-gradient(120deg,#2979ff,#7b2ff7)}.btn.ghost{background:#16294e;box-shadow:none}
+.btn.sm{padding:11px;font-size:15px;margin-top:8px}
+.rec{background:#0d1c36;border:1px solid #223c6b;border-radius:18px;padding:13px;margin:10px 0}
+.rec b{font-size:17px}.note{color:#9db4d8;font-size:13.5px;line-height:1.65}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800;background:#223c6b;margin:2px}
+.pill.done{background:#0b4d33}.pill.going{background:#7a4a00}.pill.waiting{background:#6a1b9a}.pill.booked{background:#154a8a}.pill.returning{background:#006064}.pill.cancelled{background:#6b1220}
+.bar-row{display:flex;align-items:center;gap:8px;margin:7px 0}.bar-row span{width:104px;font-size:13.5px;color:#c8d9f5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{flex:1;height:15px;background:#0a1830;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#00c2ff,#35e08a);transition:width .9s ease}
+.bar.exp i{background:linear-gradient(90deg,#ff7a18,#ff2e88)}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(8,20,42,.97);border-top:1px solid #27406e;display:flex;z-index:50;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;color:#9db4d8;padding:10px 2px;font-size:13px;font-weight:800;cursor:pointer}
+nav button .ic{display:block;font-size:23px}nav button.on{color:#ffd54f}
+#toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(20px);background:#fff;color:#10203d;padding:12px 18px;border-radius:999px;font-weight:900;opacity:0;pointer-events:none;transition:.3s;z-index:99;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
+.avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(120deg,#ff7a18,#ff2e88);display:inline-flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;overflow:hidden;flex:none}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.profileHero{display:flex;gap:13px;align-items:center;background:linear-gradient(120deg,#1a3260,#3a1660);border-radius:18px;padding:14px;cursor:pointer}
+#loginOverlay{position:fixed;inset:0;background:linear-gradient(160deg,#071426,#2a0a4a 60%,#7a1030);z-index:200;display:none;align-items:center;justify-content:center;padding:18px}
+#loginOverlay.on{display:flex}
+.loginCard{width:100%;max-width:430px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:28px;padding:24px;backdrop-filter:blur(8px);animation:pop .45s ease;text-align:center}
+@keyframes pop{from{transform:scale(.9) translateY(24px);opacity:0}}
+.loginCard .carRun{font-size:58px}
+a{color:#4dd8ff}img.receipt{max-width:100%;border-radius:14px;margin-top:8px}
+@media print{nav,header .langs,.btn{display:none}body{background:#fff;color:#000;padding:0}.card{background:#fff;border-color:#ccc;box-shadow:none;color:#000}.stat{background:#fff}.note{color:#444}}
+</style></head><body>
+<header><div class="hero">
+<h1><span class="carRun">🚗</span> <span id="appTitle">ကားပို့ကြို</span> <small>v1.0</small></h1>
+<p id="appSub">လူပို့ လူကြို — ဝင်ငွေ / အသုံးစရိတ် / ကျန်ငွေ</p>
+<div class="langs">
+<button id="lang-my" onclick="setLang('my')">🇲🇲 မြန်မာ</button>
+<button id="lang-th" onclick="setLang('th')">🇹🇭 ไทย</button>
+<button id="lang-en" onclick="setLang('en')">🇬🇧 English</button></div>
+</div></header>
+<main>
+<section class="tab on" id="tab-dash"></section>
+<section class="tab" id="tab-trip"></section>
+<section class="tab" id="tab-exp"></section>
+<section class="tab" id="tab-history"></section>
+<section class="tab" id="tab-settings"></section>
+</main>
+<nav id="bottomNav"></nav>
+<div id="toast"></div>
+<div id="loginOverlay"><div class="loginCard">
+<div class="carRun">🚗💨</div>
+<h2 id="loginTitle">Gmail နဲ့ ဝင်ရန်</h2>
+<p class="note" id="loginNote">ဖုန်းပြောင်းလည်း မှတ်တမ်း မပျောက်အောင် cloud sync လုပ်ပေးမယ်</p>
+<label style="text-align:left">Gmail</label><input id="ovEmail" type="email" value="1999kzt999@gmail.com">
+<label style="text-align:left">Password</label><input id="ovPass" type="password" placeholder="••••••">
+<p class="note" id="ovMsg"></p>
+<button class="btn orange" onclick="authAction('login','ov')">🔐 <span class="loginBtnTxt">ဝင်မယ်</span></button>
+<button class="btn ghost sm" onclick="authAction('signup','ov')">အကောင့်အသစ် / สมัครใหม่</button>
+<button class="btn ghost sm" onclick="closeLogin()">နောက်မှ / Later</button>
+</div></div>
+<script>
+"use strict";
+const SB_URL="https://mrsawemgwhxituvomapj.supabase.co";
+const SB_KEY="sb_publishable_xg9RuyiXv8QjPRwh9EHMhQ_Xr0PN8Te";
+let lang=localStorage.getItem('car_lang')||'my';
+let AUTH=null,syncState='off',syncTimer=null;
+try{AUTH=JSON.parse(localStorage.getItem('car_auth')||'null')}catch(e){AUTH=null}
+syncState=AUTH?'idle':'off';
+const L={
+title:{my:'ကားပို့ကြို',th:'รถรับส่ง',en:'Car Transport'},
+sub:{my:'လူပို့ လူကြို — ဝင်ငွေ / အသုံးစရိတ် / ကျန်ငွေ',th:'รับส่งผู้โดยสาร — รายได้ / ค่าใช้จ่าย / คงเหลือ',en:'Passenger pickup — income / expenses / balance'},
+dash:{my:'ဘုတ်',th:'แดชบอร์ด',en:'Board'},trip:{my:'ခရီး',th:'เที่ยว',en:'Trip'},exp:{my:'အသုံးစရိတ်',th:'ค่าใช้จ่าย',en:'Expenses'},
+history:{my:'မှတ်တမ်း',th:'ประวัติ',en:'History'},settings:{my:'ဆက်တင်',th:'ตั้งค่า',en:'Settings'},
+todayInc:{my:'ဒီနေ့ ဝင်ငွေ',th:'รายได้วันนี้',en:'Income today'},todayExp:{my:'ဒီနေ့ အသုံးစရိတ်',th:'ค่าใช้จ่ายวันนี้',en:'Expenses today'},
+profit:{my:'ကျန်ငွေ (အမြတ်)',th:'คงเหลือ (กำไร)',en:'Remaining (profit)'},week:{my:'ဒီအပတ်',th:'สัปดาห์นี้',en:'This week'},month:{my:'ဒီလ',th:'เดือนนี้',en:'This month'},
+trips:{my:'ခရီး',th:'เที่ยว',en:'trips'},km:{my:'ကီလိုမီတာ',th:'กม.',en:'km'},avgTrip:{my:'ခရီး ၁ ခု ပျမ်းမျှ',th:'เฉลี่ย/เที่ยว',en:'Avg / trip'},
+unpaid:{my:'မရသေးငွေ',th:'ค้างชำระ',en:'Unpaid balances'},fuelKm:{my:'ဆီဖိုး / km',th:'ค่าน้ำมัน/กม.',en:'Fuel cost / km'},
+vsYday:{my:'မနေ့ကနဲ့',th:'เทียบเมื่อวาน',en:'vs yesterday'},vsWeek:{my:'ပြီးခဲ့တဲ့အပတ်နဲ့',th:'เทียบสัปดาห์ก่อน',en:'vs last week'},vsMonth:{my:'ပြီးခဲ့တဲ့လနဲ့',th:'เทียบเดือนก่อน',en:'vs last month'},
+more:{my:'ပို',th:'มากกว่า',en:'more'},less:{my:'နည်း',th:'น้อยกว่า',en:'less'},
+topRoutes:{my:'🛣️ အသွားများဆုံး လမ်းကြောင်း',th:'🛣️ เส้นทางยอดนิยม',en:'🛣️ Top routes'},
+topCust:{my:'👥 ဖောက်သည်အများ',th:'👥 ลูกค้าประจำ',en:'👥 Top customers'},
+last14:{my:'📈 နောက်ဆုံး ၁၄ ရက် ဝင်ငွေ',th:'📈 รายได้ 14 วันล่าสุด',en:'📈 Income last 14 days'},
+active:{my:'🚗 သွားနေဆဲ / စောင့်နေဆဲ',th:'🚗 กำลังวิ่ง/รอ',en:'🚗 Active trips'},
+date:{my:'ရက်စွဲ',th:'วันที่',en:'Date'},time:{my:'အချိန်',th:'เวลา',en:'Time'},
+customer:{my:'ဖောက်သည်အမည်',th:'ชื่อลูกค้า',en:'Customer name'},phone:{my:'ဖုန်း',th:'โทรศัพท์',en:'Phone'},
+pax:{my:'လူဦးရေ',th:'จำนวนผู้โดยสาร',en:'Passengers'},from:{my:'ဘယ်ကနေ',th:'จาก',en:'From'},to:{my:'ဘယ်ကို',th:'ไป',en:'To'},
+fare:{my:'ကားခ (฿)',th:'ค่าโดยสาร (฿)',en:'Fare (฿)'},deposit:{my:'စရံငွေ (฿)',th:'มัดจำ (฿)',en:'Deposit (฿)'},paid:{my:'ရပြီးငွေ (฿)',th:'จ่ายแล้ว (฿)',en:'Paid (฿)'},
+remaining:{my:'ကျန်ငွေ',th:'คงเหลือ',en:'Remaining'},note:{my:'မှတ်ချက်',th:'หมายเหตุ',en:'Note'},
+status:{my:'အခြေအနေ',th:'สถานะ',en:'Status'},
+booked:{my:'📅 ကြိုမှာထား',th:'📅 จองแล้ว',en:'📅 Booked'},going:{my:'🚗 သွားနေပြီ',th:'🚗 กำลังไป',en:'🚗 Going'},
+waiting:{my:'⏳ စောင့်နေတယ်',th:'⏳ รออยู่',en:'⏳ Waiting'},returning:{my:'↩️ ပြန်လာနေပြီ',th:'↩️ กำลังกลับ',en:'↩️ Returning'},
+done:{my:'✅ ပြီးပြီ',th:'✅ เสร็จ',en:'✅ Done'},cancelled:{my:'❌ ပယ်ဖျက်',th:'❌ ยกเลิก',en:'❌ Cancelled'},
+saveTrip:{my:'💾 ခရီး သိမ်းမယ်',th:'💾 บันทึกเที่ยว',en:'💾 Save trip'},saved:{my:'✅ သိမ်းပြီးပြီ',th:'✅ บันทึกแล้ว',en:'✅ Saved'},
+gps:{my:'📍 ကြိုနေရာ GPS ယူမယ်',th:'📍 จับ GPS จุดรับ',en:'📍 Capture pickup GPS'},map:{my:'🗺️ မြေပုံ ဖွင့်မယ်',th:'🗺️ เปิดแผนที่',en:'🗺️ Open map'},
+waitRate:{my:'စောင့်ခ (฿/နာရီ)',th:'ค่ารอ (฿/ชม.)',en:'Waiting fee (฿/hour)'},waitMin:{my:'စောင့်ချိန် (မိနစ်)',th:'เวลารอ (นาที)',en:'Waiting (min)'},waitFee:{my:'စောင့်ခ',th:'ค่ารอ',en:'Waiting fee'},
+depart:{my:'ထွက်ချိန်',th:'ออกเดินทาง',en:'Depart'},arrive:{my:'ရောက်ချိန်',th:'ถึง',en:'Arrive'},duration:{my:'ကြာချိန်',th:'ระยะเวลา',en:'Duration'},
+expType:{my:'အသုံးစရိတ် အမျိုးအစား',th:'ประเภทค่าใช้จ่าย',en:'Expense type'},amount:{my:'ပမာဏ (฿)',th:'จำนวน (฿)',en:'Amount (฿)'},
+fuel:{my:'⛽ ဆီဖိုး',th:'⛽ น้ำมัน',en:'⛽ Fuel'},toll:{my:'🛣️ လမ်းခ (ทางด่วน)',th:'🛣️ ทางด่วน',en:'🛣️ Toll'},parking:{my:'🅿️ ပါကင်ခ',th:'🅿️ ที่จอดรถ',en:'🅿️ Parking'},
+food:{my:'🍜 စားစရိတ်',th:'🍜 อาหาร',en:'🍜 Food'},repair:{my:'🔧 ပြင်ဆင်ခ',th:'🔧 ซ่อม',en:'🔧 Repair'},wash:{my:'🧽 ကားဆေး',th:'🧽 ล้างรถ',en:'🧽 Wash'},
+insurance:{my:'🛡️ အာမခံ',th:'🛡️ ประกัน',en:'🛡️ Insurance'},installment:{my:'💳 ကားအရစ်ကျ',th:'💳 ค่างวดรถ',en:'💳 Installment'},other:{my:'📦 အခြား',th:'📦 อื่นๆ',en:'📦 Other'},
+saveExp:{my:'💾 အသုံးစရိတ် သိမ်းမယ်',th:'💾 บันทึกค่าใช้จ่าย',en:'💾 Save expense'},
+receipt:{my:'🧾 ပြေစာပုံ (ဒီဖုန်းထဲပဲ)',th:'🧾 รูปใบเสร็จ (ในเครื่องนี้)',en:'🧾 Receipt photo (this phone only)'},
+search:{my:'🔍 ရှာမယ် (အမည်/နေရာ/ရက်)',th:'🔍 ค้นหา',en:'🔍 Search'},edit:{my:'ပြင်',th:'แก้',en:'Edit'},del:{my:'ဖျက်',th:'ลบ',en:'Delete'},
+confirmDel:{my:'ဖျက်မလား?',th:'ลบรายการนี้?',en:'Delete this?'},noData:{my:'မှတ်တမ်း မရှိသေးဘူး — “ခရီး” မှာ စမှတ်ပါ',th:'ยังไม่มีข้อมูล',en:'No records yet — start in Trip'},
+all:{my:'အားလုံး',th:'ทั้งหมด',en:'All'},today:{my:'ဒီနေ့',th:'วันนี้',en:'Today'},
+account:{my:'☁️ Gmail နဲ့ ဝင်ရန် (cloud sync)',th:'☁️ เข้าสู่ระบบ Gmail',en:'☁️ Gmail login (cloud sync)'},
+login:{my:'ဝင်မယ်',th:'เข้าสู่ระบบ',en:'Log in'},logout:{my:'ထွက်မယ်',th:'ออก',en:'Log out'},syncNow:{my:'☁️ အခု sync',th:'☁️ Sync ตอนนี้',en:'☁️ Sync now'},
+profile:{my:'👤 ကိုယ့် Profile',th:'👤 โปรไฟล์',en:'👤 My profile'},profileName:{my:'နာမည်',th:'ชื่อ',en:'Name'},carPlate:{my:'ကားနံပါတ် / ကားအမည်',th:'ทะเบียนรถ',en:'Car plate / name'},
+photo:{my:'📸 ပုံရွေးရန်',th:'📸 เลือกรูป',en:'📸 Choose photo'},saveProfile:{my:'💾 Profile သိမ်းမယ်',th:'💾 บันทึกโปรไฟล์',en:'💾 Save profile'},
+places:{my:'📍 နေရာအမည်များ (preset)',th:'📍 สถานที่ (preset)',en:'📍 Place presets'},addPlace:{my:'➕ နေရာ ထည့်မယ်',th:'➕ เพิ่มสถานที่',en:'➕ Add place'},
+report:{my:'📤 အစီရင်ခံစာ / မျှဝေ',th:'📤 รายงาน/แชร์',en:'📤 Report / share'},reportMonth:{my:'အစီရင်ခံမယ့်လ',th:'เดือนรายงาน',en:'Report month'},
+line:{my:'💚 LINE နဲ့ ပို့ရန်',th:'💚 ส่ง LINE',en:'💚 Send via LINE'},copy:{my:'📋 ကူးယူရန်',th:'📋 คัดลอก',en:'📋 Copy'},copied:{my:'✅ ကူးပြီးပြီ',th:'✅ คัดลอกแล้ว',en:'✅ Copied'},
+csv:{my:'⬇️ CSV ထုတ်ရန်',th:'⬇️ CSV',en:'⬇️ Download CSV'},print:{my:'🖨️ ပုံနှိပ်ရန်',th:'🖨️ พิมพ์',en:'🖨️ Print'},
+receiptShare:{my:'🧾 ပြေစာ ပို့မယ်',th:'🧾 ส่งใบเสร็จ',en:'🧾 Send receipt'},call:{my:'📞 ဖုန်းဆက်',th:'📞 โทร',en:'📞 Call'},
+total:{my:'စုစုပေါင်း',th:'รวม',en:'Total'},income:{my:'ဝင်ငွေ',th:'รายได้',en:'Income'},expense:{my:'အသုံးစရိတ်',th:'ค่าใช้จ่าย',en:'Expenses'}
+};
+function t(k){return (L[k]&&L[k][lang])||k}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2600)}
+function todayStr(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function nowTime(){const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function addDays(s,n){const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return todayStr(d)}
+function fmt(n){return Math.round(+n||0).toLocaleString('en-US')}
+function money(n){return '฿'+fmt(n)}
+function load(k,f){try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(f))}catch(e){return f}}
+let trips=load('car_trips_v1',[]),expenses=load('car_expenses_v1',[]),deleted=load('car_deleted_v1',[]),deletedExp=load('car_deleted_exp_v1',[]);
+let places=load('car_places_v1',null);if(!places||!places.length)places=['အဆောင် (หอพัก)','စက်ရုံ (โรงงาน)','ဈေး (ตลาด)','ဆေးရုံ (โรงพยาบาล)','လေဆိပ် (สนามบิน)','ဘူတာ (สถานี)','မြို့ (ในเมือง)','အိမ် (บ้าน)'];
+let placesTs=load('car_places_ts_v1',0);
+let profile=load('car_profile_v1',{name:'ကျော် (Kyaw)',plate:'',photo:'',ts:0});
+let settings=load('car_settings_v1',{waitRate:100,ts:0});
+let editTripId=null,editExpId=null,histFilter='all',histSearch='',reportMonth=todayStr().slice(0,7),formGps=null,formReceipt='';
+function saveTrips(){localStorage.setItem('car_trips_v1',JSON.stringify(trips));scheduleSync()}
+function saveExpenses(){try{localStorage.setItem('car_expenses_v1',JSON.stringify(expenses))}catch(e){toast('⚠️ Storage full — receipt photo too big')}scheduleSync()}
+function saveDeleted(){localStorage.setItem('car_deleted_v1',JSON.stringify(deleted));localStorage.setItem('car_deleted_exp_v1',JSON.stringify(deletedExp))}
+function savePlaces(){placesTs=Date.now();localStorage.setItem('car_places_v1',JSON.stringify(places));localStorage.setItem('car_places_ts_v1',JSON.stringify(placesTs));scheduleSync()}
+function saveProfileData(){profile.ts=Date.now();localStorage.setItem('car_profile_v1',JSON.stringify(profile));scheduleSync()}
+function saveSettings(){settings.ts=Date.now();localStorage.setItem('car_settings_v1',JSON.stringify(settings));scheduleSync()}
+function waitFee(tr){return Math.round((+tr.waitMin||0)/60*(+tr.waitRate||settings.waitRate||0))}
+function tripIncome(tr){return tr.status==='cancelled'?0:(+tr.fare||0)+waitFee(tr)}
+function tripRemaining(tr){return tripIncome(tr)-(+tr.deposit||0)-(+tr.paid||0)}
+function inRange(d,a,b){return d>=a&&d<=b}
+function periodStats(a,b){const ts=trips.filter(x=>inRange(x.date,a,b)),es=expenses.filter(x=>inRange(x.date,a,b));
+ const inc=ts.reduce((s,x)=>s+tripIncome(x),0),exp=es.reduce((s,x)=>s+(+x.amount||0),0),km=ts.reduce((s,x)=>s+(+x.km||0),0);
+ const fuel=es.filter(x=>x.type==='fuel').reduce((s,x)=>s+(+x.amount||0),0);
+ return{inc,exp,profit:inc-exp,km,n:ts.filter(x=>x.status!=='cancelled').length,fuel};}
+function weekRange(offset){const now=new Date();const day=(now.getDay()+6)%7;const mon=new Date(now);mon.setDate(now.getDate()-day+offset*7);const sun=new Date(mon);sun.setDate(mon.getDate()+6);return[todayStr(mon),todayStr(sun)]}
+function monthRange(offset){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+offset);const e=new Date(d.getFullYear(),d.getMonth()+1,0);return[todayStr(d),todayStr(e)]}
+function cmp(now,base){if(!base)return '<span class="note">—</span>';const diff=now-base,pct=Math.round(diff/Math.abs(base)*100);
+ return diff>=0?`<span class="green">▲ +${money(diff)} (+${pct}%) ${t('more')}</span>`:`<span class="red">▼ ${money(diff)} (${pct}%) ${t('less')}</span>`}
+function bars(items,cls){if(!items.length)return `<p class="note">${t('noData')}</p>`;const max=Math.max(...items.map(i=>i.v),1);
+ return items.map(i=>`<div class="bar-row"><span>${esc(i.k)}</span><div class="bar ${cls||''}"><i data-w="${Math.round(i.v/max*100)}"></i></div><b>${money(i.v)}</b></div>`).join('')}
+function animateBars(){document.querySelectorAll('.bar i[data-w]').forEach(el=>requestAnimationFrame(()=>el.style.width=el.dataset.w+'%'));
+ document.querySelectorAll('[data-count]').forEach(el=>{const target=+el.dataset.count||0,t0=performance.now();
+  const step=now=>{const p=Math.min(1,(now-t0)/800);el.textContent=money(target*p);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+function statusPill(s){return `<span class="pill ${s}">${t(s)}</span>`}
+function tripCard(tr,actions){const rem=tripRemaining(tr);
+ return `<div class="rec"><b>${esc(tr.customer||'-')}</b> ${statusPill(tr.status)} <span class="pill">👥 ${tr.pax||1}</span>
+ <div>📍 ${esc(tr.from||'-')} ➜ ${esc(tr.to||'-')} ${tr.km?'• '+tr.km+' km':''}</div>
+ <div class="note">📅 ${tr.date} ${tr.time||''} ${tr.depart?'• 🚗 '+tr.depart:''} ${tr.arrive?'➜ '+tr.arrive:''} ${tr.waitMin?'• ⏳ '+tr.waitMin+' min ('+money(waitFee(tr))+')':''}</div>
+ <div>💰 ${money(tripIncome(tr))} <span class="note">(${t('deposit')} ${money(tr.deposit)} • ${t('paid')} ${money(tr.paid)})</span>
+ ${rem>0?`<b class="red">${t('remaining')} ${money(rem)}</b>`:rem<0?`<b class="cyan">+${money(-rem)}</b>`:`<b class="green">✅</b>`}</div>
+ ${tr.note?`<div class="note">${esc(tr.note)}</div>`:''}
+ ${tr.gps?`<a target="_blank" href="https://www.google.com/maps?q=${tr.gps.lat},${tr.gps.lng}">${t('map')}</a>`:''}
+ ${tr.phone?` <a href="tel:${esc(tr.phone)}">${t('call')} ${esc(tr.phone)}</a>`:''}
+ ${actions?`<div class="chips">
+ ${['going','waiting','returning','done'].map(s=>`<button class="chip ${tr.status===s?'on':''}" onclick="setStatus('${tr.id}','${s}')">${t(s)}</button>`).join('')}
+ <button class="chip" onclick="shareReceipt('${tr.id}')">${t('receiptShare')}</button>
+ <button class="chip" onclick="editTrip('${tr.id}')">✏️ ${t('edit')}</button>
+ <button class="chip" onclick="delTrip('${tr.id}')">🗑️ ${t('del')}</button></div>`:''}</div>`}
+function renderDash(){const td=todayStr(),y=addDays(td,-1);
+ const T=periodStats(td,td),Y=periodStats(y,y),W=periodStats(...weekRange(0)),LW=periodStats(...weekRange(-1)),M=periodStats(...monthRange(0)),LM=periodStats(...monthRange(-1));
+ const unpaid=trips.filter(x=>x.status!=='cancelled'&&tripRemaining(x)>0);
+ const unpaidSum=unpaid.reduce((s,x)=>s+tripRemaining(x),0);
+ const active=trips.filter(x=>['booked','going','waiting','returning'].includes(x.status)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ const routes={},cust={};trips.filter(x=>x.status!=='cancelled').forEach(x=>{const r=(x.from||'-')+' ➜ '+(x.to||'-');routes[r]=(routes[r]||0)+tripIncome(x);if(x.customer)cust[x.customer]=(cust[x.customer]||0)+tripIncome(x)});
+ const topR=Object.entries(routes).map(([k,v])=>({k,v})).sort((a,b)=>b.v-a.v).slice(0,5);
+ const topC=Object.entries(cust).map(([k,v])=>({k,v})).sort((a,b)=>b.v-a.v).slice(0,5);
+ const last14=[];for(let i=13;i>=0;i--){const d=addDays(td,-i);last14.push({k:d.slice(5),v:periodStats(d,d).inc})}
+ document.getElementById('tab-dash').innerHTML=`
+ <div class="card"><h3>🌅 ${t('todayInc')}</h3><div class="big money" data-count="${T.inc}">${money(T.inc)}</div>
+ <div>${t('vsYday')}: ${cmp(T.inc,Y.inc)}</div>
+ <div class="grid" style="margin-top:12px">
+ <div class="stat"><b class="red">${money(T.exp)}</b><span>${t('todayExp')}</span></div>
+ <div class="stat"><b class="${T.profit>=0?'green':'red'}">${money(T.profit)}</b><span>${t('profit')}</span></div>
+ <div class="stat"><b>${T.n}</b><span>${t('trips')}</span></div>
+ <div class="stat"><b>${fmt(T.km)}</b><span>${t('km')}</span></div>
+ <div class="stat"><b>${T.n?money(T.inc/T.n):'฿0'}</b><span>${t('avgTrip')}</span></div>
+ <div class="stat"><b class="red">${money(unpaidSum)}</b><span>${t('unpaid')} (${unpaid.length})</span></div></div></div>
+ <div class="card"><h3>📅 ${t('week')} / ${t('month')}</h3>
+ <div class="grid">
+ <div class="stat"><b class="green">${money(W.profit)}</b><span>${t('week')} ${t('profit')}</span><div class="note">${t('income')} ${money(W.inc)} • ${t('expense')} ${money(W.exp)}<br>${cmp(W.profit,LW.profit)}</div></div>
+ <div class="stat"><b class="green">${money(M.profit)}</b><span>${t('month')} ${t('profit')}</span><div class="note">${t('income')} ${money(M.inc)} • ${t('expense')} ${money(M.exp)}<br>${cmp(M.profit,LM.profit)}</div></div>
+ <div class="stat"><b>${M.n}</b><span>${t('month')} ${t('trips')} • ${fmt(M.km)} km</span></div>
+ <div class="stat"><b>${M.km?money(M.fuel/M.km):'฿0'}</b><span>${t('fuelKm')} (${t('month')})</span></div></div></div>
+ ${active.length?`<div class="card"><h3>${t('active')}</h3>${active.map(x=>tripCard(x,true)).join('')}</div>`:''}
+ ${unpaid.length?`<div class="card"><h3>💸 ${t('unpaid')}</h3>${unpaid.map(x=>tripCard(x,true)).join('')}</div>`:''}
+ <div class="card"><h3>${t('last14')}</h3>${bars(last14)}</div>
+ <div class="card"><h3>${t('topRoutes')}</h3>${bars(topR)}</div>
+ <div class="card"><h3>${t('topCust')}</h3>${bars(topC)}</div>`;
+ animateBars();}
+function placeChips(field){return `<div class="chips">${places.map(p=>`<button type="button" class="chip" onclick="setPlace('${field}',this.dataset.p)" data-p="${esc(p)}">${esc(p)}</button>`).join('')}</div>`}
+function setPlace(field,p){document.getElementById(field).value=p;const next=field==='trFrom'?'trTo':'trKm';const el=document.getElementById(next);if(el)el.focus()}
+function renderTrip(){const tr=editTripId?trips.find(x=>x.id===editTripId):null;formGps=tr&&tr.gps?tr.gps:formGps;
+ document.getElementById('tab-trip').innerHTML=`<div class="card"><h3>🚗 ${t('trip')}</h3>
+ <div class="row"><div><label>${t('date')}</label><input id="trDate" type="date" value="${tr?tr.date:todayStr()}"></div>
+ <div><label>${t('time')}</label><input id="trTime" type="time" value="${tr?tr.time||'':nowTime()}"></div></div>
+ <label>${t('customer')}</label><input id="trCustomer" value="${esc(tr?tr.customer||'':'')}" onkeydown="if(event.key==='Enter')document.getElementById('trPhone').focus()">
+ <div class="row"><div><label>${t('phone')}</label><input id="trPhone" type="tel" value="${esc(tr?tr.phone||'':'')}"></div>
+ <div><label>${t('pax')}</label><input id="trPax" type="number" min="1" value="${tr?tr.pax||1:1}"></div></div>
+ <label>${t('from')}</label><input id="trFrom" value="${esc(tr?tr.from||'':'')}">${placeChips('trFrom')}
+ <label>${t('to')}</label><input id="trTo" value="${esc(tr?tr.to||'':'')}">${placeChips('trTo')}
+ <button class="btn blue sm" onclick="captureGps()">${t('gps')}</button><p class="note" id="gpsMsg">${formGps?'📍 '+formGps.lat.toFixed(5)+', '+formGps.lng.toFixed(5):''}</p>
+ <div class="row"><div><label>${t('km')}</label><input id="trKm" type="number" min="0" step="0.1" value="${tr?tr.km||'':''}"></div>
+ <div><label>${t('fare')}</label><input id="trFare" type="number" min="0" value="${tr?tr.fare||'':''}" oninput="calcRemain()"></div></div>
+ <div class="chips">${[100,200,300,500,800,1000,1500,2000].map(v=>`<button type="button" class="chip" onclick="document.getElementById('trFare').value=${v};calcRemain()">฿${v}</button>`).join('')}</div>
+ <div class="row"><div><label>${t('deposit')}</label><input id="trDeposit" type="number" min="0" value="${tr?tr.deposit||0:0}" oninput="calcRemain()"></div>
+ <div><label>${t('paid')}</label><input id="trPaid" type="number" min="0" value="${tr?tr.paid||0:0}" oninput="calcRemain()"></div></div>
+ <div class="row"><div><label>${t('waitMin')}</label><input id="trWaitMin" type="number" min="0" value="${tr?tr.waitMin||0:0}" oninput="calcRemain()"></div>
+ <div><label>${t('waitRate')}</label><input id="trWaitRate" type="number" min="0" value="${tr?tr.waitRate||settings.waitRate:settings.waitRate}" oninput="calcRemain()"></div></div>
+ <p id="remainMsg" style="font-weight:900"></p>
+ <label>${t('status')}</label><select id="trStatus">${['booked','going','waiting','returning','done','cancelled'].map(s=>`<option value="${s}" ${tr&&tr.status===s?'selected':''}>${t(s)}</option>`).join('')}</select>
+ <div class="row"><div><label>${t('depart')}</label><input id="trDepart" type="time" value="${tr?tr.depart||'':''}"></div>
+ <div><label>${t('arrive')}</label><input id="trArrive" type="time" value="${tr?tr.arrive||'':''}"></div></div>
+ <label>${t('note')}</label><input id="trNote" value="${esc(tr?tr.note||'':'')}">
+ <button class="btn orange" onclick="saveTripForm()">${t('saveTrip')}</button>
+ ${editTripId?`<button class="btn ghost sm" onclick="editTripId=null;formGps=null;renderTrip()">✖ Cancel edit</button>`:''}
+ </div>`;calcRemain();}
+function calcRemain(){const el=document.getElementById('remainMsg');if(!el)return;
+ const fare=+document.getElementById('trFare').value||0,dep=+document.getElementById('trDeposit').value||0,paid=+document.getElementById('trPaid').value||0;
+ const wm=+document.getElementById('trWaitMin').value||0,wr=+document.getElementById('trWaitRate').value||0,wf=Math.round(wm/60*wr);
+ const total=fare+wf,rem=total-dep-paid;
+ el.innerHTML=`${t('waitFee')} ${money(wf)} • ${t('total')} ${money(total)} • <span class="${rem>0?'red':'green'}">${t('remaining')} ${money(rem)}</span>`}
+function captureGps(){const m=document.getElementById('gpsMsg');m.textContent='📍 …';
+ if(!navigator.geolocation){m.textContent='⚠️ GPS not supported';return}
+ navigator.geolocation.getCurrentPosition(p=>{formGps={lat:p.coords.latitude,lng:p.coords.longitude};
+  m.innerHTML=`📍 ${formGps.lat.toFixed(5)}, ${formGps.lng.toFixed(5)} <a target="_blank" href="https://www.google.com/maps?q=${formGps.lat},${formGps.lng}">${t('map')}</a>`},
+  e=>{m.textContent='⚠️ GPS: '+e.message+' — Location permission ဖွင့်ပါ'},{enableHighAccuracy:true,timeout:12000})}
+function saveTripForm(){const v=id=>document.getElementById(id).value;
+ const data={date:v('trDate')||todayStr(),time:v('trTime'),customer:v('trCustomer').trim(),phone:v('trPhone').trim(),pax:+v('trPax')||1,
+ from:v('trFrom').trim(),to:v('trTo').trim(),km:+v('trKm')||0,fare:+v('trFare')||0,deposit:+v('trDeposit')||0,paid:+v('trPaid')||0,
+ waitMin:+v('trWaitMin')||0,waitRate:+v('trWaitRate')||0,status:v('trStatus'),depart:v('trDepart'),arrive:v('trArrive'),note:v('trNote').trim(),gps:formGps,ts:Date.now()};
+ if(!data.from&&!data.to&&!data.fare){toast('⚠️ '+t('from')+' / '+t('to')+' / '+t('fare'));return}
+ if(editTripId){const i=trips.findIndex(x=>x.id===editTripId);if(i>=0)trips[i]=Object.assign({},trips[i],data);editTripId=null}
+ else trips.push(Object.assign({id:'t'+Date.now()+Math.random().toString(36).slice(2,6)},data));
+ formGps=null;saveTrips();toast(t('saved'));renderAll();showTab('dash')}
+function setStatus(id,s){const tr=trips.find(x=>x.id===id);if(!tr)return;const now=nowTime();
+ if(s==='going'&&!tr.depart)tr.depart=now;
+ if(s==='waiting')tr.waitStart=Date.now();
+ if(tr.status==='waiting'&&s!=='waiting'&&tr.waitStart){tr.waitMin=(+tr.waitMin||0)+Math.max(1,Math.round((Date.now()-tr.waitStart)/60000));tr.waitStart=null}
+ if(s==='done'){tr.arrive=now;if(tripRemaining(tr)>0&&confirm(t('remaining')+' '+money(tripRemaining(tr))+' — ရပြီလား? / จ่ายครบแล้ว?'))tr.paid=(+tr.paid||0)+tripRemaining(tr)}
+ tr.status=s;tr.ts=Date.now();saveTrips();toast(t(s));renderAll()}
+function editTrip(id){editTripId=id;renderTrip();showTab('trip')}
+function delTrip(id){if(!confirm(t('confirmDel')))return;trips=trips.filter(x=>x.id!==id);deleted.push(id);saveDeleted();saveTrips();renderAll()}
+const EXP_TYPES=['fuel','toll','parking','food','repair','wash','insurance','installment','other'];
+function renderExp(){const ex=editExpId?expenses.find(x=>x.id===editExpId):null;formReceipt=ex?ex.photo||'':'';
+ const td=todayStr(),T=periodStats(td,td),M=periodStats(...monthRange(0));
+ const byType=EXP_TYPES.map(k=>({k:t(k),v:expenses.filter(x=>x.type===k&&x.date.slice(0,7)===td.slice(0,7)).reduce((s,x)=>s+(+x.amount||0),0)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
+ document.getElementById('tab-exp').innerHTML=`<div class="card"><h3>🧾 ${t('exp')}</h3>
+ <div class="grid"><div class="stat"><b class="red">${money(T.exp)}</b><span>${t('todayExp')}</span></div>
+ <div class="stat"><b class="red">${money(M.exp)}</b><span>${t('month')} ${t('expense')}</span></div></div>
+ <div class="row"><div><label>${t('date')}</label><input id="exDate" type="date" value="${ex?ex.date:td}"></div>
+ <div><label>${t('amount')}</label><input id="exAmount" type="number" min="0" value="${ex?ex.amount||'':''}"></div></div>
+ <label>${t('expType')}</label><div class="chips" id="expChips">${EXP_TYPES.map(k=>`<button type="button" class="chip ${ex&&ex.type===k?'on':''}" data-k="${k}" onclick="pickExpType(this)">${t(k)}</button>`).join('')}</div>
+ <input type="hidden" id="exType" value="${ex?ex.type:'fuel'}">
+ <div class="chips">${[20,50,100,200,500,1000].map(v=>`<button type="button" class="chip" onclick="document.getElementById('exAmount').value=${v}">฿${v}</button>`).join('')}</div>
+ <label>${t('note')}</label><input id="exNote" value="${esc(ex?ex.note||'':'')}">
+ <label>${t('receipt')}</label><input id="exPhoto" type="file" accept="image/*" onchange="onReceiptPhoto(this)">
+ <div id="receiptPrev">${formReceipt?`<img class="receipt" src="${formReceipt}">`:''}</div>
+ <button class="btn" onclick="saveExpForm()">${t('saveExp')}</button>
+ ${editExpId?`<button class="btn ghost sm" onclick="editExpId=null;renderExp()">✖ Cancel edit</button>`:''}</div>
+ <div class="card"><h3>📊 ${t('month')} — ${t('expType')}</h3>${bars(byType,'exp')}</div>`;
+ animateBars();}
+function pickExpType(btn){document.querySelectorAll('#expChips .chip').forEach(c=>c.classList.remove('on'));btn.classList.add('on');document.getElementById('exType').value=btn.dataset.k;document.getElementById('exAmount').focus()}
+function compressPhoto(file,cb,max){if(!file)return;const rd=new FileReader();rd.onload=()=>{const img=new Image();img.onload=()=>{try{
+ const scale=Math.min(1,(max||700)/Math.max(img.width,img.height));const c=document.createElement('canvas');
+ c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+ cb(c.toDataURL('image/jpeg',0.7))}catch(e){toast('⚠️ Photo error')}};img.src=rd.result};rd.readAsDataURL(file)}
+function onReceiptPhoto(input){const f=input.files&&input.files[0];input.value='';compressPhoto(f,url=>{formReceipt=url;document.getElementById('receiptPrev').innerHTML=`<img class="receipt" src="${url}">`},700)}
+function saveExpForm(){const v=id=>document.getElementById(id).value;const amount=+v('exAmount')||0;
+ if(amount<=0){toast('⚠️ '+t('amount'));return}
+ const data={date:v('exDate')||todayStr(),type:v('exType'),amount,note:v('exNote').trim(),photo:formReceipt,ts:Date.now()};
+ if(editExpId){const i=expenses.findIndex(x=>x.id===editExpId);if(i>=0)expenses[i]=Object.assign({},expenses[i],data);editExpId=null}
+ else expenses.push(Object.assign({id:'e'+Date.now()+Math.random().toString(36).slice(2,6)},data));
+ formReceipt='';saveExpenses();toast(t('saved'));renderAll()}
+function editExp(id){editExpId=id;renderExp();showTab('exp')}
+function delExp(id){if(!confirm(t('confirmDel')))return;expenses=expenses.filter(x=>x.id!==id);deletedExp.push(id);saveDeleted();saveExpenses();renderAll()}
+function renderHistory(){const td=todayStr();let a='0000-01-01',b='9999-12-31';
+ if(histFilter==='today'){a=b=td}else if(histFilter==='week'){[a,b]=weekRange(0)}else if(histFilter==='month'){[a,b]=monthRange(0)}
+ const q=histSearch.toLowerCase();
+ const ts=trips.filter(x=>inRange(x.date,a,b)&&(!q||JSON.stringify(x).toLowerCase().includes(q))).sort((x,y)=>(y.date+y.time).localeCompare(x.date+x.time));
+ const es=expenses.filter(x=>inRange(x.date,a,b)&&(!q||JSON.stringify(x).toLowerCase().includes(q))).sort((x,y)=>y.date.localeCompare(x.date));
+ const S=periodStats(a==='0000-01-01'?td.slice(0,7)+'-01':a,b==='9999-12-31'?td:b);
+ document.getElementById('tab-history').innerHTML=`<div class="card"><h3>📋 ${t('history')}</h3>
+ <div class="chips">${['all','today','week','month'].map(k=>`<button class="chip ${histFilter===k?'on':''}" onclick="histFilter='${k}';renderHistory()">${t(k==='all'?'all':k)}</button>`).join('')}</div>
+ <input placeholder="${t('search')}" value="${esc(histSearch)}" oninput="histSearch=this.value;renderHistoryList()">
+ <div id="histList"></div></div>
+ <div class="card"><h3>${t('report')}</h3>
+ <label>${t('reportMonth')}</label><input type="month" value="${reportMonth}" onchange="reportMonth=this.value">
+ <button class="btn sm" onclick="shareReport()">${t('line')}</button>
+ <div class="row"><button class="btn ghost sm" onclick="copyReport()">${t('copy')}</button>
+ <button class="btn ghost sm" onclick="downloadCsv()">${t('csv')}</button>
+ <button class="btn ghost sm" onclick="window.print()">${t('print')}</button></div></div>`;
+ renderHistoryList();}
+function renderHistoryList(){const td=todayStr();let a='0000-01-01',b='9999-12-31';
+ if(histFilter==='today'){a=b=td}else if(histFilter==='week'){[a,b]=weekRange(0)}else if(histFilter==='month'){[a,b]=monthRange(0)}
+ const q=histSearch.toLowerCase();
+ const ts=trips.filter(x=>inRange(x.date,a,b)&&(!q||JSON.stringify(x).toLowerCase().includes(q))).sort((x,y)=>(y.date+y.time).localeCompare(x.date+x.time));
+ const es=expenses.filter(x=>inRange(x.date,a,b)&&(!q||JSON.stringify(x).toLowerCase().includes(q))).sort((x,y)=>y.date.localeCompare(x.date));
+ const el=document.getElementById('histList');if(!el)return;
+ el.innerHTML=(ts.length||es.length?'':`<p class="note">${t('noData')}</p>`)
+ +ts.map(x=>tripCard(x,true)).join('')
+ +es.map(x=>`<div class="rec"><b>${t(x.type)}</b> <b class="red">-${money(x.amount)}</b><div class="note">📅 ${x.date} ${esc(x.note||'')}</div>
+ ${x.photo?`<img class="receipt" src="${x.photo}">`:''}
+ <div class="chips"><button class="chip" onclick="editExp('${x.id}')">✏️ ${t('edit')}</button><button class="chip" onclick="delExp('${x.id}')">🗑️ ${t('del')}</button></div></div>`).join('')}
+function reportText(){const[a,b]=[reportMonth+'-01',reportMonth+'-31'];const S=periodStats(a,b);
+ const ts=trips.filter(x=>x.date.slice(0,7)===reportMonth).sort((x,y)=>(x.date+x.time).localeCompare(y.date+y.time));
+ const es=expenses.filter(x=>x.date.slice(0,7)===reportMonth);
+ let s=`🚗 รายงานรถรับส่ง / Car Transport ${reportMonth}\n${profile.name}${profile.plate?' • '+profile.plate:''}\n`;
+ s+=`รายได้ ${money(S.inc)} • ค่าใช้จ่าย ${money(S.exp)} • คงเหลือ ${money(S.profit)}\nเที่ยว ${S.n} • ${fmt(S.km)} km\n\n`;
+ ts.forEach((x,i)=>{s+=`${i+1}. ${x.date} ${x.time||''} ${x.customer||''} ${x.from}➜${x.to} ${money(tripIncome(x))}${tripRemaining(x)>0?' (ค้าง '+money(tripRemaining(x))+')':''}\n`});
+ if(es.length){s+='\nค่าใช้จ่าย:\n';es.forEach(x=>{s+=`- ${x.date} ${t(x.type)} ${money(x.amount)} ${x.note||''}\n`})}
+ return s}
+function shareText(text){if(window.AndroidCar&&AndroidCar.share){AndroidCar.share(text);return}
+ if(navigator.share){navigator.share({text}).catch(()=>{})}else{window.open('https://line.me/R/msg/text/?'+encodeURIComponent(text),'_blank')}}
+function shareReport(){shareText(reportText())}
+function copyReport(){navigator.clipboard&&navigator.clipboard.writeText(reportText()).then(()=>toast(t('copied')))}
+function shareReceipt(id){const x=trips.find(v=>v.id===id);if(!x)return;
+ shareText(`🧾 ใบเสร็จ / Receipt\n🚗 ${profile.name}${profile.plate?' • '+profile.plate:''}\n📅 ${x.date} ${x.time||''}\n👤 ${x.customer||''}\n📍 ${x.from} ➜ ${x.to}\n💰 ค่าโดยสาร ${money(x.fare)}${waitFee(x)?' + ค่ารอ '+money(waitFee(x)):''} = ${money(tripIncome(x))}\nมัดจำ ${money(x.deposit)} • จ่ายแล้ว ${money(x.paid)} • คงเหลือ ${money(tripRemaining(x))}\nขอบคุณครับ 🙏`)}
+function downloadCsv(){const ts=trips.filter(x=>x.date.slice(0,7)===reportMonth),es=expenses.filter(x=>x.date.slice(0,7)===reportMonth);
+ const q=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"';
+ let csv='﻿date,time,customer,phone,pax,from,to,km,fare,wait_fee,total,deposit,paid,remaining,status,note\n'
+ +ts.map(x=>[x.date,x.time,q(x.customer),q(x.phone),x.pax,q(x.from),q(x.to),x.km,x.fare,waitFee(x),tripIncome(x),x.deposit,x.paid,tripRemaining(x),x.status,q(x.note)].join(',')).join('\n')
+ +'\n\nexpenses\ndate,type,amount,note\n'+es.map(x=>[x.date,x.type,x.amount,q(x.note)].join(',')).join('\n');
+ const name='car-report-'+reportMonth+'.csv';
+ if(window.AndroidCar&&AndroidCar.saveFile){AndroidCar.saveFile(name,csv);toast('⬇️ Downloads/'+name);return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+/* auth + sync */
+function saveAuth(){if(AUTH)localStorage.setItem('car_auth',JSON.stringify(AUTH));else localStorage.removeItem('car_auth')}
+function cloudKey(){return 'car_data_'+(AUTH&&AUTH.uid?AUTH.uid:'kyaw')}
+async function refreshToken(){if(!AUTH||!AUTH.refresh)return false;
+ try{const r=await fetch(SB_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:AUTH.refresh})});
+ const d=await r.json();if(!r.ok||!d.access_token)return false;AUTH.token=d.access_token;AUTH.refresh=d.refresh_token||AUTH.refresh;saveAuth();return true}catch(e){return false}}
+async function cloudFetch(path,opts){opts=opts||{};opts.headers=Object.assign({apikey:SB_KEY,Authorization:'Bearer '+AUTH.token},opts.headers||{});
+ let r=await fetch(SB_URL+path,opts);
+ if(r.status===401&&await refreshToken()){opts.headers.Authorization='Bearer '+AUTH.token;r=await fetch(SB_URL+path,opts)}return r}
+function mergeRemote(v){if(!v)return;
+ const del=new Set([...deleted,...(v.deleted||[])]);deleted=[...del];
+ const delE=new Set([...deletedExp,...(v.deletedExp||[])]);deletedExp=[...delE];saveDeleted();
+ const by={};trips.filter(x=>!del.has(x.id)).forEach(x=>by[x.id]=x);
+ (v.trips||[]).filter(x=>x&&x.id&&!del.has(x.id)).forEach(x=>{if(!by[x.id]||(x.ts||0)>=(by[x.id].ts||0))by[x.id]=x});
+ trips=Object.values(by);
+ const eb={};expenses.filter(x=>!delE.has(x.id)).forEach(x=>eb[x.id]=x);
+ (v.expenses||[]).filter(x=>x&&x.id&&!delE.has(x.id)).forEach(x=>{if(!eb[x.id]||(x.ts||0)>=(eb[x.id].ts||0))eb[x.id]=Object.assign({},x,{photo:(eb[x.id]&&eb[x.id].photo)||x.photo||''})});
+ expenses=Object.values(eb);
+ localStorage.setItem('car_trips_v1',JSON.stringify(trips));
+ try{localStorage.setItem('car_expenses_v1',JSON.stringify(expenses))}catch(e){}
+ if(v.places&&v.places.length&&(v.placesTs||0)>=placesTs){places=v.places;placesTs=v.placesTs||placesTs;localStorage.setItem('car_places_v1',JSON.stringify(places))}
+ if(v.profile&&(v.profile.ts||0)>=(profile.ts||0)){profile=v.profile;localStorage.setItem('car_profile_v1',JSON.stringify(profile))}
+ if(v.settings&&(v.settings.ts||0)>=(settings.ts||0)){settings=v.settings;localStorage.setItem('car_settings_v1',JSON.stringify(settings))}
+ renderAll()}
+async function cloudSync(manual){if(!AUTH)return;syncState='syncing';if(manual)renderSettings();
+ try{const gr=await cloudFetch('/rest/v1/app_config?select=value&key=eq.'+encodeURIComponent(cloudKey()));
+  if(gr.ok){const rows=await gr.json();if(rows.length&&rows[0].value)mergeRemote(rows[0].value)}
+  const payload={trips,expenses:expenses.map(x=>Object.assign({},x,{photo:''})),deleted,deletedExp,places,placesTs,profile,settings,updatedAt:Date.now(),app:'car-v1'};
+  const pr=await cloudFetch('/rest/v1/app_config?on_conflict=key',{method:'POST',
+   headers:{'Content-Type':'application/json',Prefer:'resolution=merge-duplicates'},
+   body:JSON.stringify({key:cloudKey(),value:payload})});
+  if(!pr.ok)throw new Error('HTTP '+pr.status);
+  syncState='ok';if(manual)toast('☁️ Sync OK');
+ }catch(e){syncState='fail';if(manual)toast('⚠️ Cloud မရသေး — မှတ်တမ်း ဒီဖုန်းထဲ လုံခြုံပါတယ်')}
+ renderSettings()}
+function scheduleSync(){if(!AUTH)return;clearTimeout(syncTimer);syncTimer=setTimeout(()=>cloudSync(false),1500)}
+async function authAction(mode,prefix){prefix=prefix||'auth';
+ const email=(document.getElementById(prefix+'Email').value||'').trim().toLowerCase();
+ const password=document.getElementById(prefix+'Pass').value||'';
+ const msg=document.getElementById(prefix+'Msg');
+ if(!email||password.length<6){msg.textContent='⚠️ Gmail + password (≥6)';return}
+ msg.textContent='…';
+ try{const url=mode==='login'?SB_URL+'/auth/v1/token?grant_type=password':SB_URL+'/auth/v1/signup';
+  const r=await fetch(url,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+  const d=await r.json();if(!r.ok)throw new Error(d.error_description||d.msg||d.message||('HTTP '+r.status));
+  if(!d.access_token){msg.textContent='📧 Confirm email ပြီးမှ ပြန်ဝင်ပါ';return}
+  AUTH={email,token:d.access_token,refresh:d.refresh_token||'',uid:(d.user&&d.user.id)||''};saveAuth();
+  closeLogin();toast('✅ '+email);renderAll();await cloudSync(true);
+ }catch(e){msg.textContent='⚠️ '+e.message}}
+function logoutCar(){AUTH=null;syncState='off';saveAuth();renderSettings()}
+function openLogin(){document.getElementById('loginOverlay').classList.add('on')}
+function closeLogin(){document.getElementById('loginOverlay').classList.remove('on')}
+function pickPhoto(){try{if(window.AndroidCar&&AndroidCar.pickPhoto){AndroidCar.pickPhoto('profile');return}}catch(e){}
+ const el=document.getElementById('profilePhotoInput');if(el)el.click()}
+window.onNativePhoto=function(target,url){if(url){profile.photo=url;saveProfileData();renderAll();toast('📸 '+t('saved'))}}
+function onProfilePhoto(input){const f=input.files&&input.files[0];input.value='';compressPhoto(f,url=>{profile.photo=url;saveProfileData();renderAll();toast('📸 '+t('saved'))},320)}
+function saveProfileForm(){profile.name=document.getElementById('profName').value.trim()||profile.name;
+ profile.plate=document.getElementById('profPlate').value.trim();saveProfileData();toast(t('saved'));renderAll()}
+function addPlace(){const el=document.getElementById('newPlace');const p=el.value.trim();if(!p)return;places.push(p);savePlaces();renderAll()}
+function delPlace(i){places.splice(i,1);savePlaces();renderAll()}
+function renderSettings(){const syncTxt=syncState==='ok'?'☁️ Sync OK ✅':syncState==='fail'?'⚠️ Sync မရသေး':syncState==='syncing'?'☁️ Syncing…':'☁️ Off';
+ document.getElementById('tab-settings').innerHTML=`
+ <div class="card"><h3>${t('profile')}</h3>
+ <div class="profileHero" onclick="pickPhoto()"><span class="avatar">${profile.photo?`<img src="${profile.photo}">`:'🚗'}</span>
+ <div><b>${esc(profile.name)}</b><div class="note">${esc(profile.plate||'')} ${AUTH?'• ✅ '+esc(AUTH.email):''}</div></div></div>
+ <label>${t('photo')}</label><input id="profilePhotoInput" type="file" accept="image/*" onchange="onProfilePhoto(this)">
+ <label>${t('profileName')}</label><input id="profName" value="${esc(profile.name||'')}">
+ <label>${t('carPlate')}</label><input id="profPlate" value="${esc(profile.plate||'')}" placeholder="Toyota Hilux • กข 1234">
+ <label>${t('waitRate')}</label><input id="setWaitRate" type="number" min="0" value="${settings.waitRate||100}" onchange="settings.waitRate=+this.value||0;saveSettings()">
+ <button class="btn sm" onclick="saveProfileForm()">${t('saveProfile')}</button></div>
+ <div class="card"><h3>${t('account')}</h3>
+ ${AUTH?`<p>✅ <b>${esc(AUTH.email)}</b><br><span class="note">${syncTxt} — ဖုန်းအသစ်မှာ Gmail တူတူနဲ့ ပြန်ဝင်ရင် မှတ်တမ်း+profile ပြန်ရမယ်။ ပြေစာပုံတွေကတော့ ဒီဖုန်းထဲပဲ သိမ်းတယ်။</span></p>
+ <div class="row"><button class="btn sm" onclick="cloudSync(true)">${t('syncNow')}</button>
+ <button class="btn ghost sm" onclick="logoutCar()">${t('logout')}</button></div>`
+ :`<button class="btn orange" onclick="openLogin()">🔐 ${t('login')}</button>
+ <label>Gmail</label><input id="authEmail" type="email" value="1999kzt999@gmail.com">
+ <label>Password</label><input id="authPass" type="password">
+ <p class="note" id="authMsg"></p>
+ <div class="row"><button class="btn sm" onclick="authAction('login')">${t('login')}</button>
+ <button class="btn ghost sm" onclick="authAction('signup')">အကောင့်အသစ်</button></div>`}
+ </div>
+ <div class="card"><h3>${t('places')}</h3>
+ ${places.map((p,i)=>`<div class="rec" style="display:flex;justify-content:space-between;align-items:center"><span>📍 ${esc(p)}</span><button class="chip" onclick="delPlace(${i})">🗑️</button></div>`).join('')}
+ <div class="row"><input id="newPlace" placeholder="နေရာအသစ် / สถานที่ใหม่"><button class="btn sm" style="margin:0" onclick="addPlace()">${t('addPlace')}</button></div></div>`}
+function showTab(name){document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('on',s.id==='tab-'+name));
+ document.querySelectorAll('#bottomNav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===name));
+ window.scrollTo({top:0,behavior:'smooth'})}
+function renderNav(){const tabs=[['dash','📊'],['trip','🚗'],['exp','🧾'],['history','📋'],['settings','⚙️']];
+ document.getElementById('bottomNav').innerHTML=tabs.map(([k,ic])=>`<button data-tab="${k}" onclick="showTab('${k}')"><span class="ic">${ic}</span>${t(k)}</button>`).join('');
+ const cur=document.querySelector('.tab.on');showTab(cur?cur.id.slice(4):'dash')}
+function setLang(l){lang=l;localStorage.setItem('car_lang',l);renderAll()}
+function renderAll(){document.getElementById('appTitle').textContent=t('title');
+ document.getElementById('appSub').textContent=t('sub');
+ ['my','th','en'].forEach(l=>document.getElementById('lang-'+l).classList.toggle('on',l===lang));
+ renderDash();renderTrip();renderExp();renderHistory();renderSettings();renderNav()}
+renderAll();
+if(AUTH)cloudSync(false);
+</script></body></html>
